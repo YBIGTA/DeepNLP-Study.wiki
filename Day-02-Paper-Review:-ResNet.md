@@ -10,7 +10,7 @@
 * 문제 현상
     * 이론적으로 레이어를 쌓을 수록, 모델이 깊어질 수록 training error는 감소.
     * 하지만 실제 구현단에서, 레이어를 단순히 쌓기만 하면(plain networks) 어느 순간부터 모델이 깊어질 수록 training error가 증가.
-    * 다시 강조하지만 training error의 증가. 오버피팅으로 인한 test error 증가가 아님.
+    * 다시 강조하지만 training error의 증가를 이야기하고 있다. 오버피팅이 발생하여 test error가 증가한다는 것이 아니다.
 
 <a href="https://imgur.com/S3coDg2"><img src="https://i.imgur.com/S3coDg2.png" title="source: imgur.com" /></a>
 
