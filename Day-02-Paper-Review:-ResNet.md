@@ -30,6 +30,8 @@
 
 ResNet의 근간이 되는 Residual Block을 살펴보자
 
+<br></br>
+
 2-1. Plain Network
 
 <a href="https://imgur.com/OwXm7Ap"><img src="https://i.imgur.com/OwXm7Ap.png" title="source: imgur.com" /></a> 
