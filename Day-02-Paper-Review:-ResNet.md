@@ -2,7 +2,10 @@
 
 * 작성자: 10기 김지중
 
-* Reference: [Coursera - Convolutional Neural Networks](https://www.coursera.org/learn/convolutional-neural-networks/home/welcome) WEEK 2
+* References 
+    * [Coursera - Convolutional Neural Networks](https://www.coursera.org/learn/convolutional-neural-networks/home/welcome) WEEK 2
+    * [Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385)
+    * stack overflow - [How to calculate gradients in ResNet architecture?](https://stackoverflow.com/questions/44512126/how-to-calculate-gradients-in-resnet-architecture)
 
 <br></br>
 **1. 배경: degradation problem** 
