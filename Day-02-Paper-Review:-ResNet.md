@@ -1,6 +1,6 @@
 # Deep Residual Learning for Image Recognition
 
-* 작성자: 10기 김지중
+* 작성자: YBIGTA 10기 김지중
 
 * References 
     * [Coursera - Convolutional Neural Networks](https://www.coursera.org/learn/convolutional-neural-networks/home/welcome) WEEK 2
