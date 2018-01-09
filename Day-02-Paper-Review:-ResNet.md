@@ -39,7 +39,6 @@ ResNet의 근간이 되는 Residual Block을 살펴보자
 
 <a href="https://imgur.com/OwXm7Ap"><img src="https://i.imgur.com/OwXm7Ap.png" title="source: imgur.com" /></a> 
 
-* l번째 레이어 output을 l+1번째 레이어에 넣고, 그 output을 다시 l+2번째 레이어에 넣고 뭐 그런 일반적인 방식
 * <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l]}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l]}" title="a^{[l]}" /></a> → Linear → ReLU → <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l&plus;1]}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l&plus;1]}" title="a^{[l+1]}" /></a> → Linear → ReLU → <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l&plus;2]}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l&plus;2]}" title="a^{[l+2]}" /></a>
 * 수식으로 표현하면 아래와 같다.
     * <a href="https://www.codecogs.com/eqnedit.php?latex=z^{[l&plus;1]}&space;=&space;W^{[l&plus;1]}a^{[l]}&plus;b^{[l&plus;1]}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?z^{[l&plus;1]}&space;=&space;W^{[l&plus;1]}a^{[l]}&plus;b^{[l&plus;1]}" title="z^{[l+1]} = W^{[l+1]}a^{[l]}+b^{[l+1]}" /></a>
