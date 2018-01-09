@@ -97,7 +97,7 @@ Residual Network의 Skip-connection을 활용하면 앞단의 레이어에 gradi
 **결론**
 * Residual Block의 worst case는 인풋을 그대로 뱉는 것이다.
 * 따라서 레이어를 더 쌓는다고 학습에 해가 되지 않는다.
-* 따라서 Plain Network와 달리, 레이어를 더 쌓는다고 training error가 오르지 않는다.
+* 따라서 Plain Network와 달리, 레이어를 더 쌓는다고 training error가 오르는, degradation problem이 발생하지 않는다.
 * 그냥 skip-connection을 통해 gradient를 앞단에 조금 더 잘 전달해준다고 해석할 수도 있다.
 
 <br></br>
