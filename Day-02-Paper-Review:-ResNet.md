@@ -81,23 +81,10 @@ ResNet의 근간이 되는 Residual Block을 살펴보자
 
 <br></br>
 
-+) Vanishing Gradients 관련 논의
-
-Vanishing Gradients 문제와 관련하여, 이 문제를 조금 더 직관적으로 바라볼 수도 있다.
-모델이 깊으면 깊을 수록, 최하단(가장 앞단)는 학습을 잘 하지 못한다. 전달되는 gradient의 크기가 작기 때문이다. 아래 그림을 참고하자.
-
-<a href="https://imgur.com/MO8LknP"><img src="https://i.imgur.com/MO8LknP.png" title="source: imgur.com" /></a>
-
-Residual Network의 Skip-connection을 활용하면 앞단의 레이어에 gradient를 보다 효율적으로 전달할 수 있다. 역시 아래 그림을 참고하자. 
-
-<a href="https://i.stack.imgur.com/kBFIf.png"><img src="https://i.stack.imgur.com/kBFIf.png" /></a>
-
-
 **결론**
 * Residual Block의 worst case는 인풋을 그대로 뱉는 것이다.
 * 따라서 레이어를 더 쌓는다고 학습에 해가 되지 않는다.
 * 따라서 Plain Network와 달리, 레이어를 더 쌓는다고 training error가 오르는, degradation problem이 발생하지 않는다.
-* 그냥 skip-connection을 통해 gradient를 앞단에 조금 더 잘 전달해준다고 해석할 수도 있다.
 
 <br></br>
 
