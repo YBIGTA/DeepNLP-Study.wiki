@@ -82,7 +82,7 @@ ResNet의 근간이 되는 Residual Block을 살펴보자
 <br></br>
 
 **결론**
-* Residual Block의 worst case는 인풋을 그대로 뱉는 것이다.
+* Residual Block은 **최소한** input 그대로를 output으로 뱉는다.
 * 따라서 레이어를 더 쌓는다고 학습에 해가 되지 않는다.
 * 따라서 Plain Network와 달리, 레이어를 더 쌓는다고 training error가 오르는, degradation problem이 발생하지 않는다.
 
