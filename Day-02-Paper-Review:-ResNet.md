@@ -102,7 +102,7 @@ ResNet의 근간이 되는 Residual Block을 살펴보자
     * shortcut을  linear function과 relu 사이에 넣는 시도
 * Residual Block의 input과 output의 dimension을 다르게 설계할 수도 있다. 
     * <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l&plus;2]}&space;=&space;g(z^[l&plus;2]&space;&plus;&space;W&space;a^{[l]})" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l&plus;2]}&space;=&space;g(z^[l&plus;2]&space;&plus;&space;W&space;a^{[l]})" title="a^{[l+2]} = g(z^[l+2] + W a^{[l]})" /></a> 와 같은 형태로, input에 가중치 매트릭스를 곱해 차원을 조절할 수 있다.
-    * 이 때, W를 모델의 파라미터로 둘 수도 있고(학습시킬 수도 있고), pre-train된 가중치를 가져와 쓸 수도 있고(it could be parameters we learned), 그냥 zero-padding 형식의 projection matrix로 둘 수도 있다고 한다(it could be a fixed matrix that just implements zero-padding).
+    * 이 때, W를 모델의 파라미터로 둘 수도 있고(학습시킬 수도 있고), pre-train된 가중치를 가져와 쓸 수도 있고, 그냥 zero-padding 형식의 projection matrix로 둘 수도 있다고 한다.
     * 어떤 방식이든 이러한 형태를 논문에서는 Projection Shortcuts라고 부른다. 혹자는 차원이 같은 Residual Block을 "Identity Block", Projection을 활용한 Residual Block을 "Convolutional Block"이라 부른다.
 
 <br></br>
