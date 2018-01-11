@@ -1,3 +1,5 @@
+https://www.evernote.com/l/Adml-hMBX2NJ6qmjfps3tRnaGUOdXO1ENos
+
 1. Intro
 
     - CNN을 이용하여 문장의 label을 분류하는 모델입니다.
