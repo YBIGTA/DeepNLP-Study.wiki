@@ -16,11 +16,13 @@ https://arxiv.org/abs/1605.06431
 ## residual networks란
 ![formula](https://files.slack.com/files-pri/T25783BPY-F8R9GS1LM/screenshot.png?pub_secret=af4996e176)
 ![](https://files.slack.com/files-pri/T25783BPY-F8QK7V2E5/screenshot.png?pub_secret=a100b22640)
+
 다른 곳에서는 같은 레이어를 쓰지만 순서는 다를 수 있다.
 inception에서 이런 개념은 먼저 나왔지만 residual networks가 좀 더 간단하다.
 
 ## Highway networks란(res net의 상위 호환)
 <a href="https://www.codecogs.com/eqnedit.php?latex=y_{i&plus;1}=f_{i&plus;1}(y_i)*t_{i&plus;1}(y_i)&plus;y_i*(1-t_{i&plus;1}(y_i))" target="_blank"><img src="https://latex.codecogs.com/gif.latex?y_{i&plus;1}=f_{i&plus;1}(y_i)*t_{i&plus;1}(y_i)&plus;y_i*(1-t_{i&plus;1}(y_i))" title="y_{i+1}=f_{i+1}(y_i)*t_{i+1}(y_i)+y_i*(1-t_{i+1}(y_i))" /></a>
+
 그냥 곱하지 않고 가중치를 곱한다. t역시 학습을 통해 최적의 파라미터를 찾는다.
 gating function t에 의하여 입력과 출력이 정해진다.
 residual networks를 highway networks의 한 경우로 볼 수 있다.
