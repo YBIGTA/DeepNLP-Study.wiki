@@ -2,7 +2,9 @@ https://www.evernote.com/l/Adml-hMBX2NJ6qmjfps3tRnaGUOdXO1ENos
 
 1. Intro
 
-    - CNN을 이용하여 문장의 label을 분류하는 모델입니다.(**EX. 감정분류에서 긍정/부정 등의 label)
+    - CNN을 이용하여 문장의 label을 분류하는 모델입니다.
+      (**Ex. 감정분류에서 긍정/부정 등의 label)
+
     - word2vec을 이용합니다.
         - word2vec은 단어의 semantic한 특성을 공간에 표현합니다.
 
@@ -25,7 +27,8 @@ https://www.evernote.com/l/Adml-hMBX2NJ6qmjfps3tRnaGUOdXO1ENos
     - 위 그림에서 가운데에 위치한 vector를 filter라고 한다.
         - window size를 바꿔가면서 여러 개의 filter 를 만들어낸다.
 
-        - 이렇게 만들어낸 각 filter를 max-over-time-pooling한다.(**max-pooling = 각 값 중에서 최댓값만을 뽑아내는 것)
+        - 이렇게 만들어낸 각 filter를 max-over-time-pooling한다.
+          (**max-pooling = 각 값 중에서 최댓값만을 뽑아내는 것)
 
         - 이를 통해 각 filter  별로 가장 중요한 특성을 뽑아내자는 의미이다.
 
@@ -93,7 +96,8 @@ https://www.evernote.com/l/Adml-hMBX2NJ6qmjfps3tRnaGUOdXO1ENos
                
 - 4.2 Static vs. Non-static Representations
 
-    - **corpus에 없는 단어에 임의의 벡터를 준 것이 좋은 성능을 보일 때도 있지만, 대체적으로 static과 nonstatic이 더 좋은 성능
+    - **corpus에 없는 단어에 임의의 벡터를 준 것이 좋은 성능을 보일 때도 있지만,
+        대체적으로 static과 nonstatic이 더 좋은 성능
     - non-static을 쓰는 것이 주어진 task에 좀더 적절하게 word vector를 바꿔주었다.
     - word2vec 모델 자체가 문맥적인 것을 학습하기 때문에 의미가 반대여도 가까운 공간에 존재할 수 있다.
 
