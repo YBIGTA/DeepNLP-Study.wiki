@@ -77,7 +77,7 @@ ResNet의 근간이 되는 Residual Block을 살펴보자
 
 ⇔ <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l&plus;2]}&space;=&space;g(a^{[l]})" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l&plus;2]}&space;=&space;g(a^{[l]})" title="a^{[l+2]} = g(a^{[l]})" /></a> (∵ 가정3)
 
-⇔ <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l&plus;2]}&space;=&space;a^{[l]}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l&plus;2]}&space;=&space;a^{[l]}" title="a^{[l+2]} = a^{[l]}" /></a> (∵ 가정1에 따라 <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l]}&space;\ge&space;0" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l]}&space;\ge&space;0" title="a^{[l]} \ge 0" /></a>)
+⇔ <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l&plus;2]}&space;=&space;a^{[l]}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l&plus;2]}&space;=&space;a^{[l]}" title="a^{[l+2]} = a^{[l]}" /></a> (∵ 가정2에 따라 <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l]}&space;\ge&space;0" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l]}&space;\ge&space;0" title="a^{[l]} \ge 0" /></a>)
 
 <br></br>
 
