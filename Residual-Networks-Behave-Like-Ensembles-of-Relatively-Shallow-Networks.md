@@ -108,7 +108,3 @@ layer를 많이 swap하면 이상한 값이 나온다.
 # 결론
 "residual networks가 왜 좋냐고? 더 깊으니까!"("going deeper", by He)는 거~짓
 ensemble처럼 작동해서 좋은 것이다.
-
-# 질문
-Q. 이전 모델보다 항상 좋은 것인가?
-A. 이후에는 다 썼다.
