@@ -96,4 +96,4 @@ ensenble의 특징 : 모델 개수에 따라 성능이 스무스하게 변한다
 ![Fig7](https://files.slack.com/files-pri/T25783BPY-F8R668P2Q/screenshot.png?pub_secret=aedd54d5ed)
 
 # 결론
-He가 말한 "residual networks가 왜 좋냐고? 더 깊으니까!"("going deeper")는 거~짓
+"residual networks가 왜 좋냐고? 더 깊으니까!"("going deeper", by He)는 거~짓
