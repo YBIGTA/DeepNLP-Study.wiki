@@ -26,7 +26,7 @@
 
 * 기존 해결방안
     * initial normalization
-    * intermediate normalization (batch normalization)
+    * intermediate normalization (batch normalization) (nonlinearity 앞에)
 * 이 논문에서는 아래와 같은 그래프를 얻기 위해 Deep Residual Learning를 제안
 
 <a href="https://imgur.com/BXBL8c0"><img src="https://i.imgur.com/BXBL8c0.png" title="source: imgur.com" /></a>
@@ -45,6 +45,8 @@ ResNet의 근간이 되는 Residual Block을 살펴보자
 
 * <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l]}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l]}" title="a^{[l]}" /></a> → Linear → ReLU → <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l&plus;1]}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l&plus;1]}" title="a^{[l+1]}" /></a> → Linear → ReLU → <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l&plus;2]}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l&plus;2]}" title="a^{[l+2]}" /></a>
 * 수식으로 표현하면 아래와 같다.
+    * z에다가 비선형함수 g()를 취함 - 이 논문에서는 ReLU
+    * 함수를 먹이면 a, 즉 output이 됨
     * <a href="https://www.codecogs.com/eqnedit.php?latex=z^{[l&plus;1]}&space;=&space;W^{[l&plus;1]}a^{[l]}&plus;b^{[l&plus;1]}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?z^{[l&plus;1]}&space;=&space;W^{[l&plus;1]}a^{[l]}&plus;b^{[l&plus;1]}" title="z^{[l+1]} = W^{[l+1]}a^{[l]}+b^{[l+1]}" /></a>
     * <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l&plus;1]}&space;=&space;g(z^{[l&plus;1]})" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l&plus;1]}&space;=&space;g(z^{[l&plus;1]})" title="a^{[l+1]} = g(z^{[l+1]})" /></a>
     * <a href="https://www.codecogs.com/eqnedit.php?latex=z^{[l&plus;2]}&space;=&space;W^{[l&plus;2]}a^{[l&plus;1]}&plus;b^{[l&plus;2]}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?z^{[l&plus;2]}&space;=&space;W^{[l&plus;2]}a^{[l&plus;1]}&plus;b^{[l&plus;2]}" title="z^{[l+2]} = W^{[l+2]}a^{[l+1]}+b^{[l+2]}" /></a>
@@ -56,6 +58,7 @@ ResNet의 근간이 되는 Residual Block을 살펴보자
 * Plain Network의 흐름을 "main path"라고 부르자.
 * Residual Block은 여기에 "short cut" 혹은 "skip connection"을 추가한 것이다.
 * <a href="https://www.codecogs.com/eqnedit.php?latex=l&plus;2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?l&plus;2" title="l+2" /></a> 번째 ReLU를 거치기 전, <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l]}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l]}" title="a^{[l]}" /></a>을 더해주는 것
+    * (마지막 수식에는 한 단계 전의 input layer를 더해줌)
 
 <a href="https://imgur.com/22rVIQU"><img src="https://i.imgur.com/22rVIQU.png" title="source: imgur.com" /></a>
 
@@ -96,9 +99,12 @@ ResNet의 근간이 되는 Residual Block을 살펴보자
 
 * 위 예제에서는 1개 레이어를 skip했다. 2~3개의 레이어를 skip 해도 효과가 있음을 실험을 통해 확인했다고 한다.
     * 하지만 바로 전 레이어를 바로 더해주는 것은 효과가 없다고 한다.
+    * shortcut을  linear function과 relu 사이에 넣는 시도
+    * Q1. 왜 영향이 없었을까?
 * Residual Block의 input과 output의 dimension을 다르게 설계할 수도 있다. 
     * <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l&plus;2]}&space;=&space;g(z^[l&plus;2]&space;&plus;&space;W&space;a^{[l]})" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l&plus;2]}&space;=&space;g(z^[l&plus;2]&space;&plus;&space;W&space;a^{[l]})" title="a^{[l+2]} = g(z^[l+2] + W a^{[l]})" /></a> 와 같은 형태로, input에 가중치 매트릭스를 곱해 차원을 조절할 수 있다.
     * 이 때, W를 모델의 파라미터로 둘 수도 있고(학습시킬 수도 있고), pre-train된 가중치를 가져와 쓸 수도 있고, 그냥 zero-padding 형식의 projection matrix로 둘 수도 있다고 한다.
+        * Q2. 왜 pretrained된 가중치를 가져올까? CNN을 plain으로 학습시킨 다음에 가져온거임?
     * 어떤 방식이든 이러한 형태를 논문에서는 Projection Shortcuts라고 부른다. 혹자는 차원이 같은 Residual Block을 "Identity Block", Projection을 활용한 Residual Block을 "Convolutional Block"이라 부른다.
 
 <br></br>
@@ -114,9 +120,12 @@ ResNet의 근간이 되는 Residual Block을 살펴보자
 
 * Convolutional Block
 <a href="https://imgur.com/HOlqylb"><img src="https://i.imgur.com/HOlqylb.png" title="source: imgur.com" /></a>
+    * 프로젝션 한번 하면 convolution block
 
 * Total Structure of ResNet -50
 <a href="https://imgur.com/xJ7SNuL"><img src="https://i.imgur.com/xJ7SNuL.png" title="source: imgur.com" /></a>
+    * convolution block + identity block stack
+    * Q3. 왜 max pooling이 아니라 average pooling 씀?
 
 <br></br>
 끝.
