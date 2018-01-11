@@ -46,9 +46,11 @@ https://www.evernote.com/l/Adml-hMBX2NJ6qmjfps3tRnaGUOdXO1ENos
     - L2-Normalization
         - ||w|| > s인 경우, ||w|| = s 가 되도록 rescale한다.(**너무 비중이 커지지 않도록)
 
-    **질문 : 뒤에서 p의 확률로 선택을 하기 때문에 test할때도 p값을 곱해준다고 하는데, 왜 그런가? 그리고 원래 dropout이 그런가?
+    - **질문 : 뒤에서 p의 확률로 선택을 하기 때문에 test할때도 p값을 곱해준다고 하는데, 왜 그런가? 
+               그리고 원래 dropout이 그런가?
 
 3. Datasets and Experimental Setup
+
     - **MR, SST1, SST2, CR은 무비데이터의 감정분류, 나머지는 의미적 분류
 
 
