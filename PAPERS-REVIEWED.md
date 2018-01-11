@@ -1,0 +1,11 @@
+| Title                                    | Summary | Review                                   | Paper                                    | Reviewer | Date     |
+| ---------------------------------------- | ------- | ---------------------------------------- | ---------------------------------------- | -------- | -------- |
+| Convolutional neural networks for sentence classification (2014) |         | [review](https://github.com/YBIGTA/DeepNLP-Study/wiki/CNN-for-Sentence-Classification) | https://arxiv.org/abs/1408.5882          | 조현호      | 18/01/11 |
+| A Sensitivity Analysis of (and Practitioners' Guide to) Convolutional Neural Networks for Sentence Classification (2015) |         | [review](https://github.com/YBIGTA/DeepNLP-Study/wiki/sensitivity-analysis-of-cnn-for-sentence-classification) |                                          | 김혜림      | 18/01/11 |
+| Deep Residual Learning for Image Recognition (2015) |         | [review](https://github.com/YBIGTA/DeepNLP-Study/wiki/Day-02-Paper-Review:-ResNet) | https://arxiv.org/abs/1512.03385         | 김지중      | 18/01/11 |
+| Residual Networks Behave like ensembles of Relatively Shallow Networks (2016) |         | [review](https://github.com/YBIGTA/DeepNLP-Study/wiki/Residual-Networks-Behave-Like-Ensembles-of-Relatively-Shallow-Networks) | [https://arxiv.org/abs/1605.06431](https://arxiv.org/abs/1605.06431) | 조용래      | 18/01/11 |
+|                                          |         |                                          |                                          |          |          |
+|                                          |         |                                          |                                          |          |          |
+|                                          |         |                                          |                                          |          |          |
+|                                          |         |                                          |                                          |          |          |
+|                                          |         |                                          |                                          |          |          |
