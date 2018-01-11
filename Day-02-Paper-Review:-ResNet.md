@@ -100,11 +100,9 @@ ResNet의 근간이 되는 Residual Block을 살펴보자
 * 위 예제에서는 1개 레이어를 skip했다. 2~3개의 레이어를 skip 해도 효과가 있음을 실험을 통해 확인했다고 한다.
     * 하지만 바로 전 레이어를 바로 더해주는 것은 효과가 없다고 한다.
     * shortcut을  linear function과 relu 사이에 넣는 시도
-    * *Q1. 왜 영향이 없었을까?*
 * Residual Block의 input과 output의 dimension을 다르게 설계할 수도 있다. 
     * <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l&plus;2]}&space;=&space;g(z^[l&plus;2]&space;&plus;&space;W&space;a^{[l]})" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l&plus;2]}&space;=&space;g(z^[l&plus;2]&space;&plus;&space;W&space;a^{[l]})" title="a^{[l+2]} = g(z^[l+2] + W a^{[l]})" /></a> 와 같은 형태로, input에 가중치 매트릭스를 곱해 차원을 조절할 수 있다.
     * 이 때, W를 모델의 파라미터로 둘 수도 있고(학습시킬 수도 있고), pre-train된 가중치를 가져와 쓸 수도 있고(it could be parameters we learned), 그냥 zero-padding 형식의 projection matrix로 둘 수도 있다고 한다(it could be a fixed matrix that just implements zero-padding).
-        * *Q2. 왜 pretrained된 가중치를 가져올까? CNN을 plain으로 학습시킨 다음에 가져온거임?*
     * 어떤 방식이든 이러한 형태를 논문에서는 Projection Shortcuts라고 부른다. 혹자는 차원이 같은 Residual Block을 "Identity Block", Projection을 활용한 Residual Block을 "Convolutional Block"이라 부른다.
 
 <br></br>
@@ -125,8 +123,11 @@ ResNet의 근간이 되는 Residual Block을 살펴보자
 * Total Structure of ResNet -50
 <a href="https://imgur.com/xJ7SNuL"><img src="https://i.imgur.com/xJ7SNuL.png" title="source: imgur.com" /></a>
     * convolution block + identity block stack
-    * *Q3. 왜 max pooling이 아니라 average pooling 씀?*
 
 <br></br>
 끝.
 
+# Question
+* Q1. 왜 영향이 없었을까?
+* Q2. 왜 pretrained된 가중치를 가져올까? CNN을 plain으로 학습시킨 다음에 가져온거임?
+* Q3. 왜 max pooling이 아니라 average pooling 씀?
