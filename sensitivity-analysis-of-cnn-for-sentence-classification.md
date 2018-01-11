@@ -1,18 +1,19 @@
 https://www.evernote.com/l/Aj7wJlfRbmRD5pNbehBn5rOEXi_BGWdaZ2Y
+
 ---
-Sensitivity Analysis of CNN sentence classification paper review
+##Sensitivity Analysis of CNN sentence classification paper review
 
 이론적인 부분에 대한 이야기 보단, sentence classification을 하는데 그 중 좋은 성능이 무엇인지에 대해 다룬 논문이다.
 
  
 
-abstract
+###abstract
 
 CNN 1layer로 svm과 logistic보다 성능이 좋다
 
  
 
-introduction
+###introduction
 
 CNN은 머신러닝 모델보다 느리지만 성능이 좋음
 
@@ -44,7 +45,7 @@ filter size(3,4,5). 6이상 일때는 크게 성능이 좋아지지 않으나 �
 
 filter region 은 1 ~ 10 이면 된다. 하지만 너무 긴 데이터 셋이면 더 큰 region이 필요할 수도 있다. 조정은 데이터셋 마다 최적의 사이즈가 다르니 이걸 정해야 한다.
 
----
+------
 
 -Q. 1-max pooling이란?
 
