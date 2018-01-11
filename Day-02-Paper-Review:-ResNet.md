@@ -68,7 +68,7 @@ ResNet의 근간이 되는 Residual Block을 살펴보자
 * 가정2: activation function(g)는 ReLU (x if x <a href="https://www.codecogs.com/eqnedit.php?latex=\ge" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\ge" title="\ge" /></a> x else 0)
 * 가정3: <a href="https://www.codecogs.com/eqnedit.php?latex=W&space;=&space;0,&space;b&space;=&space;0" target="_blank"><img src="https://latex.codecogs.com/gif.latex?W&space;=&space;0,&space;b&space;=&space;0" title="W = 0, b = 0" /></a> 
     * <a href="https://www.codecogs.com/eqnedit.php?latex=L^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?L^2" title="L^2" /></a> 정규화 등의 weight decay를 통해 weight가 줄고 줄어 0에 수렴했다는 가정.
-    * 본인은 학습과정에서의 Worst Case에 대한 가정으로 받아들일 수 있음.
+    * 본인은 학습과정에서의 Worst Case에 대한 가정으로 이해함.
 
 앞서 Residual Block에서 <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l&plus;2]}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l&plus;2]}" title="a^{[l+2]}" /></a>의 수식은 아래와 같다고 밝혔다.
 * <a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l&plus;2]}&space;=&space;g(z^{[l&plus;2]}&plus;a^{[l]})" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l&plus;2]}&space;=&space;g(z^{[l&plus;2]}&plus;a^{[l]})" title="a^{[l+2]} = g(z^{[l+2]}+a^{[l]})" /></a>
