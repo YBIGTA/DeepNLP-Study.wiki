@@ -6,6 +6,10 @@
     * [Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385)
     * [Coursera - Convolutional Neural Networks](https://www.coursera.org/learn/convolutional-neural-networks/home/welcome) WEEK 2
 
+* 2015년 이미지넷 대회 1등!
+    * VGG 모델같은 경우 레이어 수가 16개, 19개 
+    * 이 팀에서 쓴 네트워크는 152개 레이어까지 쌓을 수 있었음
+
 
 <br></br>
 **1. 배경: degradation problem** 
