@@ -132,3 +132,4 @@ ResNet의 근간이 되는 Residual Block을 살펴보자
 * Q2. 왜 pretrained된 가중치를 가져올까? CNN을 plain으로 학습시킨 다음에 가져온거임?
     * A) 강의를 다시 들어보니 it could be a **matrix of parameters that we learned**, it could be a **fixed matrix** that just implements zero-padding이라고 하심. 즉, 모델의 파라미터로 두거나, 제로패딩을 씌워주는 projection matrix를 사용함. pre-trained는 그냥 제 머리에서 나왔나봅니다 하하하ㅏ ㅠㅠ
 * Q3. 왜 max pooling이 아니라 average pooling 씀?
+    * A) Using multiple FC layers introduces several hidden layers that might obscure the "reasoning" behind decisions made by the final classification layer. GAP(Global Average Pooling) followed by a single FC layer makes it easier to understand what decisions are being made as examination of the GAP ouptuts can give some insight into those decisions that several hidden FC layers would otherwise obscure.
