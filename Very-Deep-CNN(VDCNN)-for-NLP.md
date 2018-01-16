@@ -30,6 +30,8 @@
 
 - 2 x (2+2+2+2) + 1 = 17 층의 convolution layers의 architecture
 - resNet과 VGG를 기반으로 모델링 
+- look-up-table : input layer 역할, 2D tensor 
+                  size = (fo, s) = s개의 단어 embedding, f0 = input text의 차원, RGB 역할
 
 
 ##convolutional block
