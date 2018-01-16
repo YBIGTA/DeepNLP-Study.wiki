@@ -8,7 +8,7 @@
 - neural network를 NLP에 적용하면 효과가 좋다
 - NLP의 단어들은 sequential하다고 생각되어 RNN으로 처리되는 경우가 많음
 - RNN 중 LSTM이 좋은 성능을 가지고 있다.
-  하지만, - eneric learning machine for sequence proccesing which is lacking task-specific structure
+  하지만, generic learning machine for sequence proccesing which is lacking task-specific structure
 - word embedding이 좋은 결과를 내고 있음
 
 - convNet은 원래 이미지의 특징을 뽑아내고 분류하기 위하여 사용되는 것이지만, NLP에도 적용
