@@ -43,7 +43,7 @@
     - => 메모리 사용량을 줄여줌
 
 
-##convolutional block
+## convolutional block
 ![convoulutional block](https://files.slack.com/files-pri/T1J7SCHU7-F8TR77329/_______-2.png?pub_secret=b2ef5ebf73)
 
 - sequential of two convolution layers, each followed by a temporal Batch Norm and ReLU
