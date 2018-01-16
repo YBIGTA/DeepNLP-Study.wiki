@@ -4,7 +4,7 @@
 - 모델을 깊게 만들어 성능의 향상(29 convolution layers)
 
 # Introduction
-## 간략한 설명
+#### NLP간략한 설명
 - neural network를 NLP에 적용하면 효과가 좋다
 - NLP의 단어들은 sequential하다고 생각되어 RNN으로 처리되는 경우가 많음
 - RNN 중 LSTM이 좋은 성능을 가지고 있다.
@@ -16,7 +16,7 @@
 - NLP에서는 문장의 계층적 구조를 잘 파악하는 것이 관건
 
 # Related Work
-## 이전 연구들에 대한 간략한 설명
+#### 이전 연구들에 대한 간략한 설명
 - cbow, n-gram, TF-IDF
 - RNN
 - CNN
