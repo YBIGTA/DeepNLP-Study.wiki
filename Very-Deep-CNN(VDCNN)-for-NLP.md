@@ -25,7 +25,7 @@
 - CNN을 더 깊데 만들어보자!!
 
 # VDCNN architecture
-
+![Fig1](https://files.slack.com/files-pri/T25783BPY-F8S7WM57Z/screenshot.png?pub_secret=d2704fda2c)
 ![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F8T563H8R/1.png)
 ![convoulutional block](https://files.slack.com/files-pri/T1J7SCHU7-F8TQW3GHK/2.png)
 ![result1](https://files.slack.com/files-pri/T1J7SCHU7-F8T5B3NHF/3.png)
