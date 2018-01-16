@@ -27,14 +27,14 @@
 # VDCNN architecture
 ## 모델링
 -기본적인 architecture는 아래와 같다.
-![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F8T563H8R/1.png?pub_secret=b748c1bd3a)
+![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F8TJSSEKD/_______-1.png?pub_secret=70f9720b8e)
 -temp
-![convoulutional block](https://files.slack.com/files-pri/T1J7SCHU7-F8TQW3GHK/2.png?pub_secret=43a6a56b69)
+![convoulutional block](https://files.slack.com/files-pri/T1J7SCHU7-F8TR77329/_______-2.png?pub_secret=b2ef5ebf73)
 -temp
 
-![result1](https://files.slack.com/files-pri/T1J7SCHU7-F8T5B3NHF/3.png?pub_secret=a13081e752)
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-F8TMBQY5S/_______-3.png?pub_secret=492d56be4e)
 -temp
-![result2](https://files.slack.com/files-pri/T1J7SCHU7-F8TR09ZV3/4.png?pub_secret=32d31e952c)
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-F8TMBRQLU/_______-4.png?pub_secret=69f667839a)
 -temp
 # 결론
 NLP에 CNN을 적용할 때에도, residual Network 를 활용해 점점 깊은 모델을 만드는 것이 성능에 좋다. 
