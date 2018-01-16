@@ -32,7 +32,7 @@
 ![convoulutional block](https://files.slack.com/files-pri/T1J7SCHU7-F8TR77329/_______-2.png?pub_secret=b2ef5ebf73)
 
 ## 테스트
-#### pooling 비교
+### pooling 비교
 ![result1](https://files.slack.com/files-pri/T1J7SCHU7-F8TMBQY5S/_______-3.png?pub_secret=492d56be4e)
 - character embedding size 16, mini-batch size 128, learning rate 0.01, momintum 0.9로 학습
 - max-pooling이 다른 pooling기법보다 효과가 좋았다.
@@ -40,7 +40,7 @@
 - 다른 convNet보다 성능이 졸다.
 - layer가 29개일때 성능이 가장 좋았으며, layer 49개에 대해서는 학습에 실패
 
-#### residual network 비교
+### residual network 비교
 ![result2](https://files.slack.com/files-pri/T1J7SCHU7-F8TMBRQLU/_______-4.png?pub_secret=69f667839a)
 - resNet을 적용한 것이 적용하지 않은 것보다 더 결과가 좋다.
 - resNet을 통하여 모델이 깊어질 때 accuracy degradation문제를 해결 할 수 있다.
