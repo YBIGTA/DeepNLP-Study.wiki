@@ -24,10 +24,6 @@
 - 최근엔 RNN과 CNN을 혼합한 모델도 활발하게 연구되고 있음
 - CNN을 더 깊데 만들어보자!!
 
-- convNet은 원래 이미지의 특징을 뽑아내고 분류하기 위하여 사용되는 것이지만, NLP에도 적용
-- 좋은 모델의 경우 layer의 수가 계속 증가하는 추세
-- NLP에서는 문장의 계층적 구조를 잘 파악하는 것이 관건
-
 # Paper
 ## Residual networks에 대해 요약하면
 - *identity skip-connections*를 도입했다. residual layers를 지나쳐서 데이터를 바로 전송한다. <-> sequential pipeline
