@@ -24,7 +24,7 @@
 - 최근엔 RNN과 CNN을 혼합한 모델도 활발하게 연구되고 있음
 - CNN을 더 깊데 만들어보자!!
 
-# Paper
+# VDCNN architecture
 ## Residual networks에 대해 요약하면
 - *identity skip-connections*를 도입했다. residual layers를 지나쳐서 데이터를 바로 전송한다. <-> sequential pipeline
 - 엄청 깊은(예:1202) 네트워크를 가능케 했다. <-> AlexNet는 6개 정도
