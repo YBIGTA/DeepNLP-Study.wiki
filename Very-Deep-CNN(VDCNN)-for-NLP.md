@@ -25,11 +25,30 @@
 - CNN을 더 깊데 만들어보자!!
 
 # VDCNN architecture
-## 모델링
+## architecture
 ![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F8TJSSEKD/_______-1.png?pub_secret=70f9720b8e)
+
+- 2 x (2+2+2+2) + 1 = 17 층의 convolution layers의 architecture
+- resNet과 VGG를 기반으로 모델링 
+
 
 ##convolutional block
 ![convoulutional block](https://files.slack.com/files-pri/T1J7SCHU7-F8TR77329/_______-2.png?pub_secret=b2ef5ebf73)
+
+- sequential of two convolution layers, each followed by a temporal Batch Norm and ReLU
+- Temporal batch normalization 는 batch normalization과 비슷한 regularization 사용 
+  (mini-batch size일 경우 제외, 그 경우 다른 방식 사용)
+- filter의 크기가 작아서 필요한 parameter가 적기 때문에 convolution layer를 통하여 network의 depth를 많이 늘리는 것이 가능
+- 전체적인 architecture에서 depth 조절을 convolutional block 개수를 통해 조절
+-  three types of down-sampling between blocks Ki and Ki+1 :
+     (i) The first convolutional layer of Ki+1 has stride 2 (ResNet-like).
+     (ii) Ki is followed by a k-max pooling layer where k is such that the resolution is halved
+     (iii) Ki is followed by max-pooling with kernel size 3 and stride 2 (VGG-like).
+     ** 이 부분이 잘 이해가지 않음 ㅜㅜ
+
+
+**Batch normalization : gradient vanishing이 일어나지 않도록 하는 아이디어 중 하나
+  (아래 참조에 링크)
 
 ## 테스트
 ### pooling 비교
@@ -47,3 +66,7 @@
 
 # 결론
 NLP에 CNN을 적용할 때에도, resNet을 활용해 더 깊은 모델을 만드는 것이 성능에 좋다. 
+
+# Reference
+- https://arxiv.org/pdf/1606.01781.pdf
+- https://shuuki4.wordpress.com/2016/01/13/batch-normalization-%EC%84%A4%EB%AA%85-%EB%B0%8F-%EA%B5%AC%ED%98%84/
