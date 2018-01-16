@@ -27,8 +27,15 @@
 # VDCNN architecture
 ## 모델링
 ![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F8TJSSEKD/_______-1.png?pub_secret=70f9720b8e)
+
+##convolutional block
 ![convoulutional block](https://files.slack.com/files-pri/T1J7SCHU7-F8TR77329/_______-2.png?pub_secret=b2ef5ebf73)
+
+# 테스트
+#### pooling
 ![result1](https://files.slack.com/files-pri/T1J7SCHU7-F8TMBQY5S/_______-3.png?pub_secret=492d56be4e)
+
+#### pooling
 ![result2](https://files.slack.com/files-pri/T1J7SCHU7-F8TMBRQLU/_______-4.png?pub_secret=69f667839a)
 
 # 결론
