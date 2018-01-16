@@ -29,9 +29,18 @@
 ![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F8TJSSEKD/_______-1.png?pub_secret=70f9720b8e)
 
 - 2 x (2+2+2+2) + 1 = 17 층의 convolution layers의 architecture
-- resNet과 VGG를 기반으로 모델링 
-- look-up-table : input layer 역할, 2D tensor 
-                  size = (fo, s) = s개의 단어 embedding, f0 = input text의 차원, RGB 역할
+- resNet과 VGG를 기반으로 모델링
+- look-up-table 
+    - input layer 역할, 2D tensor 
+    - size = (fo, s) = s개의 단어 embedding, f0 = input text의 차원, RGB 역할
+
+-temp conv layer 
+    - VGG 처럼 64 convolution layer of size 3
+
+- 두 가지 design rule 
+    - 같은 resolution을 가진 output이 출력되면, layer의 feature map 수는 같다
+    - resolution이 절반이 되면, layer의 feature map 수를 두배해준다
+    - => 메모리 사용량을 줄여줌
 
 
 ##convolutional block
@@ -42,17 +51,17 @@
   (mini-batch size일 경우 제외, 그 경우 다른 방식 사용)
 - filter의 크기가 작아서 필요한 parameter가 적기 때문에 convolution layer를 통하여 network의 depth를 많이 늘리는 것이 가능
 - 전체적인 architecture에서 depth 조절을 convolutional block 개수를 통해 조절
--  three types of down-sampling between blocks Ki and Ki+1 :
-     (i) The first convolutional layer of Ki+1 has stride 2 (ResNet-like).
-     (ii) Ki is followed by a k-max pooling layer where k is such that the resolution is halved
-     (iii) Ki is followed by max-pooling with kernel size 3 and stride 2 (VGG-like).
-** 이 부분이 잘 이해가지 않음 ㅜㅜ
-
+- three types of down-sampling between blocks Ki and Ki+1 :
+     - (i) The first convolutional layer of Ki+1 has stride 2 (ResNet-like).
+     - (ii) Ki is followed by a k-max pooling layer where k is such that the resolution is halved
+     - (iii) Ki is followed by max-pooling with kernel size 3 and stride 2 (VGG-like).
+     - ** 이 부분이 잘 이해가지 않음 ㅜㅜ
+ 
 
 **Batch normalization : gradient vanishing이 일어나지 않도록 하는 아이디어 중 하나
 (아래 참조에 링크)
 
-## 테스트
+## Experimental evaluation & result
 ### pooling 비교
 ![result1](https://files.slack.com/files-pri/T1J7SCHU7-F8TMBQY5S/_______-3.png?pub_secret=492d56be4e)
 - character embedding size 16, mini-batch size 128, learning rate 0.01, momintum 0.9로 학습
