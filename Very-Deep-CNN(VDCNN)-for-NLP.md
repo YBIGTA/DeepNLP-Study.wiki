@@ -25,11 +25,10 @@
 - CNN을 더 깊데 만들어보자!!
 
 # VDCNN architecture
-![Fig1](https://files.slack.com/files-pri/T25783BPY-F8S7WM57Z/screenshot.png?pub_secret=d2704fda2c)
-![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F8T563H8R/1.png)
-![convoulutional block](https://files.slack.com/files-pri/T1J7SCHU7-F8TQW3GHK/2.png)
-![result1](https://files.slack.com/files-pri/T1J7SCHU7-F8T5B3NHF/3.png)
-![result2](https://files.slack.com/files-pri/T1J7SCHU7-F8TR09ZV3/4.png)
 
+![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F8T563H8R/1.png?pub_secret=b748c1bd3a)
+![convoulutional block](https://files.slack.com/files-pri/T1J7SCHU7-F8TQW3GHK/2.png?pub_secret=43a6a56b69)
+![result1](https://files.slack.com/files-pri/T1J7SCHU7-F8T5B3NHF/3.png?pub_secret=a13081e752)
+![result2](https://files.slack.com/files-pri/T1J7SCHU7-F8TR09ZV3/4.png?pub_secret=32d31e952c)
 # 결론
 NLP에 CNN을 적용할 때에도, residual Network 를 활용해 점점 깊은 모델을 만드는 것이 성능에 좋다. 
