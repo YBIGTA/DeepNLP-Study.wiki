@@ -42,6 +42,14 @@
     - resolution이 절반이 되면, layer의 feature map 수를 두배해준다
     - => 메모리 사용량을 줄여줌
 
+- 기존에는 6층이 최고였지만, 이 방법을 통하여 더 많이 내려갈 수 있게 됨
+- optional shorcut : resNet의 방식대로 적용
+- filter : VGG의 방식대로 size 3만을 적용하여 3-gram 처럼 사용
+    - character level에서 연산하기 위하여 size를 키우지 않음
+
+- 마지막에 k-max pooling을 통하여 512 x k개의 feature를 뽑아낸 후, 벡터로 만들어 fully connected ReLU classifier로 분류
+- regularization을 위하여 temporal batch norm만 사용했으며, dropout은 사용하지 않음
+
 
 ## convolutional block
 ![convoulutional block](https://files.slack.com/files-pri/T1J7SCHU7-F8TR77329/_______-2.png?pub_secret=b2ef5ebf73)
