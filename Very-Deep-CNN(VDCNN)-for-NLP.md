@@ -44,11 +44,11 @@
      (i) The first convolutional layer of Ki+1 has stride 2 (ResNet-like).
      (ii) Ki is followed by a k-max pooling layer where k is such that the resolution is halved
      (iii) Ki is followed by max-pooling with kernel size 3 and stride 2 (VGG-like).
-     ** 이 부분이 잘 이해가지 않음 ㅜㅜ
+** 이 부분이 잘 이해가지 않음 ㅜㅜ
 
 
 **Batch normalization : gradient vanishing이 일어나지 않도록 하는 아이디어 중 하나
-  (아래 참조에 링크)
+       (아래 참조에 링크)
 
 ## 테스트
 ### pooling 비교
