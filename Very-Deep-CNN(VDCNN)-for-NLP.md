@@ -1,9 +1,32 @@
 # Abstract
-내용은 세가지로 요약할 수 있다.
-- Residual networks는 여러가지 길이의 path의 모임으로 볼 수 있다. -> main path와 skip connection
-- 그 path들은 서로 별로 연관성을 보이지 않는다, dependent하지 않다. -> emsenble이다.
-- 긴 path들은 거의 영향력이 없고 input에서 output까지 짧은 path들이 대부분의 영향력을 가진다.
-  - 예를 들어, 110 레이어라면 10-34 레이어짜리 path가 거의 대부분의 일을 한다.
+- character level의 연산
+- 적은 convolution과 pooling 사용으로 메모리 절약
+- 모델을 깊게 만들어 성능의 향상(29 convolution layers)
+
+# Introduction
+## 간략한 설명
+- neural network를 NLP에 적용하면 효과가 좋다
+- NLP의 단어들은 sequential하다고 생각되어 RNN으로 처리되는 경우가 많음
+- RNN 중 LSTM이 좋은 성능을 가지고 있다.
+  하지만, - eneric learning machine for sequence proccesing which is lacking task-specific structure
+- word embedding이 좋은 결과를 내고 있음
+
+- convNet은 원래 이미지의 특징을 뽑아내고 분류하기 위하여 사용되는 것이지만, NLP에도 적용
+- 좋은 모델의 경우 layer의 수가 계속 증가하는 추세
+- NLP에서는 문장의 계층적 구조를 잘 파악하는 것이 관건
+
+# Related Work
+## 이전 연구들에 대한 간략한 설명
+- cbow, n-gram, TF-IDF
+- RNN
+- CNN
+
+- 최근엔 RNN과 CNN을 혼합한 모델도 활발하게 연구되고 있음
+- CNN을 더 깊데 만들어보자!!
+
+- convNet은 원래 이미지의 특징을 뽑아내고 분류하기 위하여 사용되는 것이지만, NLP에도 적용
+- 좋은 모델의 경우 layer의 수가 계속 증가하는 추세
+- NLP에서는 문장의 계층적 구조를 잘 파악하는 것이 관건
 
 # Paper
 ## Residual networks에 대해 요약하면
@@ -104,5 +127,4 @@ layer를 많이 swap하면 이상한 값이 나온다.
 *stochastic depth training: training할 때도 sampling한 것만 학습시키는 것. 
 
 # 결론
-"residual networks가 왜 좋냐고? 더 깊으니까!"("going deeper", by He)는 거~짓
-ensemble처럼 작동해서 좋은 것이다.
+NLP에 CNN을 적용할 때에도, residual Network 를 활용해 점점 깊은 모델을 만드는 것이 성능에 좋다. 
