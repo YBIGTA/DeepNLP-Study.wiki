@@ -34,7 +34,7 @@
     - input layer 역할, 2D tensor 
     - size = (fo, s) = s개의 단어 embedding, f0 = input text의 차원, RGB 역할
 
--temp conv layer 
+- temp conv layer 
     - VGG 처럼 64 convolution layer of size 3
 
 - 두 가지 design rule 
