@@ -1,3 +1,5 @@
+https://kangbk0120.github.io/articles/2018-01/identity-mapping-in-deep-resnet
+
 # Identity Mappings in Deep Residual Networks
 <h6 align="right">강병규</h6>
 
