@@ -69,9 +69,9 @@ associate correlations with the latest memory._
    * ![Imgur](https://i.imgur.com/bZmVuAW.png)
    * ![Imgur](https://i.imgur.com/wV742rV.png)
 ## 3.2. Amazon Review Sentiment Analysis
-# 100 ~ 1014개 글자로 되어있는 리뷰만 골라서
-   ![Imgur](https://i.imgur.com/PLrL1AP.png)
-   ![Imgur](https://i.imgur.com/BeSTBjw.png)
+* 100 ~ 1014개 글자로 되어있는 리뷰만 골라서
+   * ![Imgur](https://i.imgur.com/PLrL1AP.png)
+   * ![Imgur](https://i.imgur.com/BeSTBjw.png)
 ## 3.3. Yahoo! Answers Topic Classification
 * 생략
 ## 3.4. 3.4. News Categorization in English
@@ -80,6 +80,6 @@ associate correlations with the latest memory._
 * dictionary-free design
 * 중국어, 일본어, 한국어는 글자 너무 많아서 힘들어
 * 중국어 병음 이용 - 다른 병음은 다른 글자
-   ![Imgur](https://i.imgur.com/kOWF7wd.png)
-   ![Imgur](https://i.imgur.com/oGGm2sY.png)
+   * ![Imgur](https://i.imgur.com/kOWF7wd.png)
+   * ![Imgur](https://i.imgur.com/oGGm2sY.png)
 
