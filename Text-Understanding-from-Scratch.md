@@ -39,5 +39,12 @@ of the output, making it easy for fully connected layers to
 associate correlations with the latest memory._
 * input sequence length = l , frame size = m 
 
+## 2.3 Model Design
 ![Imgur](https://i.imgur.com/S8saYxn.png)
+
+* 1 large ConvNet, 1 small ConvNet
+* 둘다 9개의 레이어 - 6 convolutional layers, 3 fully-connected layers
+   ![Imgur](https://i.imgur.com/wE3prVv.png)
+   ![Imgur](https://i.imgur.com/r0emfK3.png)
+* fully-connected layer 사이에 dropout
 
