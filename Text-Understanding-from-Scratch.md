@@ -1,3 +1,5 @@
+<a>https://arxiv.org/abs/1502.01710</a>
+
 # 1. Introduction
 
 * 텍스트를 단어, 구, 문장 단위로 나눠서 통계적 분류 -> domain dependent, pre-defined dictionary 필요-> *딥러닝 쓰자*
@@ -8,19 +10,22 @@
 * 두가지 접근
    1. ConvNets은 단어에 대한 지식을 요구하지 않음 - 문자 단위로 처리
 단어 기반 feature extractor나 word2vec이 필요하지 않음 단어 단위로 하면 차원 커져서 conv layer 적용하기 쉽지않음
-   2. 문법적인, 의미론적인 구조에 대한 지식 요구하지 않음 
-- structured prediction이나 language model이 필요하지 않음
+   2. 문법적인, 의미론적인 구조에 대한 지식 요구하지 않음 - structured prediction이나 language model이 필요하지 않음
 
 # 2. ConvNet Model Design
 
 ## 2.1 Key Modules
 * 1-D convolution between input and output
-* discrete input function 
-   * g(x) ∈ [1,l] -> R
-* discrete output function
-   * f(x) ∈ [1,k] -> R
-* convolution
-   * h(y) ∈ [1, ⌊(l-k)/d⌋ + 1] -> R
-* kernel function
+   * discrete input function 
+      * g(x) ∈ [1,l] -> R
+   * discrete kernel function
+      * f(x) ∈ [1,k] -> R
+   * convolution
+      * h(y) ∈ [1, ⌊(l-k)/d⌋ + 1] -> R
+      * ![Imgur](https://i.imgur.com/BeCxzeV.png)
+
+* max pooling
+   * [Imgur](https://i.imgur.com/Wv7oRx0.png)
+
 ![Imgur](https://i.imgur.com/S8saYxn.png)
 
