@@ -2,10 +2,9 @@
 
 # 1. Introduction
 
-* 텍스트를 단어, 구, 문장 단위로 나눠서 통계적 분류 -> domain dependent, pre-defined dictionary 필요-> *딥러닝 쓰자*
+* 텍스트를 단어, 구, 문장 단위로 나눠서 통계적 분류 -> domain dependent, pre-defined dictionary 필요-> * 딥러닝 쓰자 *
 * 대부분 lookup table이나 word2vec과 같이 단어로부터 피쳐를 추출하고 임베딩해서 모델에 넣음
 * 우리는 **사전학습된 임베딩 없이, 문자로부터 직접 학습하는 CNN 모델** 을 만들자
-* temporal Convolutional network
 
 * 두가지 접근
    1. ConvNets은 단어에 대한 지식을 요구하지 않음 - 문자 단위로 처리
@@ -26,6 +25,19 @@
 
 * max pooling
    * ![Imgur](https://i.imgur.com/Wv7oRx0.png)
+
+* non-linear activation function
+   * ReLU
+
+## 2.2 Character quantization
+* input으로 sequence of encoded characters 받음
+* 각각의 character 1-of-m encoding (m은 알파벳 개수)
+* 공백 등 알파벳에 포함되지 않는 문자는 all zero vector
+* _we quantize characters in backward order. This way, the latest
+reading on characters is always placed near the beginning
+of the output, making it easy for fully connected layers to
+associate correlations with the latest memory._
+* input sequence length = l , frame size = m 
 
 ![Imgur](https://i.imgur.com/S8saYxn.png)
 
