@@ -1,5 +1,5 @@
 <a>https://arxiv.org/abs/1502.01710</a>
-# Ybigta 10기 김우정
+* Ybigta 10기 김우정
 
 # 1. Introduction
 
