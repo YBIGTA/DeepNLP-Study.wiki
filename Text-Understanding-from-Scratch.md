@@ -1,4 +1,5 @@
 <a>https://arxiv.org/abs/1502.01710</a>
+# Ybigta 10기 김우정
 
 # 1. Introduction
 
@@ -13,7 +14,7 @@
 
 # 2. ConvNet Model Design
 
-## 2.1 Key Modules
+## 2.1. Key Modules
 * 1-D convolution between input and output
    * discrete input function 
       * g(x) ∈ [1,l] -> R
@@ -29,7 +30,7 @@
 * non-linear activation function
    * ReLU
 
-## 2.2 Character quantization
+## 2.2. Character quantization
 * input으로 sequence of encoded characters 받음
 * 각각의 character 1-of-m encoding (m은 알파벳 개수)
 * 공백 등 알파벳에 포함되지 않는 문자는 all zero vector
@@ -39,7 +40,7 @@ of the output, making it easy for fully connected layers to
 associate correlations with the latest memory._
 * input sequence length = l , frame size = m 
 
-## 2.3 Model Design
+## 2.3. Model Design
 ![Imgur](https://i.imgur.com/S8saYxn.png)
 
 * 1 large ConvNet, 1 small ConvNet
@@ -47,4 +48,25 @@ associate correlations with the latest memory._
    ![Imgur](https://i.imgur.com/wE3prVv.png)
    ![Imgur](https://i.imgur.com/r0emfK3.png)
 * fully-connected layer 사이에 dropout
+
+## 2.4. Data Augmentation using Thesaurus
+* 이미지에서 scaling, rotating, flipping 하는 것 처럼 텍스트도 해보자
+* 사람이 rephrase하면 좋겠지만...
+* 단어나 구를 유의어로 대체하자
+
+## 2.5. Comparison Modelsus
+1. bag-of-words model
+   * 빈도수 top 5000개
+   * multinomial logistic regression
+2. bag-of-centroid model via word2vec
+   * pretrained word2vec
+   * 5000개 centroid로 k-means
+   * 이 centroid로 똑같이 multinomial logistic regression
+
+# 3. Datasets and Results
+## 3.1. DBpedia Ontology Classification
+## 3.2. Amazon Review Sentiment Analysis
+## 3.3. Yahoo! Answers Topic Classification
+## 3.4. 3.4. News Categorization in English
+
 
