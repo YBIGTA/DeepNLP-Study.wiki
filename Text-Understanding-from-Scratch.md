@@ -25,7 +25,7 @@
       * ![Imgur](https://i.imgur.com/BeCxzeV.png)
 
 * max pooling
-   * [Imgur](https://i.imgur.com/Wv7oRx0.png)
+   * ![Imgur](https://i.imgur.com/Wv7oRx0.png)
 
 ![Imgur](https://i.imgur.com/S8saYxn.png)
 
