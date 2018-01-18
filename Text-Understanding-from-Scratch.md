@@ -66,8 +66,8 @@ associate correlations with the latest memory._
 # 3. Datasets and Results
 ## 3.1. DBpedia Ontology Classification
 * 1014개만 자름
-   ![Imgur](https://i.imgur.com/bZmVuAW.png)
-   ![Imgur](https://i.imgur.com/wV742rV.png)
+   * ![Imgur](https://i.imgur.com/bZmVuAW.png)
+   * ![Imgur](https://i.imgur.com/wV742rV.png)
 ## 3.2. Amazon Review Sentiment Analysis
 # 100 ~ 1014개 글자로 되어있는 리뷰만 골라서
    ![Imgur](https://i.imgur.com/PLrL1AP.png)
