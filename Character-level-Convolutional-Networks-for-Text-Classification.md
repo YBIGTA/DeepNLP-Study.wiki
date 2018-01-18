@@ -80,6 +80,13 @@ text data중에는 CNN의 성능을 확인할만한 large-scale datasets 이 없
 
 파랑이 best, 빨강이 worst
 
+<notation에 관해>
+ - “Lg” stands for “large” 
+ - “Sm” stands for “small”. 
+ - “w2v” is an abbreviation for “word2vec”
+ - “Lk” for “lookup table”.
+ - “Th” stands for thesaurus. 
+ - “Full” are 대소문자를 구분한것
 ### 5. Discussion
 
 아래 그림은 각 method별, 각 주제별 Char-CNN과의 오류율 차이%로 나타낸것. (양의 방향으로 막대가 간게 Char-CNN이 잘한것)
