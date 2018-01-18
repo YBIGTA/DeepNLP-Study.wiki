@@ -15,11 +15,11 @@
 ## 2.1 Key Modules
 * 1-D convolution between input and output
 * discrete input function 
- * g(x) ∈ [1,l] -> R
+   * g(x) ∈ [1,l] -> R
 * discrete output function
- * f(x) ∈ [1,k] -> R
+   * f(x) ∈ [1,k] -> R
 * convolution
- * h(y) ∈ [1, ⌊(l-k)/d⌋ + 1] -> R
+   * h(y) ∈ [1, ⌊(l-k)/d⌋ + 1] -> R
 * kernel function
 ![Imgur](https://i.imgur.com/S8saYxn.png)
 
