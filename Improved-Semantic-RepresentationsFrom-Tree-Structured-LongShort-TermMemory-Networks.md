@@ -26,6 +26,7 @@
 
 ## 2.1 Child-Sum Tree-LSTMs
 ![Imgur](https://i.imgur.com/wEykU51.jpg)
+![Imgur](https://i.imgur.com/tecqQ7n.png)
 
 *C(j)는 j번째 node의 children을 가리킨다.
 - 각각의 parameter matrix(W)를 Tree-LSTM unit의 component vector들과 ㅑinput, unit의 children의 hidden states 사이의 상관 관계를 encoding한 거로 이해하면 된다. 예를 들면 동사와 같이 의미적으로 중요한 word가 input으로 주어지면 $W^{(i)}$의 값이 1에 가깝게 된다.
