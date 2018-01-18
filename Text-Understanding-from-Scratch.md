@@ -44,7 +44,7 @@ associate correlations with the latest memory._
 
 * 1 large ConvNet, 1 small ConvNet
 * 둘다 9개의 레이어 - 6 convolutional layers, 3 fully-connected layers
-   ![Imgur](https://i.imgur.com/wE3prVv.png)
+   <img href = https://i.imgur.com/wE3prVv.png width = 100, height = 100></img>
    ![Imgur](https://i.imgur.com/r0emfK3.png)
 * fully-connected layer 사이에 dropout
 
