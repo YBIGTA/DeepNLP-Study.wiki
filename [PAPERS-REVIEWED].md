@@ -80,7 +80,7 @@
   </tr>
   <tr>
     <td>Text Understanding from Scratch (2015)</td>
-    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Text-Understanding-from-Scratchㄱ">review</a></td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Text-Understanding-from-Scratch">review</a></td>
     <td><a href="https://arxiv.org/abs/1502.01710">paper</a></td>
     <td>김우정</td>
     <td>18/01/18</td>
