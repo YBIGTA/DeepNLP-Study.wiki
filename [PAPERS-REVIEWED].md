@@ -44,7 +44,7 @@
     <td>18/01/11</td>
   </tr>
   <tr>
-    <td colspan="5">1. Residual networks는 여러가지 길이의 path의 모임으로 볼 수 있다. -> main path와 skip connection <br />
+    <td colspan="5">1. Residual networks는 여러가지 길이의 path의 모임이다. -> main path와 skip connection <br />
 2. 그 path들은 서로 별로 연관성을 보이지 않는다, dependent하지 않다. -> emsenble이다. <br />
 3. 긴 path들은 거의 영향력이 없고 input에서 output까지 짧은 path들이 대부분의 영향력을 가진다.</td>
   </tr>
