@@ -7,43 +7,105 @@
     <th>Date</th>
   </tr>
   <tr>
-    <td rowspan="2">Convolutional neural networks for sentence classification (2014)</td>
+    <td>Convolutional neural networks for sentence classification (2014)</td>
     <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/CNN-for-Sentence-Classification">review</a></td>
     <td><a href="https://arxiv.org/abs/1408.5882">paper</a></td>
     <td>조현호</td>
     <td>18/01/11</td>
   </tr>
   <tr>
-    <td colspan="4">Three</td>
+    <td colspan="5">Three</td>
   </tr>
   <tr>
-    <td rowspan="2">A Sensitivity Analysis of (and Practitioners' Guide to) Convolutional Neural Networks for Sentence Classification (2015)</td>
+    <td>A Sensitivity Analysis of (and Practitioners' Guide to) Convolutional Neural Networks for Sentence Classification (2015)</td>
     <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/sensitivity-analysis-of-cnn-for-sentence-classification">review</a></td>
     <td><a href="https://arxiv.org/abs/1510.03820">paper</a></td>
     <td>김혜림</td>
     <td>18/01/11</td>
   </tr>
   <tr>
-    <td colspan="4">Three</td>
+    <td colspan="5">Three</td>
   </tr>
   <tr>
-    <td rowspan="2">Deep Residual Learning for Image Recognition (2015)</td>
+    <td>Deep Residual Learning for Image Recognition (2015)</td>
     <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Day-02-Paper-Review:-ResNet">review</a></td>
     <td><a href="https://arxiv.org/abs/1512.03385">paper</a></td>
     <td>김지중</td>
     <td>18/01/11</td>
   </tr>
   <tr>
-    <td colspan="4">Three</td>
+    <td colspan="5">Three</td>
   </tr>
   <tr>
-    <td rowspan="2">Residual Networks Behave like ensembles of Relatively Shallow Networks (2016)</td>
+    <td>Residual Networks Behave like ensembles of Relatively Shallow Networks (2016)</td>
     <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Residual-Networks-Behave-Like-Ensembles-of-Relatively-Shallow-Networks">review</a></td>
     <td><a href="https://arxiv.org/abs/1605.06431">paper</a></td>
     <td>조용래</td>
     <td>18/01/11</td>
   </tr>
   <tr>
-    <td colspan="4">Three</td>
+    <td colspan="5">1. Residual networks는 여러가지 길이의 path의 모임으로 볼 수 있다. -> main path와 skip connection <br />
+2. 그 path들은 서로 별로 연관성을 보이지 않는다, dependent하지 않다. -> emsenble이다. <br />
+3. 긴 path들은 거의 영향력이 없고 input에서 output까지 짧은 path들이 대부분의 영향력을 가진다.</td>
+  </tr>
+  <tr>
+    <td>Identity Mappings in Deep Residual Networks (2016)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Identity-Mappings-in-Deep-Residual-Nets">review</a></td>
+    <td><a href="https://arxiv.org/abs/1603.05027">paper</a></td>
+    <td>강병규</td>
+    <td>18/01/18</td>
+  </tr>
+  <tr>
+    <td colspan="5">Three</td>
+  </tr>
+  <tr>
+    <td>Character level Convolutional Networks for Text Classification (2015)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Character-level-Convolutional-Networks-for-Text-Classification">review</a></td>
+    <td><a href="https://arxiv.org/abs/1509.01626">paper</a></td>
+    <td>고동영</td>
+    <td>18/01/18</td>
+  </tr>
+  <tr>
+    <td colspan="5">이 논문은 Character-level convolutional networks을 다양한 데이터셋에 시도해보았고 성능을 비교해보았다. 비교 대상은 전통적인 모델인 bag of words, n-grams, 그들의 TF-IDF버젼, 그리고 딥러닝 모델인 RNN, word-based CNN이었고, 비교 결과상당한 성능을 보였다.</td>
+  </tr>
+  <tr>
+    <td>Very Deep Convolutional Networks for Text Classification (2016)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Very-Deep-CNN(VDCNN)-for-NLP">review</a></td>
+    <td><a href="https://arxiv.org/abs/1606.01781">paper</a></td>
+    <td>김현우</td>
+    <td>18/01/18</td>
+  </tr>
+  <tr>
+    <td colspan="5">Three</td>
+  </tr>
+  <tr>
+    <td>Text Understanding from Scratch (2015)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Text-Understanding-from-Scratchㄱ">review</a></td>
+    <td><a href="https://arxiv.org/abs/1502.01710">paper</a></td>
+    <td>김우정</td>
+    <td>18/01/18</td>
+  </tr>
+  <tr>
+    <td colspan="5">Three</td>
+  </tr>
+  <tr>
+    <td>Improved Semantic Representations From Tree-Structured Long Short-Term Memory Networks (2015)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Improved-Semantic-RepresentationsFrom-Tree-Structured-LongShort-TermMemory-Networks">review</a></td>
+    <td><a href="https://arxiv.org/abs/1503.00075">paper</a></td>
+    <td>노혜미</td>
+    <td>18/01/18</td>
+  </tr>
+  <tr>
+    <td colspan="5">Three</td>
+  </tr>
+  <tr>
+    <td>A Convolutional Neural Network for Modeling Sentences (2014)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Review-of-a-paper-:-A-Convolutional-Neural-Network-for-Modeling-Sentences">review</a></td>
+    <td><a href="https://arxiv.org/abs/1404.2188">paper</a></td>
+    <td>이상헌</td>
+    <td>18/01/18</td>
+  </tr>
+  <tr>
+    <td colspan="5">We describe a convolutional architecture dubbed the Dynamic Convolutional Neural Network (DCNN) that we adopt for the semantic modelling of sentences</td>
   </tr>
 </table>
