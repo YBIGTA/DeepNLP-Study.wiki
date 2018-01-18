@@ -51,7 +51,7 @@ associate correlations with the latest memory._
 
 ## 2.4. Data Augmentation using Thesaurus
 * 이미지에서 scaling, rotating, flipping 하는 것 처럼 텍스트도 해보자
-* 사람이 rephrase하면 좋겠지만...
+* 사람이 rephrase하면 좋겠지만...흑
 * 단어나 구를 유의어로 대체하자
 
 ## 2.5. Comparison Modelsus
@@ -65,8 +65,21 @@ associate correlations with the latest memory._
 
 # 3. Datasets and Results
 ## 3.1. DBpedia Ontology Classification
+# 1014개만 자름
+   ![Imgur](https://i.imgur.com/bZmVuAW.png)
+   ![Imgur](https://i.imgur.com/wV742rV.png)
 ## 3.2. Amazon Review Sentiment Analysis
+# 100 ~ 1014개 글자로 되어있는 리뷰만 골라서
+   ![Imgur](https://i.imgur.com/PLrL1AP.png)
+   ![Imgur](https://i.imgur.com/BeSTBjw.png)
 ## 3.3. Yahoo! Answers Topic Classification
+* 생략
 ## 3.4. 3.4. News Categorization in English
-
+* 생략
+## 3.5. News Categorization in Chinese
+# dictionary-free design
+# 중국어, 일본어, 한국어는 글자 너무 많아서 힘들어
+# 중국어 병음 이용 - 다른 병음은 다른 글자
+   ![Imgur](https://i.imgur.com/kOWF7wd.png)
+   ![Imgur](https://i.imgur.com/oGGm2sY.png)
 
