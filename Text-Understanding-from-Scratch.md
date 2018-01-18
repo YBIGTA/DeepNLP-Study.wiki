@@ -2,13 +2,13 @@
 
 * 텍스트를 단어, 구, 문장 단위로 나눠서 통계적 분류 -> domain dependent, pre-defined dictionary 필요-> *딥러닝 쓰자*
 * 대부분 lookup table이나 word2vec과 같이 단어로부터 피쳐를 추출하고 임베딩해서 모델에 넣음
-* 우리는 *사전학습된 임베딩 없이, 문자로부터 직접 학습하는 CNN 모델*을 만들자
+* 우리는 **사전학습된 임베딩 없이, 문자로부터 직접 학습하는 CNN 모델** 을 만들자
 * temporal Convolutional network
 
 * 두가지 접근
- * 1. ConvNets은 단어에 대한 지식을 요구하지 않음 - 문자 단위로 처리
+ 1. ConvNets은 단어에 대한 지식을 요구하지 않음 - 문자 단위로 처리
 단어 기반 feature extractor나 word2vec이 필요하지 않음 단어 단위로 하면 차원 커져서 conv layer 적용하기 쉽지않음
- * 2. 문법적인, 의미론적인 구조에 대한 지식 요구하지 않음 - structured prediction이나 language model이 필요하지 않음
+ 2. 문법적인, 의미론적인 구조에 대한 지식 요구하지 않음 - structured prediction이나 language model이 필요하지 않음
 
 # 2. ConvNet Model Design
 
