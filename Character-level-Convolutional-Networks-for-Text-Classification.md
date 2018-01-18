@@ -1,6 +1,9 @@
 char-CNN논문 리뷰
 
 https://arxiv.org/abs/1509.01626
+
+(Submitted on 4 Sep 2015 (v1), last revised 4 Apr 2016 (this version, v3))
+
 수식
 https://godongyoung.github.io/%EB%94%A5%EB%9F%AC%EB%8B%9D/2018/01/15/Char-cnn_paper_review.html
 
