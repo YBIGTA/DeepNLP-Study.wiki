@@ -96,7 +96,7 @@
     <td>18/01/18</td>
   </tr>
   <tr>
-    <td colspan="5">Three</td>
+    <td colspan="5">tree-lstm의 두 가지 버전인 Dependency Tree-LSTM과 Constituency Tree-LSTM을 이용해 감성 분석과 문장간 유사도를 구하는 task를 수행했다. 감성 분석은 5가지 감성을 분류하는 것과 긍부정을 분류하는 게 있었는데 5가지 감성을 분류하는 것은 Constituency Tree-LSTM이 가장 뛰어났고 긍부정 분류는 Tree-LSTM말고 다른 모델이 뛰어났다. 문장간 유사도를 구하는 것은 Dependency Tree-LSTM이 가장 좋은 성능을 냈다.</td>
   </tr>
   <tr>
     <td>A Convolutional Neural Network for Modeling Sentences (2014)</td>
