@@ -6,6 +6,7 @@
 - BLSTM의 제일 위에 전체 문장의 label들을 디코드하기 위해 sequential CRF를 사용했다.
 - POS tagging과 named entity recognition(NER)두 개의 labeling task로 평가를 했다.
 
+
 ## 2. Neural Network Architecture
 - bottom부터 top까지 차례차례 소개하겠다.
 
@@ -49,4 +50,29 @@ y* = $argmax_{y\in y(z)} p(y|z; W,b)$
 - CRF model은 두 개의 연속적인 label들 간의 interaction만 고려한다.
 - Viterbi 알고리즘을 사용해서 효율적으로 decoding한다. [Viterbi 알고리즘](https://ratsgo.github.io/machine%20learning/2017/11/10/CRF/)
 
+### 2.4. BLSTM-CNNs-CRF
+- BLSTM의 output vector들을 CRF layer에 feed해서 model을 만들었다.
+![Imgur](https://i.imgur.com/KGp1Wrd.png)
 
+- 각각의 단어에 대해, character-level representation은 CNN에 char embeddings을 input으로 넣어서 계산됐다.(2.1. 참고)
+- character-level representation vector는 BLSTM에 feed되기 위해 word embedding vector와 concatenate된다. (?)
+- 가장 좋은 label sequence를 디코드하기 위해 BLSTM의 output vector들은 CRF layer로 feed된다.
+- 위의 그림에서도 보여지듯이, dropout layer는 BLSTM의 input과 output vector 모두에 적용된다.
+- 실험에서 dropout을 사용하는 것이 상당히 model의 성능을 향상했다.
+
+
+## 3. Network Training
+- neural network를 학습시키는데의 detail을 제공하겠다.
+
+### 3.1. Parameter Initialization
+**Word Embeddings**<p>
+- 각각 다른 set으로 GloVe 100-dim embeddings, Senna 50-dim embeddings, Word2Vec 300-dim을 사용했다. (pre-trained embedding을 사용했다는 뜻인 듯)
+- pretrained word embeddings의 효과를 검증하기 위해 random하게 초기화된 100-dim embeddings도 사용했다. (uniformly sampled from range [$-\sqrt\frac{3}{dim},+\sqrt\frac{3}{dim}$])
+
+**Character Embeddings**<p>
+- uniformly sampled from range [$-\sqrt\frac{3}{dim},+\sqrt\frac{3}{dim}$]
+- dim은 30으로 설정했다.
+
+**Weight Matrices and Bias Vectors**
+- matrix parameter들은 [$-\sqrt\frac{6}{r+c},+\sqrt\frac{6}{r+c}$]에서 uniform sample로 random하게 초기화됐다.(r과 c는 행과 열의 개수)
+- LSTM의 forget gate의 bias $b_f$만 1.0으로 초기화 하고, 나머지 bias vector들은 0으로 초기화했다.
