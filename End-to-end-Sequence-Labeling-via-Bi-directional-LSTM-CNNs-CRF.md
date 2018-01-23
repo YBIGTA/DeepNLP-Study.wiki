@@ -1,0 +1,52 @@
+## 1. Introduction
+- 완전히 end-to-end model이다. 
+- 그래서 feature engineering도 필요없고 data 전처리도 필요없고 pre-trained word embedding도 필요없다!
+- 우선 단어의 character-level의 정보를 character-level의 representation으로 인코딩하기 위해 CNN을 사용했다.
+- 그리고 character-level과 word-level의 representation을 섞고 bi-directional LSTM에 feed했다. 이렇게 하면 각각의 단어의 맥락 정보를 모델링할 수 있다고 한다.
+- BLSTM의 제일 위에 전체 문장의 label들을 디코드하기 위해 sequential CRF를 사용했다.
+- POS tagging과 named entity recognition(NER)두 개의 labeling task로 평가를 했다.
+
+## 2. Neural Network Architecture
+- bottom부터 top까지 차례차례 소개하겠다.
+
+### 2.1. CNN for Character-level Representation
+- CNN은 형태론적인 정보를 추출하는데 효과적이다.(어간, 어미...)
+![Imgur](https://i.imgur.com/wzS3nhn.png)
+
+-dashed arrows: dropout layer
+
+- character-level representation을 뽑아냈다.
+- character embedding만 CNN의 input으로 사용했다.
+- character embedding이 CNN의 input이 되기 전에 dropout layer를 사용했다.
+ 
+### 2.2. Bi-directional LSTM
+- 많은 sequence labeling task들에서는 이전 context와 이후 context를 모두 이용하는 게 좋다.
+- 하지만 LSTM의 hidden state $h_t$는 이전 context에서만 정보를 가져온다. 
+- 이러한 단점을 보완한게 바로 Bi-directional LSTM이다.
+- 기본적인 아이디어는 각각의 forward hidden state와 backward hidden state를 이용해 이전과 이후 정보를 이용하자는 것이다. <p>
+두 개의 hidden state는 final output을 위해 concatenate 된다.
+
+### 2.3. CRF
+- conditional random field의 약자
+- 각각의 label을 독립적으로 디코드 하는게 아니라, 주변을 보고 labeling을 한다고 보면 될 것 같다.
+- 주어진 input sequence에 대해 주변부를 보고 제일 좋은 label chain을 찾는 것이다.
+- 예를 들어, POS tagging에서 형용사 다음에 동사보다는 형용사가 올 확률이 높다. 그렇다면 label chain은 명사-동사가 아닌 명사-형용사가 더 좋을 것이다.
+- z는 일반적인(generic) input sequence를 나타내고, z = {$z_1$, ..., $z_n$} 이다. $z_i$는 i번째 단어에 대한 input vector이다.
+- y는 z에 대한 label의 일반적인 sequence이다. y = {$y_1$, ..., $y_n$} (위와 같이 input이 주어졌을 때, 보통의 label)
+- y(z)는 z에 대한 가능한 label sequence의 집합을 나타낸다.
+- z가 주어졌을 때, 모든 가능한 label sequence y에 대한 conditional probability는 다음과 같이 정의된다.
+![Imgur](https://i.imgur.com/X0jYbXK.png)
+
+- $\psi_i(y',y,z)=exp(W^T_{y',y}z_i+b_{y',y})$
+- $W^T_{y',y}$와 $b_{y',y}$는 label pair (y',y)에 대한 weight vector와 bias
+
+- CRF 학습을 위해 maximum conditional likelihood estimation을 쓴다.
+- training set ${(z_i,y_i)}$에 대한 log-likelihood는 다음과 같다. <p>
+L(W,b) = $\sum_i logp(y|z;W,b)$
+- maximum likelihood training은 L(W,b)가 최대가 되는 parameter들을 선택한다.
+- decoding은 가장 높은 conditional probability로 label sequence y*을 찾는 것이다.<p>
+y* = $argmax_{y\in y(z)} p(y|z; W,b)$
+- CRF model은 두 개의 연속적인 label들 간의 interaction만 고려한다.
+- Viterbi 알고리즘을 사용해서 효율적으로 decoding한다. [Viterbi 알고리즘](https://ratsgo.github.io/machine%20learning/2017/11/10/CRF/)
+
+
