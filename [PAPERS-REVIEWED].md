@@ -76,7 +76,8 @@
     <td>18/01/18</td>
   </tr>
   <tr>
-    <td colspan="5">Three</td>
+    <td colspan="5">resNet 이전에는 text에 CNN을 적용하면, 최대 6개의 layer만 쌓을 수 있었다. 하지만,
+resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 다른 NLP기법보다 좋았다. </td>
   </tr>
   <tr>
     <td>Text Understanding from Scratch (2015)</td>
