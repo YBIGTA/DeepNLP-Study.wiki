@@ -23,9 +23,6 @@ input X 는 x1, ... xT 까지 n차원 벡터를 timestep T 만큼 정렬해놓�
 
 <a href="https://imgbb.com/"><img src="https://image.ibb.co/dYyKRw/image.png" alt="image" border="0"></a><br />
 
-
-<a href="https://imgbb.com/"><img src="https://image.ibb.co/dYyKRw/image.png" alt="image" border="0"></a><br />
-
 그럼 T timesteps 와 m차원을 가진 sequence Z가 생깁니다.
 
 
