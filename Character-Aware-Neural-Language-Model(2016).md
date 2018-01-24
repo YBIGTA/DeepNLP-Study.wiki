@@ -1,7 +1,7 @@
 # Abstract
-- character level의 연산
-- 적은 convolution과 pooling 사용으로 메모리 절약
-- 모델을 깊게 만들어 성능의 향상(29 convolution layers)
+- CNN, highway Netwook, LSTM, RNN-LM 모델 사용
+- 형태소가 많은 언어에 유리(아랍어, 체코어, 프랑스어, 독일어, 스페인어, 러시아어 등)
+- character 단위의 모델링은 semantic, orthographic information을 동시에 알아낼 수 있음
 
 # Introduction
 #### 간략한 배경 설명
