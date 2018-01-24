@@ -11,73 +11,24 @@
 ### Architecture
 ![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F8Y07F6R2/1.png?pub_secret=dbbe3eb60e)
 ### RNN
-- cbow, n-gram, TF-IDF
-- RNN
-- CNN
+### LSTM
+### RNN-LM
+### char-CNN
+### highway network
 
-- 최근엔 RNN과 CNN을 혼합한 모델도 활발하게 연구되고 있음
-- CNN을 더 깊데 만들어보자!!
+# Experimental Setup
+### Optimization
 
-# VDCNN architecture
+# Result
+### English Penn Treebank
+### Other Language
 
-
-- 2 x (2+2+2+2) + 1 = 17 층의 convolution layers의 architecture
-- resNet과 VGG를 기반으로 모델링
-- look-up-table 
-    - input layer 역할, 2D tensor 
-    - size = (fo, s) = s개의 단어 embedding, f0 = input text의 차원, RGB 역할
-
-- temp conv layer 
-    - VGG 처럼 64 convolution layer of size 3
-
-- 두 가지 design rule 
-    - 같은 resolution을 가진 output이 출력되면, layer의 feature map 수는 같다
-    - resolution이 절반이 되면, layer의 feature map 수를 두배해준다
-    - => 메모리 사용량을 줄여줌
-
-- 기존에는 6층이 최고였지만, 이 방법을 통하여 더 많이 내려갈 수 있게 됨
-- optional shorcut : resNet의 방식대로 적용
-- filter : VGG의 방식대로 size 3만을 적용하여 3-gram 처럼 사용
-    - character level에서 연산하기 위하여 size를 키우지 않음
-
-- 마지막에 k-max pooling을 통하여 512 x k개의 feature를 뽑아낸 후, 벡터로 만들어 fully connected ReLU classifier로 분류
-- regularization을 위하여 temporal batch norm만 사용했으며, dropout은 사용하지 않음
-
-
-## convolutional block
-![convoulutional block](https://files.slack.com/files-pri/T1J7SCHU7-F8TR77329/_______-2.png?pub_secret=b2ef5ebf73)
-
-- sequential of two convolution layers, each followed by a temporal Batch Norm and ReLU
-- Temporal batch normalization 는 batch normalization과 비슷한 regularization 사용 
-  (mini-batch size일 경우 제외, 그 경우 다른 방식 사용)
-- filter의 크기가 작아서 필요한 parameter가 적기 때문에 convolution layer를 통하여 network의 depth를 많이 늘리는 것이 가능
-- 전체적인 architecture에서 depth 조절을 convolutional block 개수를 통해 조절
-- three types of down-sampling between blocks Ki and Ki+1 :
-     - (i) The first convolutional layer of Ki+1 has stride 2 (ResNet-like).
-     - (ii) Ki is followed by a k-max pooling layer where k is such that the resolution is halved
-     - (iii) Ki is followed by max-pooling with kernel size 3 and stride 2 (VGG-like).
-     - ** 이 부분이 잘 이해가지 않음 ㅜㅜ
- 
-
-**Batch normalization : gradient vanishing이 일어나지 않도록 하는 아이디어 중 하나
-(아래 참조에 링크)
-
-## Experimental evaluation & result
-### pooling 비교
-![result1](https://files.slack.com/files-pri/T1J7SCHU7-F8TMBQY5S/_______-3.png?pub_secret=492d56be4e)
-- character embedding size 16, mini-batch size 128, learning rate 0.01, momintum 0.9로 학습
-- max-pooling이 다른 pooling기법보다 효과가 좋았다.
-- 모델이 깊어질수록 성능이 좋아졌다.
-- 다른 convNet보다 성능이 졸다.
-- layer가 29개일때 성능이 가장 좋았으며, layer 49개에 대해서는 학습에 실패
-
-### residual network 비교
-![result2](https://files.slack.com/files-pri/T1J7SCHU7-F8TMBRQLU/_______-4.png?pub_secret=69f667839a)
-- resNet을 적용한 것이 적용하지 않은 것보다 더 결과가 좋다.
-- resNet을 통하여 모델이 깊어질 때 accuracy degradation문제를 해결 할 수 있다.
-
-# 결론
-NLP에 CNN을 적용할 때에도, resNet을 활용해 더 깊은 모델을 만드는 것이 성능에 좋다. 
+# Discussion
+### Learned Word Representation
+### Learned Character N-gram Representation
+### Highway Layer
+### Effect of Corpus/Vocab size
+### Further Observation
 
 # Reference
 - https://www.aaai.org/ocs/index.php/AAAI/AAAI16/paper/viewFile/12489/12017
