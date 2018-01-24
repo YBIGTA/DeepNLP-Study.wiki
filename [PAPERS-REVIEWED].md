@@ -24,7 +24,7 @@
     <td>18/01/11</td>
   </tr>
   <tr>
-    <td colspan="5">Three</td>
+    <td colspan="5">CNN 을 통한 Sensitivity Analysis 실험을 진행한 논문이다. 이 논문에서는 practical하게 어떤 parameter가 학습에 최적화되어 있는지를 알려주고 있다 </td>
   </tr>
   <tr>
     <td>Deep Residual Learning for Image Recognition (2015)</td>
