@@ -14,7 +14,13 @@
 ### LSTM
 ### RNN-LM
 ### char-CNN
+- input : embedding한 characters를 이어붙인 matrix 
+- filter : n-gram의 역할, 100~1000개의 filter를 가짐
+- max-pooling 사용
 ### highway network
+![highway](https://files.slack.com/files-pri/T1J7SCHU7-F8Y783T3P/highway.png?pub_secret=978ef53ff1)
+- residual network의 상위호환버전, LSTM의 memory cell과 비슷한 역할
+- main path와 shortcut path의 반영비율을 조정
 
 # Experimental Setup
 - Data set
@@ -22,8 +28,9 @@
 - 평가척도 : PPL
     - PPL(Perplexity of a model over a sequence )
     - ![ppl](https://files.slack.com/files-pri/T1J7SCHU7-F8Y0D2Y91/ppl.png?pub_secret=09ccdf19be)
-    - NLL(Negative log-likelihood ()
+    - NLL(Negative log-likelihood)
     - ![nll](https://files.slack.com/files-pri/T1J7SCHU7-F8Y6T28A1/nll.png?pub_secret=c5d85f9b2f)
+    - ![rnnlm](https://files.slack.com/files-pri/T1J7SCHU7-F8Y3G4Q1J/rnnlm.png?pub_secret=3c6ad31905)
 
 - English Penn Treebank 를 사용하여 hyperparmeter를 조정한 후, 이것을 다른 언어에 적용
 - singleton word 만 <unk>로 바꿈
