@@ -8,7 +8,7 @@ RNN 특히 LSTM 은 문서 분류나 언어 번역처럼 굉장히 긴 sequence�
 
 ## Model 설명
 
-![model](https://ibb.co/jRY5Gw)
+![model](https://preview.ibb.co/kDrsww/Quasi_Recurrent_Neural_Networks_The_Neural_Perspective_2018_01_24_23_26_14.png)
 
 <a href="https://ibb.co/jRY5Gw"><img src="https://preview.ibb.co/kDrsww/Quasi_Recurrent_Neural_Networks_The_Neural_Perspective_2018_01_24_23_26_14.png" >
 
