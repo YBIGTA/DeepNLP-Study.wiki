@@ -87,5 +87,4 @@
 NLP에 CNN을 적용할 때에도, resNet을 활용해 더 깊은 모델을 만드는 것이 성능에 좋다. 
 
 # Reference
-- https://arxiv.org/pdf/1606.01781.pdf
-- https://shuuki4.wordpress.com/2016/01/13/batch-normalization-%EC%84%A4%EB%AA%85-%EB%B0%8F-%EA%B5%AC%ED%98%84/
+- https://www.aaai.org/ocs/index.php/AAAI/AAAI16/paper/viewFile/12489/12017
