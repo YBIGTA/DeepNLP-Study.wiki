@@ -7,7 +7,7 @@ RNN 특히 LSTM 은 문서 분류나 언어 번역처럼 굉장히 긴 sequence�
 
 ### Model
 
-![model](https://imgur.com/a/HqpBZ)
+<a href="https://ibb.co/jRY5Gw"><img src="https://preview.ibb.co/kDrsww/Quasi_Recurrent_Neural_Networks_The_Neural_Perspective_2018_01_24_23_26_14.png" alt="Quasi Recurrent Neural Networks The Neural Perspective 2018 01 24 23 26 14" border="0" /></a>
 
 QRNN 의 각각의 layer는 CNN 에서의 convolution과 pooling layer 이 두개의 subcomponents로 구성되어 있습니다.
 
