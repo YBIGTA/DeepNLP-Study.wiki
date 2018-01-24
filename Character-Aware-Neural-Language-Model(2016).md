@@ -4,19 +4,13 @@
 - character 단위의 모델링은 semantic, orthographic information을 동시에 알아낼 수 있음
 
 # Introduction
-#### 간략한 배경 설명
-- neural network를 NLP에 적용하면 효과가 좋다
-- NLP의 단어들은 sequential하다고 생각되어 RNN으로 처리되는 경우가 많음
-- RNN 중 LSTM이 좋은 성능을 가지고 있다.
-  하지만, generic learning machine for sequence proccesing which is lacking task-specific structure
-- word embedding이 좋은 결과를 내고 있음
+- Penn Treebank corpus 분석시에 parameter를 60% 줄일 수 있었다.
+- 형태소가 많은 언어에서 이 모델이 더 적은 parameter로도 성능이 좋았다.
 
-- convNet은 원래 이미지의 특징을 뽑아내고 분류하기 위하여 사용되는 것이지만, NLP에도 적용
-- 좋은 모델의 경우 layer의 수가 계속 증가하는 추세
-- NLP에서는 문장의 계층적 구조를 잘 파악하는 것이 관건
-
-# Related Work
-#### 이전 연구들에 대한 간략한 설명
+# Model
+### Architecture
+![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F8Y07F6R2/1.png?pub_secret=dbbe3eb60e)
+### RNN
 - cbow, n-gram, TF-IDF
 - RNN
 - CNN
@@ -25,8 +19,7 @@
 - CNN을 더 깊데 만들어보자!!
 
 # VDCNN architecture
-## architecture
-![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F8TJSSEKD/_______-1.png?pub_secret=70f9720b8e)
+
 
 - 2 x (2+2+2+2) + 1 = 17 층의 convolution layers의 architecture
 - resNet과 VGG를 기반으로 모델링
