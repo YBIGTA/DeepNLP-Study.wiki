@@ -76,3 +76,53 @@ y* = $argmax_{y\in y(z)} p(y|z; W,b)$
 **Weight Matrices and Bias Vectors**
 - matrix parameter들은 [$-\sqrt\frac{6}{r+c},+\sqrt\frac{6}{r+c}$]에서 uniform sample로 random하게 초기화됐다.(r과 c는 행과 열의 개수)
 - LSTM의 forget gate의 bias $b_f$만 1.0으로 초기화 하고, 나머지 bias vector들은 0으로 초기화했다.
+
+## 3.2. Optimization Algorithm
+- batch size 10에 momentum 0.9로 mini batch SGD를 사용했다.
+- 초기 학습율은 POS tagging은 0.01, NER은 0.015로 했다.
+- training의 각 epoch당 lr = lr/(1+$p_t$)로 학습율을 업데이트 했다. (decay rate p=0.05, t는 epoch 수)
+- gradient exploding 효과를 줄이기 위해 gradient clipping을 사용했다.
+- 다른 최적화 알고리즘도 써봤는데 SGD with momentum과 gradient clipping보다 좋은 게 없었다.
+
+**Early Stopping**<p>
+- 최적의 parameter들이 나타났을 때 멈췄다.
+
+**Fine Tuning**<p>
+- 각각의 embeddings에 대해 gradient updates동안 변경하면서 fine-tune했다.
+
+**Dropout Training**<p>
+- overfitting을 완화하기 위해 사용했다.
+- CNN에 input으로 넣기 전 character embeddings와 BLSTM의 input과 output vector 모두에 적용했다.
+- dropout rate를 0.5로 고정시켰다.
+- dropout을 써서 model에 상당한 향상이 있었다.
+
+
+## 4. Experiments
+
+### 4.1. Data Sets
+**POS Tagging**<p>
+- Wall Street Journal (WSJ) portion of Penn Treebank (PTB): 45개의 다른 POS tag들을 포함하고 있다.(English)
+**NER**<p>
+- CoNLL 2003 shared task: PERSON, LOCATION, ORGANIZATION, MISC의 4개의 다른 타입의 개체명을 포함하고 있다.(English)
+- standard BIO2 대신 BIOES tagging scheme을 사용했다.<p>
+*data set에 전혀 전처리를 하지 않았다.*
+
+### 4.2. Main Results
+![Imgur](https://i.imgur.com/EVkMIee.png)
+
+- 모두 GloVe 100-dim word embeddings를 사용했다.
+- BLSTM이 BRNN보다 두 가지 task모두에서 나았다.
+- BLSTM-CNN model은 상당히 BLSTM model을 뛰어넘었다. (언어적 sequence labeling task에서는 char-level representation이 중요하다는 것을 보여준다.)
+- 마지막으로 CRF layer를 더하니 성능이 BLSTM-CNN보다 상당히 향상됐다.
+
+### 4.4 Word Embeddings
+![Imgur](https://i.imgur.com/jszq7gV.png)
+
+- random embeddings를 쓰는 것보다 pretrained word embeddings를 쓰는 게 상당한 향상을 이뤄냈다.
+- NER이 훨씬 더 pretrained embeddings에 영향을 많이 받았다.
+
+
+## 5. Conclusion
+- sequence labeling을 하는 완전한 end-to-end model이다.
+- 우리의 model은 multi-task learning 접근법을 통해 더 발전될 수 있을 것이다. 
+
