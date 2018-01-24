@@ -36,6 +36,7 @@
 - y는 z에 대한 label의 일반적인 sequence이다. y = {$y_1$, ..., $y_n$} (위와 같이 input이 주어졌을 때, 보통의 label)
 - y(z)는 z에 대한 가능한 label sequence의 집합을 나타낸다.
 - z가 주어졌을 때, 모든 가능한 label sequence y에 대한 conditional probability는 다음과 같이 정의된다.
+
 ![Imgur](https://i.imgur.com/X0jYbXK.png)
 
 - $\psi_i(y',y,z)=exp(W^T_{y',y}z_i+b_{y',y})$
@@ -45,8 +46,8 @@
 - training set ${(z_i,y_i)}$에 대한 log-likelihood는 다음과 같다. <p>
 L(W,b) = $\sum_i logp(y|z;W,b)$
 - maximum likelihood training은 L(W,b)가 최대가 되는 parameter들을 선택한다.
-- decoding은 가장 높은 conditional probability로 label sequence y*을 찾는 것이다.<p>
-y* = $argmax_{y\in y(z)} p(y|z; W,b)$
+- decoding은 가장 높은 conditional probability로 label sequence $y^*$을 찾는 것이다.<p>
+$y^*$ = $argmax_{y\in y(z)} p(y|z; W,b)$
 - CRF model은 두 개의 연속적인 label들 간의 interaction만 고려한다.
 - Viterbi 알고리즘을 사용해서 효율적으로 decoding한다. [Viterbi 알고리즘](https://ratsgo.github.io/machine%20learning/2017/11/10/CRF/)
 
