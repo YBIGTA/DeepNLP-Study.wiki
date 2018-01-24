@@ -23,18 +23,21 @@ input X 는 x1, ... xT 까지 n차원 벡터를 timestep T 만큼 정렬해놓�
 
 <a href="https://imgbb.com/"><img src="https://image.ibb.co/dYyKRw/image.png" alt="image" border="0"></a><br />
 
-QRNN은 m filters의 bank를 가지고 timestep dimesion에서 convolutioning을 합니다. 그럼 T timesteps 와 m차원을 가진 sequence Z가 생깁니다.
 
-다음 token을 예측하기 쉬우려면 filter는 다음 timestep들의 정보에 접근하기 위해서 어떤 주어진 Timestep에 대한 계산을 해서는 안됩니다(?) -- 즉 미래를 맞추는데에 미래의 정보에 의존하면 안 된다!!
+<a href="https://imgbb.com/"><img src="https://image.ibb.co/dYyKRw/image.png" alt="image" border="0"></a><br />
 
-즉, 넓이 k짜리 필터를 가지고 각 Zt는  x(t-k+1) through xt 에만 depends합니다.
+그럼 T timesteps 와 m차원을 가진 sequence Z가 생깁니다.
 
- This concept, known as a 
 
- (van den Oord et al., 2016), is implemented by padding the input to the left by the convolution’s filter size minus one. -- 인풋을 패딩시킨다??
 
---미래의 정보를 반영하지 않기 위해 쓰는 기법 - **masked convolution**
+다음 token을 예측하는 모델을 만드려면 filter는 다음 timestep들의 정보에 접근하면 안됩니다. -- 즉 미래를 맞추는데에 미래의 정보에 의존하면 안 된다!!
 
+<a href="https://ibb.co/f1Hztb"><img src="https://preview.ibb.co/dUgQYb/image.png" alt="image" border="0"></a><br />
+
+위의 그림에서 보듯이 넓이 k짜리 필터로 convolutioning을 하면서
+ 각 Zt는  x(t-k+1) through xt 에만 의존 합니다. 이 개념을 **masked convolution**(van den Oord et al., 2016) 이라고 합니다.
+
+ * masked convolution - padding the input to the left by the convolution’s filter size minus one
 https://theneuralperspective.com/2016/12/16/quasi-recurrent-neural-networks/
 
 
