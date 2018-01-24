@@ -120,5 +120,15 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
     <td colspan="5">어떤 전처리도 필요하지 않은 end-to-end sequence labeling을 했다. bi-directional LSTM, CNN, CRF을 한꺼번에
  사용했다. CNN을 이용해 char representaion을 만들어내고, word-embeddings와 concatenate한 다음 BLSTM에 넣었다. 그리고 마지막 층에서 CRF를 이용해 label을 예측했다.</td>
   </tr>
+  <tr>
+    <td>Character-Word LSTM Language Models (2017)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Character-Word-LSTM-Language-Models-paper-review">review</a></td>
+    <td><a href="https://arxiv.org/abs/1704.02813">paper</a></td>
+    <td>고동영</td>
+    <td>18/01/26</td>
+  </tr>
+  <tr>
+    <td colspan="5">Character-Word를 둘다 사용하는 LSTM으로써 word based의 문제를 해결하고, 파라미터 수를 줄였다. Character 단위의 정보는 단어의 비슷함을 알려주기도 하고 unknown word나 infrequent word 대해서도 적용할 수 있어 모델의 성능을 높여준다. 영어와 네덜란드어로 이를 실험하여 확인해보았다.</td>
+  </tr>
   
 </table>
