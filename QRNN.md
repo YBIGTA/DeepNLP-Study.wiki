@@ -42,10 +42,19 @@ https://theneuralperspective.com/2016/12/16/quasi-recurrent-neural-networks/
 larger widths are especially important for character-level tasks.
 
 
-**zone out?** https://www.google.co.kr/search?q=zone+out+deep+learning&client=safari&rls=en&dcr=0&source=lnms&sa=X&ved=0ahUKEwizt8aWv-7YAhVKHJQKHZ4GDfsQ_AUICSgA&biw=887&bih=886&dpr=2
+
+  \* 는 masked convolution를 의미하며 W 는 모두 k x n x m 차원입니다.
+
+예를 들어, k (filter의 width)가 2 면, lstm 같은 식을 갖게 됩니다.
+
+<a href="https://imgbb.com/"><img src="https://image.ibb.co/e8idmw/image.png" alt="image" border="0"></a>
+
+### pooling
+
+<a href="https://ibb.co/hu0xeG"><img src="https://preview.ibb.co/fMPOKG/image.png" alt="image" border="0"></a><br />
 
 
-skip connection : a **DenseNet** with L layers has feed-forward or convolutional connections between every pair of layers, for a total of L(L−1). 
+
 
 
 deep voice http://research.baidu.com/deep-voice-production-quality-text-speech-system-constructed-entirely-deep-neural-networks/
