@@ -21,6 +21,8 @@ QRNN 의 각각의 layer는 CNN 에서의 convolution과 pooling layer 이 두�
 
 input X 는 x1, ... xT 까지 n차원 벡터를 timestep T 만큼 정렬해놓은 sequence입니다.
 
+<a href="https://imgbb.com/"><img src="https://image.ibb.co/dYyKRw/image.png" alt="image" border="0"></a><br /><a target='_blank' href='https://ko.imgbb.com/'>image host</a><br />
+
 QRNN은 m filters의 bank를 가지고 timestep dimesion에서 convolutioning을 합니다. 그럼 T timesteps 와 m차원을 가진 sequence Z가 생깁니다.
 
 다음 token을 예측하기 쉬우려면 filter는 다음 timestep들의 정보에 접근하기 위해서 어떤 주어진 Timestep에 대한 계산을 해서는 안됩니다(?) -- 즉 미래를 맞추는데에 미래의 정보에 의존하면 안 된다!!
