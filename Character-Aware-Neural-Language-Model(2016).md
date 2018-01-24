@@ -23,7 +23,6 @@
 - main path와 shortcut path의 반영비율을 조정
 
 # Experimental Setup
-- Data set
 ![dataset](https://files.slack.com/files-pri/T1J7SCHU7-F8YUELVL6/dataset.png?pub_secret=c821de52a5)
 
 - 평가척도 : PPL
