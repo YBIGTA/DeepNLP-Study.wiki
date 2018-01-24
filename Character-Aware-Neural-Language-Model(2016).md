@@ -25,9 +25,20 @@
     - NLL(Negative log-likelihood ()
     - ![nll](https://files.slack.com/files-pri/T1J7SCHU7-F8Y6T28A1/nll.png?pub_secret=c5d85f9b2f)
 
+- English Penn Treebank 를 사용하여 hyperparmeter를 조정한 후, 이것을 다른 언어에 적용
+- singleton word 만 <unk>로 바꿈
+
 ### Optimization
+![architecture2](https://files.slack.com/files-pri/T1J7SCHU7-F8Y3JUETC/architecture2.png?pub_secret=d34c04a649)
+- stochastic gradient descent 방식으로 오차역전파 
+- train for 25 epochs on non-Arabic and 30 epochs on Arabic data
+- dropout 방식 사용
+    - probability 0.5 on the LSTM input-to-hidden layers (except on the initial Highway to LSTM layer) and the hidden-to-output softmax layer.
+- gradient norm <= 5
+- cluster = ceiling(square_root(V))
 
 # Result
+![result](https://files.slack.com/files-pri/T1J7SCHU7-F8Y3PK2QJ/result_table.png?pub_secret=608c35e027)
 - 같은 아키텍쳐에 word/morph-based input 보다 char-based input이 성능이 좋음
 
 ### English Penn Treebank
