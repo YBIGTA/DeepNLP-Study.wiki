@@ -8,7 +8,7 @@ RNN 특히 LSTM 은 문서 분류나 언어 번역처럼 굉장히 긴 sequence�
 
 ## Model 설명
 
-![model](https://imgur.com/a/HqpBZ)
+![model](https://ibb.co/jRY5Gw)
 
 QRNN 의 각각의 layer는 CNN 에서의 convolution과 pooling layer 이 두개의 subcomponents로 구성되어 있습니다.
 <br/>
