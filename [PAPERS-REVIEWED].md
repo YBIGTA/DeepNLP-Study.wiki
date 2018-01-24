@@ -109,4 +109,16 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
   <tr>
     <td colspan="5">We describe a convolutional architecture dubbed the Dynamic Convolutional Neural Network (DCNN) that we adopt for the semantic modelling of sentences</td>
   </tr>
+  <tr>
+    <td>End to end Sequence Labeling via Bi directional LSTM CNNs CRF (2016)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/End-to-end-Sequence-Labeling-via-Bi-directional-LSTM-CNNs-CRF">review</a></td>
+    <td><a href="https://arxiv.org/abs/1603.01354">paper</a></td>
+    <td>노혜미</td>
+    <td>18/01/26</td>
+  </tr>
+  <tr>
+    <td colspan="5">어떤 전처리도 필요하지 않은 end-to-end sequence labeling을 했다. bi-directional LSTM, CNN, CRF을 한꺼번에
+ 사용했다. CNN을 이용해 char representaion을 만들어내고, word-embeddings와 concatenate한 다음 BLSTM에 넣었다. 그리고 마지막 층에서 CRF를 이용해 label을 예측했다.</td>
+  </tr>
+  
 </table>
