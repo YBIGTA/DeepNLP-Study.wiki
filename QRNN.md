@@ -1,4 +1,3 @@
-# Abstract
 
 ## lstm 에서 속도를 높인 모델
 
@@ -6,12 +5,11 @@ RNN 특히 LSTM 은 문서 분류나 언어 번역처럼 굉장히 긴 sequence�
 
 이 논문에서는 nearal sequnce modeling 을 위한 QRNN의 개념을 제시했는데 내용은 아래와 같습니다. QRNN 은 CNN에서의 병렬처리 개념과 순서를 잘 반영하는 RNN의 개념을 이용하였씁니다. 그래서 LSTM 같은 좋은 모델보다도 계산 능력을 향상 시켰습니다.
 
-## Model 설명
+### Model
 
-![model](https://preview.ibb.co/kDrsww/Quasi_Recurrent_Neural_Networks_The_Neural_Perspective_2018_01_24_23_26_14.png)
+![model](https://imgur.com/a/HqpBZ)
 
 QRNN 의 각각의 layer는 CNN 에서의 convolution과 pooling layer 이 두개의 subcomponents로 구성되어 있습니다.
-
 
 * Convolution layer - allows fully parallel computation across both minibatches and  sequence dimension
 
@@ -20,6 +18,10 @@ QRNN 의 각각의 layer는 CNN 에서의 convolution과 pooling layer 이 두�
 <a href="https://ibb.co/d3xw6w"><img src="https://preview.ibb.co/n34LYb/image.png" alt="image" border="0"></a>
 
 input X 는 x1, ... xT 까지 n차원 벡터를 timestep T 만큼 정렬해놓은 sequence입니다.
+
+
+
+QRNN은 m 개의 filters를 가지고 timestep dimesion 내에서 convolutioning을 합니다. 
 
 <a href="https://imgbb.com/"><img src="https://image.ibb.co/dYyKRw/image.png" alt="image" border="0"></a><br />
 
@@ -35,13 +37,8 @@ input X 는 x1, ... xT 까지 n차원 벡터를 timestep T 만큼 정렬해놓�
  각 Zt는  x(t-k+1) through xt 에만 의존 합니다. 이 개념을 **masked convolution**(van den Oord et al., 2016) 이라고 합니다.
 
  * masked convolution - padding the input to the left by the convolution’s filter size minus one
-https://theneuralperspective.com/2016/12/16/quasi-recurrent-neural-networks/
 
-
- Convolution filters of larger width effectively compute higher n-gram features at each timestep; thus
-larger widths are especially important for character-level tasks.
-
-
+<a href="https://imgbb.com/"><img src="https://image.ibb.co/fNWW6w/image.png" alt="image" border="0"></a>
 
   \* 는 masked convolution를 의미하며 W 는 모두 k x n x m 차원입니다.
 
@@ -49,13 +46,46 @@ larger widths are especially important for character-level tasks.
 
 <a href="https://imgbb.com/"><img src="https://image.ibb.co/e8idmw/image.png" alt="image" border="0"></a>
 
-### pooling
+## pooling
 
 <a href="https://ibb.co/hu0xeG"><img src="https://preview.ibb.co/fMPOKG/image.png" alt="image" border="0"></a><br />
 
+## Variants
 
 
+### regularization
 
+**zone out** : RNN regularizing method
+
+<a href="https://ibb.co/kPDTmw"><img src="https://preview.ibb.co/jjvxeG/image.png" alt="image" border="0"></a><br />
+
+### Densely-Connected Layers
+
+* “dense convolution” by Huang et al. (2016)
+skip connection : a **DenseNet** with L layers has feed-forward or convolutional connections between every pair of layers, for a total of L(L−1)
+
+
+## 3 EXPERIMENTS
+
+### Sentiment Classification
+
+<a href="https://ibb.co/myOYKG"><img src="https://preview.ibb.co/jRo0zG/image.png" alt="image" border="0"></a>
+
+* iDMB Movie Dataset
+* Best Result :
+300 차원의 Glove, a four-layer denselyconnected
+QRNN with 256 units per layer, Dropout 0.3 and L2 regularization
+
+lstm보다 3배 더 빨랐음
+
+### Language Modeling
+
+ <a href="https://ibb.co/bRMLzG"><img src="https://preview.ibb.co/jutB6w/image.png" alt="image" border="0"></a>
+
+* Penn Treebank Dataset
+* a gated QRNN model with medium hidden size: 2 layers with 640 units in each layer
 
 deep voice http://research.baidu.com/deep-voice-production-quality-text-speech-system-constructed-entirely-deep-neural-networks/
+
+이미지 참고자료 https://theneuralperspective.com/2016/12/16/quasi-recurrent-neural-networks/
 
