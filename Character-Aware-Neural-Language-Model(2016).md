@@ -10,7 +10,7 @@
 # Model
 ## Architecture
 ![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F8Y07F6R2/1.png?pub_secret=dbbe3eb60e)
-- LSTM, RNN-LM, char-CNN, highway Network 사용
+- LSTM, char-CNN, highway Network 사용
 
 ### char-CNN
 - input : embedding한 characters를 이어붙인 matrix 
