@@ -11,11 +11,12 @@ RNN 특히 LSTM 은 문서 분류나 언어 번역처럼 굉장히 긴 sequence�
 ![model](https://preview.ibb.co/kDrsww/Quasi_Recurrent_Neural_Networks_The_Neural_Perspective_2018_01_24_23_26_14.png)
 
 QRNN 의 각각의 layer는 CNN 에서의 convolution과 pooling layer 이 두개의 subcomponents로 구성되어 있습니다.
-<br/>
+
+
 Convolution layer - allows fully parallel computation across both minibatches and  sequence dimension
-<br/>
+
 pooling layer - lacks trainable parameters and allows fully parallel computation across minibatch and feature dimensions like pooling layers in CNNs
-<br/>
+
 input X 는 x1, ... xT 까지 n차원 벡터를 timestep T 만큼 정렬해놓은 sequence입니다.
 
 QRNN은 m filters의 bank를 가지고 timestep dimesion에서 convolutioning을 합니다. 그럼 T timesteps 와 m차원을 가진 sequence Z가 생깁니다.
