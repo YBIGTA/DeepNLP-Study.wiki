@@ -19,10 +19,10 @@
 # Experimental Setup
 - Data set
 ![dataset](https://files.slack.com/files-pri/T1J7SCHU7-F8YUELVL6/dataset.png?pub_secret=c821de52a5)
-- 평가척도
-    - PPL
+- 평가척도 : PPL
+    - PPL(Perplexity of a model over a sequence )
     - ![ppl](https://files.slack.com/files-pri/T1J7SCHU7-F8Y0D2Y91/ppl.png?pub_secret=09ccdf19be)
-    - **NLL
+    - NLL(Negative log-likelihood ()
     - ![nll](https://files.slack.com/files-pri/T1J7SCHU7-F8Y6T28A1/nll.png?pub_secret=c5d85f9b2f)
 
 ### Optimization
