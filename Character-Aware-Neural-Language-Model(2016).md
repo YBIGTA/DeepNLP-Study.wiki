@@ -8,15 +8,15 @@
 - 형태소가 많은 언어에서 이 모델이 더 적은 parameter로도 다른 LSTM 기반 모델보다 성능이 좋았다.
 
 # Model
-### Architecture
+## Architecture
 ![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F8Y07F6R2/1.png?pub_secret=dbbe3eb60e)
-### RNN
-### LSTM
-### RNN-LM
+- LSTM, RNN-LM, char-CNN, highway Network 사용
+
 ### char-CNN
 - input : embedding한 characters를 이어붙인 matrix 
 - filter : n-gram의 역할, 100~1000개의 filter를 가짐
 - max-pooling 사용
+
 ### highway network
 ![highway](https://files.slack.com/files-pri/T1J7SCHU7-F8Y783T3P/highway.png?pub_secret=978ef53ff1)
 - residual network의 상위호환버전, LSTM의 memory cell과 비슷한 역할
