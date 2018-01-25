@@ -109,3 +109,13 @@ hyper-parameter configuration은 RNN 모델과 독립적으로 optimized
 ## Result
 <a href="https://imgur.com/UIVNq4H"><img src="https://i.imgur.com/UIVNq4H.png" title="source: imgur.com" /></a>
 <a href="https://imgur.com/pRoNzl9"><img src="https://i.imgur.com/pRoNzl9.png" title="source: imgur.com" /></a>
+
+
+# Presentation Note
+
+- siamese network
+  - 데이터셋도 비슷하고 모델도 비슷한데 독립적으로 학습시켜서 비교를 할 때 사용된다. 
+  - 데이터셋은 독립적이지만 파라미터는 공유를 한다. 
+  - 적은 데이터셋으로도 좀 더 효율적으로 학습할 수 있다.
+
+- Frobenius norm : L2 norm이랑 같다. (추측)
