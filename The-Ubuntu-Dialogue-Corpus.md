@@ -60,4 +60,28 @@ recall and precision metrics <br></br>
 R@k -> 가장 가능성있는 k 개의 응답을 선택하고, 실제 응답이 k 개의 후보 중 하나 인 경우 정답으로 인정
 
 ## Model
+<br></br>
 
+훈련 데이터도 테스트 세트와 동일한 형식으로 Ubuntu Dialogue 코퍼스 전체를 처리하여 대화에서 (컨텍스트, 응답, 플래그) 트리플을 추출한다.<br></br> 훈련 세트의 경우, 문맥 길이를 샘플링하지 않고 대신 이전 발화를 문맥으로하여 잠재적인 응답으로 각 발화 (3번째 발언에서 시작)를 고려.<br></br> 그래서 길이 10의 대화는 8 가지 훈련 예제를 산출한다.<br></br> 중복되는 부분이 있어 분명히 독립적이지는 않지만 데이터 세트의 크기를 감안할 때 사소한 문제로 간주
+<br></br>
+
+### TF-IDF
+<a href="https://imgur.com/uGkuszS"><img src="https://i.imgur.com/uGkuszS.png" title="source: imgur.com" /></a>
+* f (w, d)는 단어 w가 문맥 d에 나타난 횟수
+* N은 총 대화 수
+* 분모는 단어 w가 나타나는 대화 수의 수
+<br></br>
+분류를 위해, TF-IDF 벡터는 문맥 및 후보 응답 각각에 대해 먼저 계산된다.<br></br> 후보 응답 벡터들의 세트가 주어지면, 문맥 벡터와 가장 유사한 코사인 유사성을 갖는 것이 출력으로 선택된다.
+
+### RNN
+
+
+
+### LSTM
+RNN 모델과 같은형태에서 hidden model만 LSTM으로 변경<br></br>
+hyper-parameter configuration은 RNN 모델과 독립적으로 optimized
+
+
+## Result
+<a href="https://imgur.com/UIVNq4H"><img src="https://i.imgur.com/UIVNq4H.png" title="source: imgur.com" /></a>
+<a href="https://imgur.com/pRoNzl9"><img src="https://i.imgur.com/pRoNzl9.png" title="source: imgur.com" /></a>
