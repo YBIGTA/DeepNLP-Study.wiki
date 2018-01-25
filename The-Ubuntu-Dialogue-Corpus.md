@@ -13,12 +13,12 @@ TF-IDF와 RNN과 LSTM로 siamese network를 구성하여 모델 구축
 * 다양한 우분투 관련 문제에 대한 기술 지원 대화
 * 대화는 평균 8 턴, 최소 3 턴
 
-<br/>
+<br></br>
 ### 장점
 * multi-participant가 아닌 dyadic conversation (두명의 사람만이 참여하는 대화)
 * 많은 양의 데이터
 * 여러 턴 동안 지속되는 대화
 * Task-specific domain
 
-<br/>
+<br></br>
 
