@@ -94,6 +94,13 @@ This can be thought of as a generative approach; given some input response, we g
 This is converted to a probability with the sigmoid function.<br></br> 
 The model is trained by minimizing the cross entropy of all labeled (context, response) pairs: where||θ||F 2 is the Frobenius norm of θ ={M,b}. In our experiments, we use λ = 0 for computational simplicity. 
 
+
+* Siamese NNs are popular among tasks that involve finding similarity or a relationship between two comparable things.
+* Siamese architectures are good in these tasks because
+** Sharing weights across subnetworks means fewer parameters to train for, which in turn means less data required and less tendency to overfit.
+** Each subnetwork essentially produces a representation of its input. (“Signature Feature Vector” in the picture.) If your inputs are of the same kind, like matching two sentences or matching two pictures, it makes sense to use similar model to process similar inputs. This way you have representation vectors with the same semantics, making them easier to compare.
+
+
 ### LSTM
 RNN 모델과 같은형태에서 hidden model만 LSTM으로 변경<br></br>
 hyper-parameter configuration은 RNN 모델과 독립적으로 optimized
