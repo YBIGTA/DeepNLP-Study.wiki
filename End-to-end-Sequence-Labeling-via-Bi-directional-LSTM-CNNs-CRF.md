@@ -1,6 +1,6 @@
 ## 1. Introduction
 - 완전히 end-to-end model이다. 
-- 그래서 feature engineering도 필요없고 data 전처리도 필요없고 pre-trained word embedding도 필요없다!
+- 그래서 feature engineering도 필요없고 data 전처리도 필요없다!
 - 우선 단어의 character-level의 정보를 character-level의 representation으로 인코딩하기 위해 CNN을 사용했다.
 - 그리고 character-level과 word-level의 representation을 섞고 bi-directional LSTM에 feed했다. 이렇게 하면 각각의 단어의 맥락 정보를 모델링할 수 있다고 한다.
 - BLSTM의 제일 위에 전체 문장의 label들을 디코드하기 위해 sequential CRF를 사용했다.
