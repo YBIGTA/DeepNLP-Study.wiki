@@ -25,5 +25,5 @@ TF-IDF와 RNN과 LSTM로 siamese network를 구성하여 모델 구축
 코퍼스는 기본적으로 다자간의 대화로 이루어져 있어서 이를 dyadic conversation 형태로 뜯어내야 할 필요가 있음
 대화는 각 채널에서 여러사람들이 특정 주제에 대해 실시간으로 이루어짐
 
-![대화 예](https://imgur.com/KKA2FLX)
+![대화 예]([Imgur](https://i.imgur.com/KKA2FLX.png))
 
