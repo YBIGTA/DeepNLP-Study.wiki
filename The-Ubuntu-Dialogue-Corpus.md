@@ -47,8 +47,17 @@ TF-IDF와 RNN과 LSTM로 siamese network를 구성하여 모델 구축
 <br></br>
 
 닫는 문장과는 달리 대화의 모든 부분을 예측하는 것을 학습하기를 원하므로 테스트 세트의 대화에 대한 다양한 컨텍스트를 고려한다.<br></br> 
-문맥 크기는 간단한 공식을 사용하여 확률 적으로 결정됩니다.
+문맥 크기는 간단한 공식을 사용하여 확률 적으로 결정된다.
 
 <a href="https://imgur.com/TO7p1wX"><img src="https://i.imgur.com/TO7p1wX.png" title="source: imgur.com" /></a>
 
+* C는 최대 문맥 크기 (20)
+* t는 해당 대화의 실제 길이 (c < t-1)
+* n은 무작위로 샘플링 된 문맥 길이에 상응하는 난수, C에 반비례하도록 선택됨
+
+### Evaluation Matrix
+recall and precision metrics <br></br>
+R@k -> 가장 가능성있는 k 개의 응답을 선택하고, 실제 응답이 k 개의 후보 중 하나 인 경우 정답으로 인정
+
+## Model
 
