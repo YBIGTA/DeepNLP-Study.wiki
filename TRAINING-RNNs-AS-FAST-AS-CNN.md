@@ -126,7 +126,8 @@ LSTM과의 비교
    * 아래와 같이 모든 매트릭스 연산을 묶어서 할 수 있다.
 
     ![Imgur](https://i.imgur.com/Lforrnt.png)
-   ​
+
+       * Q&A 매트릭스 사이즈는 같다. elementwise 연산을 해야 하니까.
 
 2. element-wise 연산 최적화
 
@@ -186,5 +187,4 @@ cuDNN LSTM으로부터 많은 영향을 받았다.
 ![Imgur](https://i.imgur.com/qxUjyLo.png)
 
 * 
-
 
