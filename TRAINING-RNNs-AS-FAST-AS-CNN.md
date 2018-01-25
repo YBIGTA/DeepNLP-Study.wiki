@@ -69,8 +69,7 @@
 
 * 이후 편향을 더해주고 sigmoid를 씌운다.
 
-  <a href="https://www.codecogs.com/eqnedit.php?latex=f_t&space;=&space;\sigma&space;(W&space;x_t&space;&plus;&space;\beta_t)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_t&space;=&space;\sigma&space;(W&space;x_t&space;&plus;&space;\beta_t)" title="f_t = \sigma (W x_t + \beta_t)" /></a>
-
+  <a href="https://www.codecogs.com/eqnedit.php?latex=f_t&space;=&space;\sigma&space;(W_f&space;x_t&space;&plus;&space;\beta_f)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_t&space;=&space;\sigma&space;(W_f&space;x_t&space;&plus;&space;\beta_f)" title="f_t = \sigma (W_f x_t + \beta_f)" /></a>
 
 
 **internal state(<a href="https://www.codecogs.com/eqnedit.php?latex=c_t" target="_blank"><img src="https://latex.codecogs.com/gif.latex?c_t" title="c_t" /></a>)**
