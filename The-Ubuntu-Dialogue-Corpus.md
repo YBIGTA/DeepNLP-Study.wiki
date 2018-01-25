@@ -97,8 +97,8 @@ The model is trained by minimizing the cross entropy of all labeled (context, re
 
 * Siamese NNs are popular among tasks that involve finding similarity or a relationship between two comparable things.
 * Siamese architectures are good in these tasks because
-** Sharing weights across subnetworks means fewer parameters to train for, which in turn means less data required and less tendency to overfit.
-** Each subnetwork essentially produces a representation of its input. (“Signature Feature Vector” in the picture.) If your inputs are of the same kind, like matching two sentences or matching two pictures, it makes sense to use similar model to process similar inputs. This way you have representation vectors with the same semantics, making them easier to compare.
+    * Sharing weights across subnetworks means fewer parameters to train for, which in turn means less data required and less tendency to overfit.
+    * Each subnetwork essentially produces a representation of its input. (“Signature Feature Vector” in the picture.) If your inputs are of the same kind, like matching two sentences or matching two pictures, it makes sense to use similar model to process similar inputs. This way you have representation vectors with the same semantics, making them easier to compare.
 
 
 ### LSTM
