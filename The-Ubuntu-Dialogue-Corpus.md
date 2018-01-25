@@ -49,5 +49,6 @@ TF-IDF와 RNN과 LSTM로 siamese network를 구성하여 모델 구축
 닫는 문장과는 달리 대화의 모든 부분을 예측하는 것을 학습하기를 원하므로 테스트 세트의 대화에 대한 다양한 컨텍스트를 고려한다.<br></br> 
 문맥 크기는 간단한 공식을 사용하여 확률 적으로 결정됩니다.
 
-<a href="https://imgur.com/a/2igQr"><img src="https://i.imgur.com/2igQr.png" title="source: imgur.com" /></a>
+<a href="https://imgur.com/TO7p1wX"><img src="https://i.imgur.com/TO7p1wX.png" title="source: imgur.com" /></a>
+
 
