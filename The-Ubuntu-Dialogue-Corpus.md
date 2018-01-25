@@ -74,8 +74,25 @@ R@k -> 가장 가능성있는 k 개의 응답을 선택하고, 실제 응답이 
 분류를 위해, TF-IDF 벡터는 문맥 및 후보 응답 각각에 대해 먼저 계산된다.<br></br> 후보 응답 벡터들의 세트가 주어지면, 문맥 벡터와 가장 유사한 코사인 유사성을 갖는 것이 출력으로 선택된다.
 
 ### RNN
+<a href="https://imgur.com/lbwcgMH"><img src="https://i.imgur.com/lbwcgMH.png" title="source: imgur.com" /></a>
 
+* Use RNNs for an encoder and decoder
+* The ﬁrst RNN is used to encode the given context
+* The second RNN generates a response by using beam-search, where its initial hidden state is biased using the ﬁnal hidden state from the ﬁrst RNN.
 
+Utilize a siamese network consisting of two RNNs with tied weights to produce the embeddings for the context and response. 
+<br></br>
+The hidden state of the RNN is updated at each step, and the ﬁnal hidden state represents a summary of the input utterance.
+<br></br>
+Using the ﬁnal hidden states from both RNNs, we then calculate the probability that this is a valid pair.
+
+<a href="https://imgur.com/FaXigI1"><img src="https://i.imgur.com/FaXigI1.png" title="source: imgur.com" /></a>
+<a href="https://imgur.com/Ka4NVYd"><img src="https://i.imgur.com/Ka4NVYd.png" title="source: imgur.com" /></a>
+
+where the bias b and the matrix M ∈ R^d×d are learned model parameters. <br></br>
+This can be thought of as a generative approach; given some input response, we generate a context with the product c_0 = Mr, and measure the similarity to the actual context using the dot product. <br></br>
+This is converted to a probability with the sigmoid function.<br></br> 
+The model is trained by minimizing the cross entropy of all labeled (context, response) pairs: where||θ||F 2 is the Frobenius norm of θ ={M,b}. In our experiments, we use λ = 0 for computational simplicity. 
 
 ### LSTM
 RNN 모델과 같은형태에서 hidden model만 LSTM으로 변경<br></br>
