@@ -89,3 +89,8 @@ deep voice http://research.baidu.com/deep-voice-production-quality-text-speech-s
 
 이미지 참고자료 https://theneuralperspective.com/2016/12/16/quasi-recurrent-neural-networks/
 
+
+# Presentation Note
+
+- Pooling 도표에서 첫 셀이 g_{t-1}이 아닌 h_{t-1}이다.
+
