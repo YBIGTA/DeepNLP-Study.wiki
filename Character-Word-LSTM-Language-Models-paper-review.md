@@ -10,7 +10,7 @@ Character-Word를 둘다 사용하는 LSTM으로써 word based의 문제를 해�
 
 #### 1. Introduction
 
-Language model로 LSTM과 그것의 변형인 GRU가 많이 사용되었다. LSTM이 더 성능이 좋다고 알려져 있기에, LSTM-based 모델에 집중하였다.
+Language model로 LSTM과 그것의 변형인 GRU(Gated Recurrent Unit)가 많이 사용되었다. LSTM이 더 성능이 좋다고 알려져 있기에, LSTM-based 모델에 집중하였다.
 
 기존의 neural net Language model은 다음과 같은 결점이 있다. 1). parameter를 최적화하는데 많은 training data를 필요로해서, 빈도수가 적은 단어에 대해서는 parameter 가 부정확하다. 2) 더욱 큰 한계는 one-hot 벡터로써 인코딩을 함으로써 단어 구조 내부의 정보를 사용할 수 없었다는 것.
 
@@ -53,15 +53,7 @@ CNN에서도 character 단위가 가능했다. char CNN과 highway, LSTM layer�
 
 ![char-lstm-embed3](https://user-images.githubusercontent.com/31824102/35316798-6c509598-00cb-11e8-8fda-5b26101780cd.PNG)
 
-> (10x7) (7 x1) =(10x1)이게 기존
->
-> (8x7)(7x1)=(8x1)이렇게 기존거를 줄이고
->
-> (2x1)(1x1)=(1x1) 철자임베딩을 넣는식
->
-> (2x1)(1x1)=(1x1) 두번째 철자.
->
-> eT=[(8x1)(1x1)(1x1)]=(10x1)
+
 
 이때, 합쳐지는 character의 갯수는 일정한 상수 $$n$$으로 고정되었고, 이를 넘는 경우 순서대로 n번째까지만 넣었다. 반대로 character 갯수가 짧을 때에는, special symbol을 padding으로 넣어주었다. 또, 넣을때에는 character의 순서를 유지하였다. (순서를 무시하였을 경우 성능 향상이 없었다.)
 
