@@ -130,5 +130,14 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
   <tr>
     <td colspan="5">Character-Word를 둘다 사용하는 LSTM으로써 word based의 문제를 해결하고, 파라미터 수를 줄였다. Character 단위의 정보는 단어의 비슷함을 알려주기도 하고 unknown word나 infrequent word 대해서도 적용할 수 있어 모델의 성능을 높여준다.</td>
   </tr>
-  
+  <tr>
+    <td>ByteNet : Neural Machine Translation in Linear Time (2016)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/ByteNet-:-Neural-Machine-Translation-in-Linear-Time">review</a></td>
+    <td><a href="https://arxiv.org/abs/1610.10099">paper</a></td>
+    <td>조용래</td>
+    <td>18/01/26</td>
+  </tr>
+  <tr>
+    <td colspan="5">ByteNet은 Encoder 위에 Decoder를 쌓고 Dynamic unfolding을 이용해 서로 다른 길이의 인풋과 아웃풋 시퀀스 길이를 고려하는 새로운 모델 아키텍쳐이다. 이로써 모델 실행 시간이 linear time으로 줄어 들고, 인풋 길이에 따라 source representation이 길어지는 resolution preserving 특징을 지니게 되었다. Machine Translation과 Language Modeling 문제에서 state-of-the-art 성능을 내었다.</td>
+  </tr>  
 </table>
