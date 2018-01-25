@@ -10,7 +10,4 @@
 **지각비** 없는 행복한 스터디
 
 * 발제
-    * 조현호 : Convolutional neural networks for sentence classification (2014)
-    * 김혜림 : A Sensitivity Analysis of (and Practitioners' Guide to) Convolutional Neural Networks for Sentence Classification (2015)
-    * 김지중 : Deep Residual Learning for Image Recognition (2015)
-    * 조용래 : Residual Networks Behave like ensembles of Relatively Shallow Networks (2016)
+    * 조현호, 김혜림, 김지중, 조용래
