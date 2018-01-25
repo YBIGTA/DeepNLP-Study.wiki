@@ -188,3 +188,4 @@ cuDNN LSTM으로부터 많은 영향을 받았다.
 
 * 
 
+reddit: https://www.reddit.com/r/MachineLearning/comments/6zduh2/r_170902755_training_rnns_as_fast_as_cnns/?st=jcudy15l&sh=f143d29d
