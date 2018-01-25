@@ -1,7 +1,7 @@
 # Abstract
 - CNN, highway Netwook, LSTM, RNN-LM 모델 사용
 - 형태소가 많은 언어에 유리(아랍어, 체코어, 프랑스어, 독일어, 스페인어, 러시아어 등)
-- character 단위의 모델링은 semantic, orthographic information을 동시에 알아낼 수 있음
+- character 단위의 모델링은 semantic, orthographic information(철자법)을 동시에 알아낼 수 있음
 
 # Introduction
 - Penn Treebank corpus 분석시에 parameter를 60% 줄일 수 있었다.
