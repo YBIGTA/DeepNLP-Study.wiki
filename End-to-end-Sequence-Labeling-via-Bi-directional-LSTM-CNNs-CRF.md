@@ -31,7 +31,7 @@
 - conditional random field의 약자
 - 각각의 label을 독립적으로 디코드 하는게 아니라, 주변을 보고 labeling을 한다고 보면 될 것 같다.
 - 주어진 input sequence에 대해 주변부를 보고 제일 좋은 label chain을 찾는 것이다.
-- 예를 들어, POS tagging에서 형용사 다음에 동사보다는 형용사가 올 확률이 높다. 그렇다면 label chain은 명사-동사가 아닌 명사-형용사가 더 좋을 것이다.
+- 예를 들어, POS tagging에서 명사 다음에 동사보다는 형용사가 올 확률이 높다. 그렇다면 label chain은 명사-동사가 아닌 명사-형용사가 더 좋을 것이다.
 - z는 일반적인(generic) input sequence를 나타내고, z = {$z_1$, ..., $z_n$} 이다. $z_i$는 i번째 단어에 대한 input vector이다.
 - y는 z에 대한 label의 일반적인 sequence이다. y = {$y_1$, ..., $y_n$} (위와 같이 input이 주어졌을 때, 보통의 label)
 - y(z)는 z에 대한 가능한 label sequence의 집합을 나타낸다.
