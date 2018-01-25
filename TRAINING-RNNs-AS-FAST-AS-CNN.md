@@ -176,13 +176,13 @@ cuDNN LSTM으로부터 많은 영향을 받았다.
 
 * 
 
-#### 4) CLASSIFICATION
+#### 4) MACHINE TRANSLATION
 
 ![Imgur](https://i.imgur.com/XbAc76K.png)
 
 * 
 
-#### 5) CLASSIFICATION
+#### 5) SPEECH RECOGNITION
 
 ![Imgur](https://i.imgur.com/qxUjyLo.png)
 
