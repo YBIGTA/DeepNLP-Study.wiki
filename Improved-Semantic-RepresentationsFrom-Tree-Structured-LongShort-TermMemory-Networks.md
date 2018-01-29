@@ -104,5 +104,3 @@ $$\lambda$$ :  L2 regularization의 hyperparameter
 - Introduction to Tree-LSTMs (해당 논문에 대한 presentation)                                                  https://www.slideshare.net/tuvistavie/tree-lstm
 - https://en.wikipedia.org/wiki/Head_(linguistics)
 - http://taweb.aichi-u.ac.jp/tmgross/DG.html
-
-<script type="text/javascript" async src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML"> </script>
