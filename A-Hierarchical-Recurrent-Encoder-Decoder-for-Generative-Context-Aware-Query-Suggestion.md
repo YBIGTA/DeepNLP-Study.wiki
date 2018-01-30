@@ -21,6 +21,33 @@
 - 비록 강력하지만...그런 mapping은 pairwise해서 쿼리의 context를 잃게 된다. 
 - 쿼리의 예측을 조건화하기 위해 session-level RNN을 query-level RNN encoder에 추가했다.<p>
 **The hierarchical recurrent encoder-decoder (HRED) for query suggestion**<p>
-![Imgur](https://i.imgur.com/VMSD3OD.png)
+![Imgur](https://i.imgur.com/VMSD3OD.png)<p>
+- query-level RNN은 쿼리를 인코딩하고, session-level RNN은 쿼리 인코딩을 인풋으로 받아 자신의 recurrent state를 업데이트한다.
+- session-level recurrent state는 과거 쿼리를 학습한 요약이다.
+- decoder RNN은 session-level recurrent state를 인풋으로 받아서 다음에 나올 쿼리를 contextual하게 만들어낸다.
+
+- query-level encoder RNN은 비슷한 쿼리를 임베딩 공간에서 비슷한 벡터로 mapping한다.
+- mapping은 쿼리에서 나오는 단어들이 model의 vocabulary에 나타나는 한, training data에서 보지 못했던 쿼리를 일반화한다. (training에 없던 것도 맞출 수 있게 해준다는 소리인 듯)
+- 이러한 방법은 모델이 드문 쿼리에 대해 단순히 동시에 발생했던 쿼리를 예측했던 걸 넘어서 더 유용하고 일반적인 formulation에 mapping하게 만들어준다.
 
 
+# 3. Mathematical Framework
+
+## 3.2 Architecture
+- hierarchical recurrent encoder-decoder는 위의 그림과 같다.
+- forward에서 query-level encodings, session-level recurrent states, 각각의 쿼리에서 log-likelihood를 계산한다.
+- backward에서는 gradients가 계산되고, parameter들이 업데이트된다.
+
+### 3.2.1 Query-Level Encoding
+- training session S에 있는 각각의 쿼리 $$Q_m = {w_{m,1},...,w_{m,N_m}}$$($$m$$은 쿼리의 순서, $$N_m은 쿼리의 길이$$)에 대해 query-level RNN은 쿼리의 단어를 순차적으로 읽고 hidden state를 GRU를 이용해 업데이트 한다.
+- 요약하자면, query-level RNN encoder는 쿼리를 고정된 길이의 벡터로 mapping한다.
+- parameter들은 공유되므로 recurrent state는 쿼리에 대해 general하고 contextual한 representation을 갖게 된다.
+
+### 3.2.2 Session-Level Encoding
+- session-level RNN은 쿼리 representation의 sequence(query-level RNN의 가장 마지막에 있는 recurrent state)를 인풋으로 받아서 session-level recurrent states를 계산한다.
+- 역시 GRU를 사용한다.
+- session-level recurrent state $$s_m$$는 m번째까지의 쿼리에 대해 요약한다.
+- $$s_m$$은 이전 쿼리의 순서에 대해 민감하기 때문에 순서에 의존하는 reformulation을 인코딩한다.
+- 게다가 query vector를 인풋으로 받기 때문에 쿼리 내에 있는 단어의 순서에도 민감하다.
+
+###     
