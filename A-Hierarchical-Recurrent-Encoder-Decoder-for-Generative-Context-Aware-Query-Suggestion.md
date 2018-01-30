@@ -50,4 +50,26 @@
 - $$s_m$$은 이전 쿼리의 순서에 대해 민감하기 때문에 순서에 의존하는 reformulation을 인코딩한다.
 - 게다가 query vector를 인풋으로 받기 때문에 쿼리 내에 있는 단어의 순서에도 민감하다.
 
-###     
+### 3.2.3 Next-Query Decoding
+- RNN decoder는 $$Q_{1:m-1}$$이 주어졌을 때 다음 쿼리$$Q_m$$을 예측한다.<p>
+$$P(Q_m|Q_{1:m-1})=\prod^{N_m}_{n=1}P(w_n|w_{1:n-1},Q_{1:m-1})$$
+- 이전 쿼리에 대한 조건화는 RNN decoder의 recurrence를, $$s_{m-1}$$의 non-linear transformation을 통해 초기화함으로써 이루어진다.<p>
+$$d_{m,0}=tanh(D_{0S_{m-1}}+b_0)$$<p>
+$$d_{m,0}$$은 decoder의 초기 recurrent state<p>
+- recurrence는 다음과 같은 form을 갖는다.<p>
+$$d_{m,n}=GRU_{dec}(d_{m,n-1},w_{m,n}), n=1,...,N_m$$<p>
+$$GRU_{dec}$$는 decoder GRU, recurrent state $$d_{m,n-1}$$는 다음 단어 $$w_{m,n}$$의 확률을 계산하는데 사용된다.
+- 다음 단어 $$w_{m,n}$$에 대한 확률은 다음의 식으로 계산된다.<p>
+![Imgur](https://i.imgur.com/MtCWJou.png)<p>
+$$o_v$$는 v의 embedding, $$\omega$$는 함수이다.<p>
+$$\omega(d_{m,n-1},w_{m,n-1})=H \cdot d_{m,n-1}+E \cdot w_{m,n-1}+b_0$$<p>
+$$H \cdot$$과 $$E \cdot$$은 parameter, 만약 $$o_v$$가 vector $$\omega(d_{m,n-1},w_{m,n-1})$$과 가까이 있다면 모델 내에서 $$w_{m,n}은 높은 확률을 갖는다.$$
+
+
+## 3.3 Learning
+
+
+
+ 
+
+       
