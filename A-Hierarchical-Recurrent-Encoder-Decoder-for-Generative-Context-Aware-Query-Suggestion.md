@@ -15,12 +15,12 @@
 - 모델로 학습시킨 임베딩의 벡터들은 유사한 주제일 수록 가까이에 있다.
 - 일반적으로 구절에 대한 벡터 표현은 단어들의 벡터를 평균내서 얻지만, 쿼리에서 단어의 순서는 중요하기 때문에 RNN을 이용했다.
 - RNN을 이용한 인코딩과 디코딩은 이전 쿼리에 대해 다음 쿼리를 예측하는데 쓰일 수 있다.
-! [Imgur](https://i.imgur.com/Qile1ni.png)<p>
+![Imgur](https://i.imgur.com/Qile1ni.png)<p>
 모델은 연속적인 쿼리인 cleveland gallery와 lake erie art 사이의 mapping을 학습한다.
 - 테스트 시 유저의 쿼리는 인코딩 되고 가능성 있는 연속적인 단어로 디코딩 된다.
 - 비록 강력하지만...그런 mapping은 pairwise해서 쿼리의 context를 잃게 된다. 
 - 쿼리의 예측을 조건화하기 위해 session-level RNN을 query-level RNN encoder에 추가했다.<p>
 The hierarchical recurrent encoder-decoder (HRED) for query suggestion<p>
-! [Imgur](https://i.imgur.com/VMSD3OD.png)
+![Imgur](https://i.imgur.com/VMSD3OD.png)
 
 
