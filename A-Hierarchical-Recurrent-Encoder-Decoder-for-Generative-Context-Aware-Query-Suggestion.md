@@ -20,7 +20,7 @@
 - 테스트 시 유저의 쿼리는 인코딩 되고 가능성 있는 연속적인 단어로 디코딩 된다.
 - 비록 강력하지만...그런 mapping은 pairwise해서 쿼리의 context를 잃게 된다. 
 - 쿼리의 예측을 조건화하기 위해 session-level RNN을 query-level RNN encoder에 추가했다.<p>
-The hierarchical recurrent encoder-decoder (HRED) for query suggestion<p>
+**The hierarchical recurrent encoder-decoder (HRED) for query suggestion**<p>
 ![Imgur](https://i.imgur.com/VMSD3OD.png)
 
 
