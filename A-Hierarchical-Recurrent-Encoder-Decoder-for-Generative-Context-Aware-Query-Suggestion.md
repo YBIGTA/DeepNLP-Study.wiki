@@ -131,7 +131,7 @@ $$\mathcal{Q}$$는 가능한 쿼리 공간<p>
 
 
 # Result
-- HRED는 long-tail queries 즉, background set에서 본 적 없는 쿼리에 대해 많은 성능 향상을 보여줬다.
+- HRED는 long-tail queries 즉, background set에서 본 적 없는 쿼리(빈도수가 많지 않은 쿼리)에 대해 많은 성능 향상을 보여줬다.
 
 
 # Reference
