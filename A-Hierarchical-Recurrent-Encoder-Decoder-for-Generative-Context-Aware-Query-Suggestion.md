@@ -88,11 +88,54 @@ $$\mathcal{Q}$$는 가능한 쿼리 공간<p>
 - 그 다음 decoder recurrent state인 $$d_1$$은 $$d_0$$와 $$w_1=cleveland$$를 이용해 decoder GRU에 의해 계산된다.
 - $$d_1$$을 이용해 가장 가능성 있는 두번째 단어로 $$w_2=indian$$를 고를 수 있다.
 - 과정은 반복되고 모델은 art를 고르고 $$\circ$$를 고를 것이다.
-- $$\circ$$ 즉, end-of-query symbol이 나오게 되면 user에게 *cleveland*을 유저에게 보여주게 된다.
-
-
-
-
+- $$\circ$$ 즉, end-of-query symbol이 나오게 되면 user에게 *cleveland*을 유저에게 보여주게 된다.<p>
  
 
-       
+# 4. Experiments
+
+## 4.1 Dataset
+- search log from AOL: 2006년 3월 1일 부터 5월 31일까지의 dataset. 657,426의 개별 유저들에게서 입력된 16,946,938 개의 쿼리들. 
+- background data: 2006년 3월 1일부터 5월 1일 이전까지의 쿼리. 모델과 baseline들을 평가하기 위해 만들었다.
+- training set: background data의 다음 두 주의 쿼리. ranking model을 튜닝하기 위해 만들었다.
+- validation set, test set: 나머지 두 주의 쿼리. 
+
+## 4.2 Model Training
+- background data에서 가장 빈번한 9만 개의 단어를 vocabulary V로 뒀다.
+- parameter 최적화는 mini-batch RMSPROP을 이용했다.
+- gradient의 norm이 1을 넘어가지 않도록 normalizing했다.
+- validation set의 likelihood가 5번이 지나도 오르지 않으면 학습을 그만시켰다.
+- Theano 사용.(2015년이라서 그런 듯)
+- query-level RNN dim: 1000, session-level RNN dim: 1500, output word embedding dim: 300
+
+## 4.3 Learning to Rank
+- context(anchor) $$Q_1,...,Q_{M-1}$$이 주어졌을 때 target 쿼리 $$Q_M$$을 예측하는 게 목표이다.
+- 모델의 성능을 시험하기 위해 세 가지 다른 상황에서 다음 쿼리를 예측해봤다.
+- 첫번째는 context 쿼리가 background data에 있을때, 두번째는 context 쿼리가 흔한 쿼리들과 매우 유사할 때, 세번째는 background data에 없을 때이다.
+- 각각의 상황에서 20개의 후보를 골랐고, 후보한테는 true target labeling을 하고 나머지는 모두 관련없는 것으로 labeling을 했다.
+- (2015년 당시)최신 랭킹 알고리즘인 LambdaMART를 supervised 랭커로 선택했다.<p>
+**Pairwise and Suggestion Features**<p>
+- 각각의 후보 suggestion에 대해, 얼마나 많이 context 쿼리 뒤에 왔나를 셌다. 그리고 이 카운트를 feature로 더했다.
+- context 쿼리의 빈도도 사용했다.
+- 또한 context와 suggestion 사이의 Levenshtein 거리도 feature에 더했다.
+- suggestion feature는 suggestion의 길이와 background set에서의 빈도도 포함한다.<p>
+*LambdaMART는 Learning to Rank 알고리즘 중 하나이다. 아이템 리스트에서 랭킹 문제를 해결하는 알고리즘이다. 
+*Levenshtein 거리는 두 문자열 간의 유사도의 측정 기준이 되는 거리이다. 원래 문자열 s와 타겟 문자열 t와의 거리는 s를 t로 바꾸는 데 필요한 삭제, 삽입, 대치의 횟수이다. ex) s="test", t="tent" => LD(s,t) = 1 <p>
+**Contextual Features**<p>
+- suggestion과 context에서 가장 최근의 10개의 쿼리 사이의 character n-gram 유사도에 해당하는 10가지 feature를 더했다.(쿼리 하나당 1개씩 더한 듯)
+- suggestion과 context내에서 각각의 쿼리 사이의 평균 Levenshtein 거리도 더했다.
+- Query Variable Markov Model (QVMM)을 추가적인 feature로 사용해서 추정된 score를 사용했다.
+*character n-gram similarity는 두 문자열 사이의 유사도를 n-gram을 이용해 알아내는 방법이다. ex) bi-gram일때, $$ similarity(korea, korean) = \frac{2*|\{ko,or,re,ea\}|}{|\{ko,or,re,ea\}|+|\{ko,or,re,ea,an\}|}=\frac{2*4}{4+5}\approx 0.89$$
+*markov model은 stochastic한 모델이다. 미래의 상태는 이전에 발생한 사건이 아니라 오직 현재의 상태에만 의존한다고 가정한다.<p>
+**HRED Score**<p>
+- 주어진 context에 대해서 suggestion의 log-likelihood에 해당하는 추가적인 feature를 추가하는데 사용됐다.
+
+
+# Result
+- HRED는 long-tail queries 즉, background set에서 본 적 없는 쿼리에 대해 많은 성능 향상을 보여줬다.
+
+
+# Reference
+- ![Intuitive explanation of Learning to Rank (and RankNet, LambdaRank and LambdaMART)](https://medium.com/@nikhilbd/intuitive-explanation-of-learning-to-rank-and-ranknet-lambdarank-and-lambdamart-fe1e17fac418)
+- ![Levenshtein Distance, in Three Flavors](https://people.cs.pitt.edu/~kirk/cs1501/Pruhs/Spring2006/assignments/editdistance/Levenshtein%20Distance.htm)
+- ![Query Variable Markov Model (QVMM)](https://stackoverflow.com/questions/26037351/n-gram-character-based-similarity-measure)
+- 
