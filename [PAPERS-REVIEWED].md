@@ -139,5 +139,15 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
   </tr>
   <tr>
     <td colspan="5">ByteNet은 Encoder 위에 Decoder를 쌓고 Dynamic unfolding을 이용해 서로 다른 길이의 인풋과 아웃풋 시퀀스 길이를 고려하는 새로운 모델 아키텍쳐이다. 이로써 모델 실행 시간이 linear time으로 줄어 들고, 인풋 길이에 따라 source representation이 길어지는 resolution preserving 특징을 지니게 되었다. Machine Translation과 Language Modeling 문제에서 state-of-the-art 성능을 내었다.</td>
+  </tr>
+<tr>
+    <td>A Hierarchical Recurrent Encoder Decoder for Generative Context Aware Query Suggestion(2015)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/A-Hierarchical-Recurrent-Encoder-Decoder-for-Generative-Context-Aware-Query-Suggestion">review</a></td>
+    <td><a href="https://arxiv.org/abs/1507.02221">paper</a></td>
+    <td>노혜미</td>
+    <td>18/02/01</td>
+  </tr>
+  <tr>
+    <td colspan="5">임의의 길이를 갖는 이전 쿼리 sequence를 고려할 수 있는 확률적 suggestion 모델이다. 즉, 맥락을 알아내 generation하는 모델이다. 각각의 encoder와 decoder에 GRU를 이용했고 LTR 알고리즘을 사용했다. HRED를 사용하니 빈번하지 않은 context에 대해서도 잘 예측할 수 있었다.</td>
   </tr>  
 </table>
