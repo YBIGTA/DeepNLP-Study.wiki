@@ -62,11 +62,34 @@ $$GRU_{dec}$$는 decoder GRU, recurrent state $$d_{m,n-1}$$는 다음 단어 $$w
 - 다음 단어 $$w_{m,n}$$에 대한 확률은 다음의 식으로 계산된다.<p>
 ![Imgur](https://i.imgur.com/MtCWJou.png)<p>
 $$o_v$$는 v의 embedding, $$\omega$$는 함수이다.<p>
-$$\omega(d_{m,n-1},w_{m,n-1})=H \cdot d_{m,n-1}+E \cdot w_{m,n-1}+b_0$$<p>
-$$H \cdot$$과 $$E \cdot$$은 parameter, 만약 $$o_v$$가 vector $$\omega(d_{m,n-1},w_{m,n-1})$$과 가까이 있다면 모델 내에서 $$w_{m,n}은 높은 확률을 갖는다.$$
-
+$$\omega(d_{m,n-1},w_{m,n-1})=H_o d_{m,n-1}+E_o w_{m,n-1}+b_0$$<p>
+$$H_o$$와 $$E_o$$은 parameter, 만약 $$o_v$$가 vector $$\omega(d_{m,n-1},w_{m,n-1})$$과 가까이 있다면 모델 내에서 $$w_{m,n}은 높은 확률을 갖는다.$$
 
 ## 3.3 Learning
+- model의 parameter들은 encoder GRU, decoder GRU, session GRU 3개의 GRU의 parameter들로 구성되어있다.
+- output parameter들은 $$H_o,E_o,b_o,o_i$$이다.
+- 위의 parameter들은 session S의 log-likelihood를 최대화하도록 학습된다.
+![Imgur](https://i.imgur.com/auwd8PB.png)
+
+## 3.4 Generation and Rescoring
+**Generation**<p>
+- 유저가 쿼리를 순서대로 입력하면, 쿼리 suggestion은 쿼리 $$Q\*$$이다.<p>
+$$Q\*=argmax_{Q\in \mathcal{Q}}P(Q|Q_{1:M}$$<p>
+$$\mathcal{Q}$$는 가능한 쿼리 공간<p>
+*Example*<p>
+![Imgur](https://i.imgur.com/VMSD3OD.png)<p>
+- 유저가 cleveland gallery -> lake erie artist라는 쿼리를 입력했다고 해보자.
+- 쿼리 내에 있는 단어들은 GRU를 통해 query-level encoding이 된다. 따라서 쿼리 vector인 $$q_{cleveland gallery}$$와 $$q_{lake erie art}$$를 얻게 된다.
+- 그 다음, 쿼리 벡터에 GRU를 이용해 session-level recurrent state를 계산한다. 이를 통해, 두 개의 session-level recurrent state인 $$s_{cleveland gallery}$$와 $$s_{lake erie art}$$를 얻는다.
+- 마지막 session-level recurrent state를 초기 decoder input으로 넣는다.(tanh 이용)
+- beam search 크기가 1이라고 가정하자.
+- 첫번째 단어인 $$w_1$$이 나올 확률은 softmax를 이용해서 계산되는데, 이때 $$d_0$$와 $$w_0$$는 null vector이다. (논문에서 언급은 안했지만 b_0는 1로 초기화해서 $$O_v$$를 거의 그대로 유지하는 것 같다.) 
+- 가장 높은 확률을 가진 단어인 cleveland는 beam에 추가된다.
+- 그 다음 decoder recurrent state인 $$d_1$$은 $$d_0$$와 $$w_1=cleveland$$를 이용해 decoder GRU에 의해 계산된다.
+- $$d_1$$을 이용해 가장 가능성 있는 두번째 단어로 $$w_2=indian$$를 고를 수 있다.
+- 과정은 반복되고 모델은 art를 고르고 $$\circ$$를 고를 것이다.
+- $$\circ$$ 즉, end-of-query symbol이 나오게 되면 user에게 *cleveland*을 유저에게 보여주게 된다.
+
 
 
 
