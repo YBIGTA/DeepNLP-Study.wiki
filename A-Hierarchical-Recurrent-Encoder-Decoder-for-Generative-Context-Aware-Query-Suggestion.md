@@ -135,7 +135,6 @@ $$\mathcal{Q}$$는 가능한 쿼리 공간<p>
 
 
 # Reference
-- ![Intuitive explanation of Learning to Rank (and RankNet, LambdaRank and LambdaMART)](https://medium.com/@nikhilbd/intuitive-explanation-of-learning-to-rank-and-ranknet-lambdarank-and-lambdamart-fe1e17fac418)
-- ![Levenshtein Distance, in Three Flavors](https://people.cs.pitt.edu/~kirk/cs1501/Pruhs/Spring2006/assignments/editdistance/Levenshtein%20Distance.htm)
-- ![Query Variable Markov Model (QVMM)](https://stackoverflow.com/questions/26037351/n-gram-character-based-similarity-measure)
-- 
+- [Intuitive explanation of Learning to Rank (and RankNet, LambdaRank and LambdaMART)](https://medium.com/@nikhilbd/intuitive-explanation-of-learning-to-rank-and-ranknet-lambdarank-and-lambdamart-fe1e17fac418)
+- [Levenshtein Distance, in Three Flavors](https://people.cs.pitt.edu/~kirk/cs1501/Pruhs/Spring2006/assignments/editdistance/Levenshtein%20Distance.htm)
+- [Query Variable Markov Model (QVMM)](https://stackoverflow.com/questions/26037351/n-gram-character-based-similarity-measure)
