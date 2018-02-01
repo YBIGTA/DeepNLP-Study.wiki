@@ -98,7 +98,7 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
     <td>18/01/18</td>
   </tr>
   <tr>
-    <td colspan="5">Three</td>
+    <td colspan="5">사전학습된 임베딩 없이, 문자로부터 직접 학습하는 CNN 모델을 만들어 보고자 하였다. 사전 학습된 임베딩을 이용한것, 이용하지 않은것에 대해 5개의 task를 수행하였다. </td>
   </tr>
   <tr>
     <td>Improved Semantic Representations From Tree-Structured Long Short-Term Memory Networks (2015)</td>
