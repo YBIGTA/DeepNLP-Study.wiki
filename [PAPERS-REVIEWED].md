@@ -7,6 +7,17 @@
     <th>Date</th>
   </tr>
   <tr>
+    <td>A Diversity-Promoting Objective Function for Neural Conversation Models</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Review-of-a-lecture-2---A-Diversity-Promoting-Objective-Function-for-Neural-Conversation-Models">review</a></td>
+    <td><a href="https://arxiv.org/abs/1510.03055">paper</a></td>
+    <td>이상헌</td>
+    <td>18/02/02</td>
+  </tr>
+  <tr>
+    <td colspan="5">We suggest that the traditional objective function, i.e., the likelihood of output (response) given input (message) is unsuited to response generation tasks. Instead we propose using **Maximum Mutual Information (MMI)** as the objective function in neural models.</td>
+  </tr>
+
+  <tr>
     <td>Convolutional neural networks for sentence classification (2014)</td>
     <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/CNN-for-Sentence-Classification">review</a></td>
     <td><a href="https://arxiv.org/abs/1408.5882">paper</a></td>
