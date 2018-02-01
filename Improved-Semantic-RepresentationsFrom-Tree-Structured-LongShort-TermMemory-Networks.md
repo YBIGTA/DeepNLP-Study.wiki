@@ -1,3 +1,5 @@
+[수식이 깨지지 않게 보고 싶다면...](https://zzozzolev.github.io/2015/tree-lstm/Improved-Semantic-RepresentationsFrom-Tree-Structured-LongShort-TermMemory-Networks/)
+
 # 1. Long Short-Term Memory Networks
 
 ## 1.1 Overview
