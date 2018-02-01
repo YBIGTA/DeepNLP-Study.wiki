@@ -1,4 +1,4 @@
-[수식이 안 깨지고 보고 싶다면...](https://zzozzolev.github.io/)
+[수식이 안 깨지고 보고 싶다면...](https://zzozzolev.github.io/2015/rnn/encoder-decoder/generative-model/A-Hierarchical-Recurrent-Encoder-Decoder-for-Generative-Context-Aware-Query-Suggestion/)
 
 # 1. Introduction
 - generative한 통계 모델을 제시했다.
