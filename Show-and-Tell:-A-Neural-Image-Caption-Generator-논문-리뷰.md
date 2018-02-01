@@ -2,6 +2,15 @@
 
 {:toc}
 
+show and tell 논문 리뷰
+
+https://arxiv.org/abs/1411.4555
+
+수식
+
+https://godongyoung.github.io/%EB%94%A5%EB%9F%AC%EB%8B%9D/2018/02/01/Show-and-Tell_A-Neural-Image-Caption-Generator-%EB%85%BC%EB%AC%B8-%EB%A6%AC%EB%B7%B0.html
+
+
 ### Abstract
 
 현재까지의 발전된 vision영역과 machine translation영역을 조합하여, recurrent architecture에 기반한 generative모델을 만들었다. 즉 이미지를 보고 자동으로 설명을 하는 모델. (모델은 train image의 target description에 대한 likelihood을 최대화 시키는 형식으로 학습하였다.) 여러 데이터셋에 기반한 양적, 질적평가를 통해 보았을때 종종 사람에 견줄만한 정확도를 보여주었다.
