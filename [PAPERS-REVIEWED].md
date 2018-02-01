@@ -56,7 +56,7 @@
     <td>18/01/18</td>
   </tr>
   <tr>
-    <td colspan="5">Three</td>
+    <td colspan="5">ResNet의 구조에 대한 다양한 실험을 수행하고 기존 구조보다 조금 더 나은 성능을 보이는 새로운 구조 제안</td>
   </tr>
   <tr>
     <td>Character level Convolutional Networks for Text Classification (2015)</td>
