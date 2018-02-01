@@ -1,3 +1,5 @@
+[수식이 안 깨지고 보고 싶다면...](https://zzozzolev.github.io/)
+
 # 1. Introduction
 - generative한 통계 모델을 제시했다.
 - 많이 발생한 쿼리뿐만 아니라 training data에서 보지 못한 쿼리 역시 synthetic하고 맥락을 아는 모델이다. 
