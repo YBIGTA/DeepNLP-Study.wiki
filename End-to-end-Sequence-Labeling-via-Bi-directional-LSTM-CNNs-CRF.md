@@ -1,3 +1,5 @@
+[수식이 깨지지 않게 보고 싶다면...](https://zzozzolev.github.io/2016/lstm/cnn/crf/sequence-labeling/End-to-end-Sequence-Labeling-via-Bi-directional-LSTM-CNNs-CRF/)
+
 ## 1. Introduction
 - 완전히 end-to-end model이다. 
 - 그래서 feature engineering도 필요없고 data 전처리도 필요없다!
