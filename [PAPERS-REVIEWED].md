@@ -25,7 +25,7 @@
     <td>18/01/11</td>
   </tr>
   <tr>
-    <td colspan="5">Three</td>
+    <td colspan="5">CNN을 활용하여, 문장의 라벨을 분류하는 모델이다. 기존에 공개되어 있는 word2vec을 사용하여도 좋은 결과를 보여주었으며, 해당 모델을 통해 word2vec을 update 시키는 경우, 그 효과가 극대화되었다. </td>
   </tr>
   <tr>
     <td>A Sensitivity Analysis of (and Practitioners' Guide to) Convolutional Neural Networks for Sentence Classification (2015)</td>
