@@ -118,6 +118,13 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
     <td>18/01/18</td>
   </tr>
   <tr>
+    <td>Character-Aware-Neural-Language-Model(2016)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Character-Aware-Neural-Language-Model(2016)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1508.06615">paper</a></td>
+    <td>김현우</td>
+    <td>18/01/18</td>
+  </tr>
+  <tr>
     <td colspan="5">We describe a convolutional architecture dubbed the Dynamic Convolutional Neural Network (DCNN) that we adopt for the semantic modelling of sentences</td>
   </tr>
   <tr>
