@@ -3,7 +3,9 @@
 - 다양한 레벨의 가변성을 가지는 generative한 과정을 만들어내는 architecture를 소개하겠다.
 
 
-# 2. A Hierarchical Latent Variable Encoder-Decoder Model for Generating Dialogues
+# 2. Technical Background
+
+## 2.2 A Hierarchical Latent Variable Encoder-Decoder Model for Generating Dialogues
 - hierarchical recurrent encoder-decoder model (HRED)는 RNN의 확장판이다.
 - encoder-decoder 구조를 대화 생성까지 확장시킨 것이다.
 - 해당 모델은 각각의 output sequence가 두 가지 level의 체계로 만들어질 수 있다고 가정한다. **즉, sequences of sub-sequences와 sub-sequences of tokens 두 가지 level로 나눠질 수 있다는 것이다.** 예를 들어, 대화는 발화들의 sequence(sub-sequence)로 만들어지고 각각의 발화는 단어들의 sequence로 만들어질 수 있다. 
@@ -12,3 +14,26 @@
 - 이 인코딩된 값들은 context RNN에 input으로 주어진다. 여러 문장이 있을 때 context RNN은 인코딩된 여러 문장의 vector값을 input으로 받으며, 1~t번째까지의 문장의 모든 정보를 담기 위해 hidden state를 업데이트 하는 것이다. 
 - context RNN은 실수 값을 가지는 vector를 output으로 출력한다.
 - decoder RNN이 다음 문장(sub-sequence of tokens)을 만들어 낼 때, context RNN이 만들어낸 vector를 인풋으로 받는다.
+
+## 2.3 A Deficient Generation Process
+- RNN에 기반하는 구조는 의미있는 대화를 만들어내는 데 심각한 문제들을 가지고 있었다.
+- 추측하건대 원인은 **output distribution(RNN의 결과)의 매개변수화**에 있다고 생각한다. output을 다시 input으로 사용하는 것이 문제이다. 가변성은 output distribution을 통해서만 만들어 지고 결국 생성 과정에 강한 제약을 가져오게 된다.
+- 위와 같은 현상은 두 가지 관점에서 좋지 않다. 
+
+*통계적 관점*
+- low level에서만 넣게 되는 stochastic variation과 함께, 모델은 전체적인 구조를 보기 보다는 sequence내에서의 지엽적인 구조만을 보게 된다.
+- 이렇게 되는 이유는 lower level에서 넣게되는 random variation이 바로 이전의 observation에 일치하도록 만들고, 더 오래 전의 observation이나 미래의 observation에는 영향을 덜 받게 된다.
+- random variation은 종속적인 component에 더해지는 noise viable이라고 생각하면 되겠다.
+- 만약 noise가 higher level of representation에 넣어진다면, 그 효과는 longer-term dependency에 상응한다. [long-term dependency](http://www.whydsp.org/280)는 output을 만들어 내는 데 중요한 정보가 현재의 time step에서 멀리 떨어져 있는 걸 말한다. 
+
+*계산을 필요로 하는 학습 관점* 
+- HRED의 decoder RNN의 hidden state $$h_m$$은 가장 그럴듯한 다음 token(단기 목표)을 만들어내기 위해 time step m까지의 모든 과거 정보를 요약해야한다.
+- 또한 가장 그럴듯한 future token(장기 목표)을 만들어내기 위해 embedding 공간에 위치해야 한다.
+- vanishing gradient effect때문에 더 단기적인 목표가 더 영향을 받는다.
+- 이 장기와 단기라는 목표를 위한 타협점을 찾아내는 것은 결국 학습 과정에서 모델의 parameter들이 너무 지나치게 다음 token을 예측하는데만 집중하도록 할 것이다.
+- 특히 복잡하고 긴 문장에서 모델은 단기 예측에 더 유리할 것이다. 왜냐면 $$h_m$$이 오직 다음 toke을 예측하도록 학습시키는 게 더 쉽기 때문이다. 긴 문장의 경우, hidden state가 담고 있어야 할 정보가 더 많아지게 되고, 결국 매 time step마다 매우 중구난방인 source에 방해받게 된다. (과유불급잼...)
+
+
+# 3. Latent Variable Hierarchical Recurrent Encoder-Decoder (VHRED)
+
+ 
