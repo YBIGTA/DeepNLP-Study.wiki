@@ -1,15 +1,27 @@
 # Abstract
-- CNN, highway Netwook, LSTM, RNN-LM 모델 사용
-- 형태소가 많은 언어에 유리(아랍어, 체코어, 프랑스어, 독일어, 스페인어, 러시아어 등)
-- character 단위의 모델링은 semantic, orthographic information(철자법)을 동시에 알아낼 수 있음
+- contextualize word vectors하기 위하여 machine translation을 위한 attentinal seq2eq 모델의 deep-LSTM을 사용
+- **contextualize = 문맥화하다
+- 이렇게 만들어진 context vector(CoVe)가 NLP모델의 성능을 좋게 만들었다.
+- 번역모델의 Encoder를 Featrue Extractor로 사용하자는 논문 by 조재민님
 
 # Introduction
-- Penn Treebank corpus 분석시에 parameter를 60% 줄일 수 있었다.
-- 형태소가 많은 언어에서 이 모델이 더 적은 parameter로도 다른 LSTM 기반 모델보다 성능이 좋았다.
+- 이미지 분야에서 pretrained 된 CNN이 다른 분야에 적용되어 더 좋은 성능을 낸 것처럼 pretrained된 NLP Encoder를 사용하면 어떨까?
+- **(원문 :  the successful transfer of CNNs trained on ImageNet to other tasks in computer vision)
+- large amounts of unlabeled training data로 부터 word vector형태의 information으로 바꾼 덕분에 다양한 연구가 가능했다.
+- The ability to share a common representation of words in the context of sentences 
+- 그렇다면, LSTM-based encoder는 다른 NLP모델에서 많이 사용하므로 이를 활용하자!
+- 요약하자면, 한 곳에서 잘 trained된 Encoder는 다른 모델에 적용되어도 좋은 효과를 발휘할 것이다.
+
+### 간략한 모델 설명
+![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F95FQ9EBC/1.png?pub_secret=cda280ac4b)
+- 다른 번역모델에서 학습된 Encoder를 다른 NLP모델에 붙여줌을 통해서 CoVe를 만듦(Encoder가 context를 만드는 역할)
+- **(원문 : We append the outputs of the MT-LSTMs, CoVe, to the word vectors typically used as inputs to these models)
+- 단지 word2vec이나 GloVe를 통해서만 학습된 word vector를 사용하는 것보다 좋은 효과
+- the state of the art!
 
 # Model
 ## Architecture
-![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F8Y07F6R2/1.png?pub_secret=dbbe3eb60e)
+![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F95FQ9EBC/1.png?pub_secret=cda280ac4b)
 - LSTM, char-CNN, highway Network 사용
 
 ### char-CNN
