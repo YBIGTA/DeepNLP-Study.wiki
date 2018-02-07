@@ -204,9 +204,6 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
     <td colspan="5">seq2seq 모델로 end-to-end 챗봇을 만드는 것을 목표로 한다. 보통의 챗봇이 domain-specific하고 많은 전처리가 필요했던 것을 개선하고자 했다. 이 모델은 복잡한 과정 없이도 문맥을 이해하고 일반적인 수준의 추론을 할 수 있다. 또한 이미 존재하는 질문에 대한 답을 찾는 것이 아니라 , training set에 존재하지 않는 답을 찾기 때문에 일반화가 가능하다는 장점이 있다. 규칙 기반 챗봇에 비해 더 나은 성능을 보인다</td>
   </tr>
 <tr>
-    <td colspan="5">We suggest that the traditional objective function, i.e., the likelihood of output (response) given input (message) is unsuited to response generation tasks. Instead we propose using **Maximum Mutual Information (MMI)** as the objective function in neural models.</td>
-  </tr>
-<tr>
     <td>A Hierarchical Latent Variable Encoder Decoder Model for Generating Dialogues</td>
     <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/A-Hierarchical-Latent-Variable-Encoder-Decoder-Model-for-Generating-Dialogues">review</a></td>
     <td><a href="https://arxiv.org/abs/1605.06069">paper</a></td>
