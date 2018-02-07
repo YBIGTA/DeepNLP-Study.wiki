@@ -8,7 +8,7 @@
   </tr>
   <tr>
     <td>Convolutional neural networks for sentence classification (2014)</td>
-    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/CNN-for-Sentence-Classification">review</a></td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Convolutional-Neural-Networks-for-Sentence-Classification">review</a></td>
     <td><a href="https://arxiv.org/abs/1408.5882">paper</a></td>
     <td>조현호</td>
     <td>18/01/11</td>
