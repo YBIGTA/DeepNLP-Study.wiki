@@ -193,4 +193,14 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
   <tr>
     <td colspan="5">We suggest that the traditional objective function, i.e., the likelihood of output (response) given input (message) is unsuited to response generation tasks. Instead we propose using **Maximum Mutual Information (MMI)** as the objective function in neural models.</td>
   </tr>
+<tr>
+    <td>A Neural Conversational Model</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Neural-Conversational-Model">review</a></td>
+    <td><a href="https://arxiv.org/abs/1506.05869">paper</a></td>
+    <td>김우정</td>
+    <td>18/02/01</td>
+  </tr>
+  <tr>
+    <td colspan="5">We suggest that the traditional objective function, i.e., the likelihood of output (response) given input (message) is unsuited to response generation tasks. Instead we propose using **Maximum Mutual Information (MMI)** as the objective function in neural models.</td>
+  </tr>
 </table>
