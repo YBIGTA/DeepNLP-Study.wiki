@@ -223,4 +223,14 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
   <tr>
     <td colspan="5">Alignment라는 이름으로 NLP에서 attention 개념을 처음으로 도입했다. 기존의 RNN encoder-decoder 모델이 fixed-length 벡터에 source sentence의 모든 정보를 담아야 했던 한계에서 벗어났다. 문장 길이가 길 때 번역 성능을 크게 향상시켰다.</td>
   </tr>
+<tr>
+    <td>Neural Learned in Translation: Contextualized Word Vectors(2017) (2014)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Learned-in-Translation:-Contextualized-Word-Vectors(2017)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1708.00107">paper</a></td>
+    <td>김현우</td>
+    <td>18/02/08</td>
+  </tr>
+  <tr>
+    <td colspan="5">작성중.</td>
+  </tr>
 </table>
