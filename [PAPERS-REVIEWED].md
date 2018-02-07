@@ -7,17 +7,6 @@
     <th>Date</th>
   </tr>
   <tr>
-    <td>A Diversity-Promoting Objective Function for Neural Conversation Models</td>
-    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Review-of-a-lecture-2---A-Diversity-Promoting-Objective-Function-for-Neural-Conversation-Models">review</a></td>
-    <td><a href="https://arxiv.org/abs/1510.03055">paper</a></td>
-    <td>이상헌</td>
-    <td>18/02/02</td>
-  </tr>
-  <tr>
-    <td colspan="5">We suggest that the traditional objective function, i.e., the likelihood of output (response) given input (message) is unsuited to response generation tasks. Instead we propose using **Maximum Mutual Information (MMI)** as the objective function in neural models.</td>
-  </tr>
-
-  <tr>
     <td>Convolutional neural networks for sentence classification (2014)</td>
     <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/CNN-for-Sentence-Classification">review</a></td>
     <td><a href="https://arxiv.org/abs/1408.5882">paper</a></td>
@@ -194,4 +183,14 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
     <td colspan="5">기존의 RNN에 Attention을 결합한 모델은 Neural Machine Translation에서 좋은 성과를 보였으나, 너무 느렸으며 앞뒤로 짧은 시간만 볼 수 있었다. 이를 해결하기 위해 CNN 모델들이 구상되었으나 너무 많은 parameter가 필요하다는 단점이 있었다. 이 논문에서는 <strong>depthwise seperable convolution layers</strong>를 이용하여 parameter 수를 줄이며, 한 단계 더 나아가 <strong>super-seperable convolution</strong> 이라는 모델을 제안하여,
  parameter 숫자를 획기적으로 줄였다.</td>
   </tr>  
+  <tr>
+    <td>A Diversity-Promoting Objective Function for Neural Conversation Models</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Review-of-a-lecture-2---A-Diversity-Promoting-Objective-Function-for-Neural-Conversation-Models">review</a></td>
+    <td><a href="https://arxiv.org/abs/1510.03055">paper</a></td>
+    <td>이상헌</td>
+    <td>18/02/02</td>
+  </tr>
+  <tr>
+    <td colspan="5">We suggest that the traditional objective function, i.e., the likelihood of output (response) given input (message) is unsuited to response generation tasks. Instead we propose using **Maximum Mutual Information (MMI)** as the objective function in neural models.</td>
+  </tr>
 </table>
