@@ -69,14 +69,14 @@
 ![dataset](https://files.slack.com/files-pri/T1J7SCHU7-F95LRMGG5/dataset.png?pub_secret=e96345b6ef)
 
 # Experiments
-![e1](https://files.slack.com/files-pri/T1J7SCHU7-F95GSUDHA/e1.png?pub_secret=0b895763a0)
 - character n-gram embeddings 에서 더 효과적이었다.
+![e1](https://files.slack.com/files-pri/T1J7SCHU7-F95GSUDHA/e1.png?pub_secret=0b895763a0)
 
-![e2](https://files.slack.com/files-pri/T1J7SCHU7-F95HB30QJ/e2.png?pub_secret=f1b900de06)
 - 같은 모델이라도 데이터에 따라서 성능이 다르다.
+![e2](https://files.slack.com/files-pri/T1J7SCHU7-F95HB30QJ/e2.png?pub_secret=f1b900de06)
 
-![e3](https://files.slack.com/files-pri/T1J7SCHU7-F96D0D04E/e3.png?pub_secret=f57fd72d63)
 - data set마다 가장 효과적인 모델이 달랐다.
+![e3](https://files.slack.com/files-pri/T1J7SCHU7-F96D0D04E/e3.png?pub_secret=f57fd72d63)
 
 # Conclusion
 - CoVe, wonderful, best, the state of the art (거의 스티브잡스 수준;;)
