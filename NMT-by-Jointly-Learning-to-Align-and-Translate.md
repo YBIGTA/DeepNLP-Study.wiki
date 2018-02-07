@@ -30,17 +30,18 @@ Neural Machine Translation이라는 개념은 2013 ~ 2014년 경에 처음 등�
 - Encoder : Bidirectional gated RNN
   - bidirectional을 쓰는 이유 : bidirectional RNN의 forward와 backward RNN의 hidden state를 concatenate한 것을 해당 단어의 annotation이라고 부른다. RNN은 최근의 input을 강하게 기억하므로 annotation은 해당 input의 주위를 더욱 반영할 것이다. 이 때문에 이를 annotation이라고 부를 수 있다.
 
-
 # Advantage
 
-처음의 가설 대로 RNN encoder - decoder 모델에 비해서 더 긴 문장에 대해 성능이 월등히 높은 것을 알 수 있다.
+- cost function의 gradient가 soft alignment를 통해 backpropagate될 수 있다. 이 gradient는 alignment model과 전체 translation model을 동시에 학습시킨다.
+
+- 처음의 가설 대로 RNN encoder - decoder 모델에 비해서 더 긴 문장에 대해 성능이 월등히 높은 것을 알 수 있다.
 ![figure2](https://files.slack.com/files-pri/T25783BPY-F94F1AV9N/screenshot_2018-02-07_17.20.49.png?pub_secret=a4d11071a9)
 
-더욱이, 이 모델은 원문과 번역문 간 어떤 단어끼리 (soft)매칭되는지 alignment model도 번역과 동시에 학습한다.
+- 더욱이, 이 모델은 원문과 번역문 간 어떤 단어끼리 (soft)매칭되는지 alignment model도 번역과 동시에 학습한다.
 프랑스어와 영어이기 때문에 대부분 monotonic하지만, 그렇지 않은 경우도 잘 캐치한다.
 ![figure3](https://files.slack.com/files-pri/T25783BPY-F966EUGKZ/screenshot_2018-02-07_17.21.16.png?pub_secret=baad5ad07b)
 
-특정 task에 대해서는 기존 state-of-the-art인 복잡한 conventional phrase-based translation system (Moses) 보다도 높았다.
+- 특정 task에 대해서는 기존 state-of-the-art인 복잡한 conventional phrase-based translation system (Moses) 보다도 높았다.
 Moses가 parallel corpus 외에 monolingual corpus (418M words)도 사용하는 것을 감안하면 굉장한 성과이다.
 ![table](https://files.slack.com/files-pri/T25783BPY-F958A3HKP/screenshot_2018-02-07_17.21.33.png?pub_secret=d588ce94c3)
 
