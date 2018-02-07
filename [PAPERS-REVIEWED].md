@@ -231,6 +231,7 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
     <td>18/02/08</td>
   </tr>
   <tr>
-    <td colspan="5">작성중.</td>
+    <td colspan="5">번역모델에서 사용했던 Encoder를 다른 모델의 input에 concat해주면, context를 제공하는 역할을 하기때문에 성능이
+ 더 좋아진다. 그 이유는 번역모델의 경우 input sequence의 정보를 잃지 않고 그대로 다시 output으로 내보내기 때문이다.</td>
   </tr>
 </table>
