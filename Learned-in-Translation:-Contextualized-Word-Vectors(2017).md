@@ -61,6 +61,8 @@
 ![classification](https://files.slack.com/files-pri/T1J7SCHU7-F95EB7L1Z/classification.png?pub_secret=2a34d1153c)
 
 # Question Answering with CoVe
+- 전체적인 과정은 위와 같지만, ReLU가 아닌 tanh를 activation function으로 사용
+- one of the sequences is the document and the other the question in the question-document pair. These sequences are then fed through the coattention and dynamic decoder implemented as in the original Dynamic Coattention Network (DCN) 
 
 # Datasets
 ![dataset](https://files.slack.com/files-pri/T1J7SCHU7-F95LRMGG5/dataset.png?pub_secret=e96345b6ef)
