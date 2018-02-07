@@ -213,4 +213,14 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
   <tr>
     <td colspan="5">RNN의 hidden state는 해당 문장내에서의 token의 정보를 요약하는 데 집중하기 때문에, 오래 전의 문장들에 대한 정보는 잘 저장하지 못했다. 하지만 VHRED의 경우, 현재 time step에서의 context RNN의 output과 다음 sub-sequence에 대한 encoder RNN의 output을 input으로 받는 latent variable z를 이용했고, token에 대한 요약을 넘어 더 높은 수준의 정보를 저장할 수 있게 됐다.</td>
   </tr>
+  <tr>
+    <td>Neural Machine Translation by Jointly Learning to Align and Translate(2014)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/NMT-by-Jointly-Learning-to-Align-and-Translate">review</a></td>
+    <td><a href="https://arxiv.org/abs/1409.0473">paper</a></td>
+    <td>조용래</td>
+    <td>18/02/08</td>
+  </tr>
+  <tr>
+    <td colspan="5">Alignment라는 이름으로 NLP에서 attention 개념을 처음으로 도입했다. 기존의 RNN encoder-decoder 모델이 fixed-length 벡터에 source sentence의 모든 정보를 담아야 했던 한계에서 벗어났다. 문장 길이가 길 때 번역 성능을 크게 향상시켰다.</td>
+  </tr>
 </table>
