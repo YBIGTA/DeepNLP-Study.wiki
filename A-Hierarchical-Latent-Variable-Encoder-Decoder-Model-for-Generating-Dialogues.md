@@ -35,5 +35,7 @@
 
 
 # 3. Latent Variable Hierarchical Recurrent Encoder-Decoder (VHRED)
-
+- VHRED는 decoder에서 latent variable을 이용해 HRED를 강화한 것이다.
+- log-likelihood에서 variational lower-bound를 최대화하는 것을 목표로 한다.
+- 
  
