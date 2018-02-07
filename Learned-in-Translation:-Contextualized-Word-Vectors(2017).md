@@ -1,12 +1,12 @@
 # Abstract
 - contextualize word vectors하기 위하여 machine translation을 위한 attentinal seq2eq 모델의 deep-LSTM을 사용
-- **contextualize = 문맥화하다
+    - **contextualize = 문맥화하다
 - 이렇게 만들어진 context vector(CoVe)가 NLP모델의 성능을 좋게 만들었다.
 - 번역모델의 Encoder를 Featrue Extractor로 사용하자는 논문 by 조재민님
 
 # Introduction
 - 이미지 분야에서 pretrained 된 CNN이 다른 분야에 적용되어 더 좋은 성능을 낸 것처럼 pretrained된 NLP Encoder를 사용하면 어떨까?
-- **(원문 :  the successful transfer of CNNs trained on ImageNet to other tasks in computer vision)
+    - **(원문 :  the successful transfer of CNNs trained on ImageNet to other tasks in computer vision)
 - large amounts of unlabeled training data로 부터 word vector형태의 information으로 바꾼 덕분에 다양한 연구가 가능했다.
 - The ability to share a common representation of words in the context of sentences 
 - 그렇다면, LSTM-based encoder는 다른 NLP모델에서 많이 사용하므로 이를 활용하자!
@@ -15,7 +15,7 @@
 ### 간략한 모델 설명
 ![architecture](https://files.slack.com/files-pri/T1J7SCHU7-F95FQ9EBC/1.png?pub_secret=cda280ac4b)
 - 다른 번역모델에서 학습된 Encoder를 다른 NLP모델에 붙여줌을 통해서 CoVe를 만듦(Encoder가 context를 만드는 역할)
-- **(원문 : We append the outputs of the MT-LSTMs, CoVe, to the word vectors typically used as inputs to these models)
+    - **(원문 : We append the outputs of the MT-LSTMs, CoVe, to the word vectors typically used as inputs to these models)
 - 단지 word2vec이나 GloVe를 통해서만 학습된 word vector를 사용하는 것보다 좋은 효과
 - MT-LSTM(Encoder를 학습하는 번역 모델)의 data set이 많을수록, CoVe를 사용하는 다른 모델의 성능 개선
 - MT가 text classification and question answering과는 관련없어 보이지만, 문맥을 이해한다는 점에서 효과적
@@ -38,7 +38,8 @@
 # Machine Translation Model
 - English -> German 번역 모델 사용하여 W1 = [a1, a2, ..., a_n] -> W2 = [b1, b2, ..., b_n]으로 바꿈
 
-- GloVe(W1)를 two-layer bidirectional long short-term memory network (MT-LSTM)에 넣어줌. 이때 MT-LSTM이 decoder(W2의 distribution 결정)에게 context를 전달함, 또한 나중에 pretrained encoder 역할을 하게 됨
+- GloVe(W1)를 two-layer bidirectional long short-term memory network (MT-LSTM)에 넣어줌. 이때 MT-LSTM이 decoder(W2의 distribution 결정)에게 context를 전달함
+    - 나중에 pretrained encoder 역할을 하게 됨
     - ![1](https://files.slack.com/files-pri/T1J7SCHU7-F95L1FZ61/2.png?pub_secret=56077a1945)
 
 - decoder는 previous target embedding과 a context-adjusted hidden state를 a two-layer, unidirectional LSTM에 넣어줌
