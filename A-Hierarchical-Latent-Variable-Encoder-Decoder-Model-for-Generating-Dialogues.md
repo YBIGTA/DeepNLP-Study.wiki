@@ -36,6 +36,18 @@
 
 # 3. Latent Variable Hierarchical Recurrent Encoder-Decoder (VHRED)
 - VHRED는 decoder에서 latent variable을 이용해 HRED를 강화한 것이다.
-- log-likelihood에서 variational lower-bound를 최대화하는 것을 목표로 한다.
-- 
+- log-likelihood에서 [variational lower-bound](http://www.umiacs.umd.edu/~xyang35/files/understanding-variational-lower.pdf)를 최대화하는 것을 목표로 한다.
+- 위와 같이 한다면, 두 가지 생성 과정(hidden state 샘플링, output sequence 생성)에서 계층적으로 구조화된 sequence를 만들 수 있게 된다.
+- $$w_1,...,w_N$$을 N개의 sub-sequence들로 구성된 sequence라고 해보자. 여기서 $$w_n=(w_{n,1},...,w_{n,M_n}$$ 이고, n번째 sub-sequence이다. 그리고 $$w_{n,m} \in V$$이고 해당 sequence에서 m번째 token이다.
+- VHRED 모델은 각각의 sub-sequence에 대한 stochastic latent variable $$z_n$$을 사용한다. 이때 sub-sequence들은 모든 이전의 token들에 영향을 받는다.
+- $$z_n$$이 주어졌을 때, 모델은 n번째 sub-sequence tokens인 $$w_n=(w_{n,1},...,w_{n,M_n}$$을 만들어낸다. 밑은 이에 대한 식이다.
+
+![Imgur](https://i.imgur.com/rESzH4J.png)
+
+- $$\mathcal{N}(\mu,\sum)$$은 정규 분표를 다차원 공간에 대해 확장한 [다변수 정규 분포](https://ko.wikipedia.org/wiki/%EB%8B%A4%EB%B3%80%EC%88%98_%EC%A0%95%EA%B7%9C%EB%B6%84%ED%8F%AC)이고 평균이 $$\mu$$이고 covariance matrix $$\sum$$는 diagonal matrix로 제약된다.
+
+![Imgur](https://i.imgur.com/nutsbnM.png)
+
+- VHRED 모델은 HRED 모델과 같은 세 개의 component를 포함한다. 
+- encoder RNN은 
  
