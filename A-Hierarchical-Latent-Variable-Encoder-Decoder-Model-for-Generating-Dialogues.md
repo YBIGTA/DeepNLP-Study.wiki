@@ -63,6 +63,8 @@
 
 - $$\psi_{posterior}$$는 추정 사후 평균이고 $$\sum_{posterior}$$는 추정 사후 covariance matrix이다. 그리고 이전의sub-sequence와 현재 sub-sequence의 함수이다.
 - $$\psi_{posterior}$$과 $$\sum_{posterior}$$는 prior에 의해 결정된다. feed-forward network의 output과 행렬곱을 하고 covariance에 softplus 함수가 적용된다.
--  
+- test때는 sample $$z_n$$은 이전의 sub-subsequences $$(w_1,...,w_{n-1})$$에 영향을 받게 되고 각각의 sub-sequence에 대한 prior $$\mathcal{N}(\mu_{prior}(w_1,...,w_{n-1}),\sum_{prior}(w_1,...,w_{n-1}))$$에서 얻어진다.
+- 이 샘플은 context RNN의 output과 concatenate되고 decoder RNN에 input으로 주어지게 된다. 그리고 token 단위로 sub-sequence를 만들어낸다.
+- training때는 
 
  
