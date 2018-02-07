@@ -1,3 +1,7 @@
+# Abstract
+- RNN의 hidden state는 해당 문장내에서의 token의 정보를 요약하는 데 집중하기 때문에, 오래 전의 문장들에 대한 정보는 잘 저장하지 못했다. 하지만 VHRED의 경우, 현재 time step에서의 context RNN의 output과 다음 sub-sequence에 대한 encoder RNN의 output을 input으로 받는 latent variable z를 이용했고, token에 대한 요약을 넘어 더 높은 수준의 정보를 저장할 수 있게 됐다. 
+
+
 # 1. Introduction
 - 근본적으로 RNN은 샘플링할 때, output을 다양하게 만들어내지 못했다. 즉, 대화 주제, 대화 목표, 화자의 발화 양식과 같은 특성을 반영하지 못했다.
 - 다양한 레벨의 가변성을 가지는 generative한 과정을 만들어내는 architecture를 소개하겠다.
@@ -65,6 +69,22 @@
 - $$\psi_{posterior}$$과 $$\sum_{posterior}$$는 prior에 의해 결정된다. feed-forward network의 output과 행렬곱을 하고 covariance에 softplus 함수가 적용된다.
 - test때는 sample $$z_n$$은 이전의 sub-subsequences $$(w_1,...,w_{n-1})$$에 영향을 받게 되고 각각의 sub-sequence에 대한 prior $$\mathcal{N}(\mu_{prior}(w_1,...,w_{n-1}),\sum_{prior}(w_1,...,w_{n-1}))$$에서 얻어진다.
 - 이 샘플은 context RNN의 output과 concatenate되고 decoder RNN에 input으로 주어지게 된다. 그리고 token 단위로 sub-sequence를 만들어낸다.
-- training때는 
-
+- training때는 sample$$z_n$$은 추정 사후 $$\mathcal{N}(\mu_{posterial}(w_1,...,w_{n-1}),\sum_{posterial}(w_1,...,w_{n-1}))$$에서 얻어진다. 그리고 (4)공식에 의해 주어지는 variational lower-bound의 gradient를 추정하는데 사용된다.
+- 추정 사후는 자신의 one-layer feed-forward neural network에 의해 매개변수화된다. 이때 network는 현재 time step에서 context RNN의 output을 input으로 받고 다음 sub-sequence에 대한 encoder RNN의 output을 input으로 받는다. 
+- output sequence의 가변성은 두 가지 방식으로 만들어진다.
+> **sequence 수준**에서 z에 대한 conditional prior distribution
  
+> **token 수준**에서 token들에 대한 conditional distribution  
+- variable z는 sequence에 대한 high-level 정보를 표현해 model이 오랜 시간동안 이전까지의 output을 잘 기억할 수 있도록 해준다.
+- hidden state $$h_m$$은 주로 M번째까지의 token들의 정보를 요약하는데 초점을 맞춘다.
+- 직관적으로 variable z로 randomness를 집어 넣는 것은 문장의 topic이나 sentiment같은 더 높은 수준 판단에 해당한다.
+
+
+# 4. Experimental Evaluation
+*Twitter dialogue*
+- model이 한개 혹은 더 많은 발화로 이루어진 대화를 받았을 때, 주어진 맥락에 적절한 다음 반응을 생성하는 게 목표이다.
+- '->' token은 발화자의 변화를 나타낸다.
+
+![Imgur](https://i.imgur.com/GVKxO9n.png)
+
+- 위에서 보다싶이 VHRED가 가장 적절한 반응을 만들어내는 걸 알 수 있다.
