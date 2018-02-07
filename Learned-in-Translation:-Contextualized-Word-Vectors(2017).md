@@ -62,6 +62,27 @@
 # Classification with CoVe
 ![classification](https://files.slack.com/files-pri/T1J7SCHU7-F95EB7L1Z/classification.png?pub_secret=2a34d1153c)
 
+- This model is designed to handle both single-sentence and two-sentence classification tasks. In the case of single-sentence tasks, the input sequence is duplicated to form two sequences.
+- Input sentence w_x, w_y -> w_x_tilda, w_y_tilda by CoVe
+- Obtain task specific representations, x = biLSTM(f(w_x_tilda)), y = biLSTM(f(w_y_tilda)), f = ReLu
+- These sequences are each stacked along the time axis to get matrices X and Y 
+- ** 위 그림의 Encoder는 CoVe를 만들 때 사용하는 Encoder가 아닌, 원래 모델 자체의 Encoder
+- bi-attention mechanism을 통해 특성 추출
+    - A = XY^T, A_x = softmax(A), A_y = softmax(A^T) 를 통하여 특성 추출
+    - C_x = A_x^T * X, C_y = A_y^T * Y가 machanism의 결과
+    - attention mechanism 참조 : http://freesearch.pe.kr/archives/4724
+
+- Integrate
+    - ![classification](https://files.slack.com/files-pri/T1J7SCHU7-F95JACBSN/i.png?pub_secret=e8b3fe8be3)
+    - integrate the conditioning information into our representations for each sequence
+    - 다시, alpha = softmax(X_ly * v1 + b1),  beta = softmax(Y_lx * v2 + b2)로 특성 추출
+    - 이것을 X_ly, Y_lx에 각각 곱해줘 x_self, y_self를 만들어줌
+
+- pooling의 방식으로는 [max-pooling;mean-pooling;min-pooling;self]의 형태로 만들어줌
+    - pooling은  X_ly, Y_lx에 해주는 것
+
+
+
 # Question Answering with CoVe
 - 전체적인 과정은 위와 같지만, ReLU가 아닌 tanh를 activation function으로 사용
 - one of the sequences is the document and the other the question in the question-document pair. These sequences are then fed through the coattention and dynamic decoder implemented as in the original Dynamic Coattention Network (DCN) 
