@@ -35,13 +35,12 @@
   ​
 
 - input <img src="https://latex.codecogs.com/gif.latex?X&space;=&space;\{x_1,&space;x_2,&space;...,&space;x_{nX}\}" title="X = \{x_1, x_2, ..., x_{nX}\}" />
-  - input gate $i_t$, forgat gate $f_t$, output gate $o_t$
-  - $e_t$  - time step t에서 그 단에에 대한 벡터
-  - $h_t$ - $e_t$와 $h_{t-1}$이 LSTM 모델을 거쳐서 나온 time step t의 단어 벡터
+  - input gate i, forgat gate f, output gate o
+  - <img src="https://latex.codecogs.com/gif.latex?e_t" title="e_t" />  - time step t에서 그 단에에 대한 벡터
+  - <img src="https://latex.codecogs.com/gif.latex?h_t" title="h_t" /> - <img src="https://latex.codecogs.com/gif.latex?e_t" title="e_t" />와 <img src="https://latex.codecogs.com/gif.latex?h_{t-1}" title="h_{t-1}" />이 LSTM 모델을 거쳐서 나온 time step t의 단어 벡터
     - ![Imgur](https://i.imgur.com/BR9dJID.png)
 
-- output $Y = \{y_1, y_2,..., y_{nY}\}$
-
+- output <img src="https://latex.codecogs.com/gif.latex?Y&space;=&space;\{y_1,&space;y_2,...,&space;y_{nY}\}" title="Y = \{y_1, y_2,..., y_{nY}\}" />
   - softmax로 다음에 나올 token 예측
     - $f(h_{t-1}, e_{y'})$ - activation function
     - ![Imgur](https://i.imgur.com/wdniUPu.png)
