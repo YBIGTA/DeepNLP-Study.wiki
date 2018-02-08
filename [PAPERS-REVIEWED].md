@@ -234,4 +234,14 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
     <td colspan="5">번역모델에서 사용했던 Encoder를 다른 모델의 input에 concat해주면, context를 제공하는 역할을 하기때문에 성능이
  더 좋아진다. 그 이유는 번역모델의 경우 input sequence의 정보를 잃지 않고 그대로 다시 output으로 내보내기 때문이다.</td>
   </tr>
+<tr>
+    <td>A Persona Based Neural Conversation Model(2016)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/A-Persona-Based-Neural-Conversation-Model">review</a></td>
+    <td><a href="https://arxiv.org/abs/1603.06155">paper</a></td>
+    <td>김우정</td>
+    <td>18/02/08</td>
+  </tr>
+  <tr>
+    <td colspan="5">기존의 neural converstaion model에서는 대답이 일관적이지 않은 문제가 발생한다. 질문자와 응답자의 identity를 반영함으로써 실제 대화 처럼 한 사람이 일관적인 대답을 뱉는 모델을 만드는 것을 목표로 한다</td>
+  </tr>
 </table>
