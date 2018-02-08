@@ -90,4 +90,4 @@ in RNN
 <br />
 <img src="https://latex.codecogs.com/gif.latex?\alpha_{ij}&space;=&space;\frac{exp(e_{ij})}{\sum_{k=1}^{T_x}{exp(e_{ik})}}" title="\alpha_{ij} = \frac{exp(e_{ij})}{\sum_{k=1}^{T_x}{exp(e_{ik})}}" />
 <br />
-<img src="https://latex.codecogs.com/png.latex?e_{ij}&space;=a(s_{i−1},&space;h_j)" title="e_{ij} =a(s_{i−1}, h_j)" />
+<img src="https://latex.codecogs.com/png.latex?e_{ij}&space;=a(s_{i-1},&space;h_j)" title="e_{ij} =a(s_{i-1}, h_j)" />
