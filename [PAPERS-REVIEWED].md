@@ -244,4 +244,11 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
   <tr>
     <td colspan="5">기존의 neural converstaion model에서는 대답이 일관적이지 않은 문제가 발생한다. 질문자와 응답자의 identity를 반영함으로써 실제 대화 처럼 한 사람이 일관적인 대답을 뱉는 모델을 만드는 것을 목표로 한다</td>
   </tr>
+  <tr>
+    <td>Effective Approaches to Attention based Neural Machine Translation (2015)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Effective-Approaches-to-Attention-based-Neural-Machine-Translation">review</a></td>
+    <td><a href="https://arxiv.org/abs/1508.04025">paper</a></td>
+    <td>조현호</td>
+    <td>18/01/11</td>
+  </tr>
 </table>
