@@ -1,5 +1,4 @@
-<a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l]}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l]}" title="a^{[l]}" /></a>
-
+<a href="https://www.codecogs.com/eqnedit.php?latex=X&space;=&space;\{x_1,&space;x_2,&space;...,&space;x_{nX}\}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?X&space;=&space;\{x_1,&space;x_2,&space;...,&space;x_{nX}\}" title="X = \{x_1, x_2, ..., x_{nX}\}" /></a>
 <a>https://arxiv.org/abs/1603.06155</a>
 
 
