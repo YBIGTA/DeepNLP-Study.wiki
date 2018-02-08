@@ -48,9 +48,9 @@
 - VHRED는 decoder에서 latent variable을 이용해 HRED를 강화한 것이다.
 - log-likelihood에서 [variational lower-bound](http://www.umiacs.umd.edu/~xyang35/files/understanding-variational-lower.pdf)를 최대화하는 것을 목표로 한다.
 - 위와 같이 한다면, 두 가지 생성 과정(hidden state 샘플링, output sequence 생성)에서 계층적으로 구조화된 sequence를 만들 수 있게 된다.
-- $$w_1,...,w_N$$을 N개의 sub-sequence들로 구성된 sequence라고 해보자. 여기서 $$w_n=(w_{n,1},...,w_{n,M_n}$$ 이고, n번째 sub-sequence이다. 그리고 $$w_{n,m} \in V$$이고 해당 sequence에서 m번째 token이다.
+- $$w_1,...,w_N$$을 N개의 sub-sequence들로 구성된 sequence라고 해보자. 여기서 $$w_n=(w_{n,1},...,w_{n,M_n})$$ 이고, n번째 sub-sequence이다. 그리고 $$w_{n,m} \in V$$이고 해당 sequence에서 m번째 token이다.
 - VHRED 모델은 각각의 sub-sequence에 대한 stochastic latent variable $$z_n$$을 사용한다. 이때 sub-sequence들은 모든 이전의 token들에 영향을 받는다.
-- $$z_n$$이 주어졌을 때, 모델은 n번째 sub-sequence tokens인 $$w_n=(w_{n,1},...,w_{n,M_n}$$을 만들어낸다. 밑은 이에 대한 식이다.
+- $$z_n$$이 주어졌을 때, 모델은 n번째 sub-sequence tokens인 $$w_n=(w_{n,1},...,w_{n,M_n})$$을 만들어낸다. 밑은 이에 대한 식이다.
 
 ![Imgur](https://i.imgur.com/rESzH4J.png)
 
@@ -62,7 +62,7 @@
 - encoder RNN은 하나의sub-sequence를 고정된 크기의 실수 벡터로 인코딩한다.
 - context RNN은 encoder RNN의 output을 input으로 받고 모든 이전의sub-sequence들을 고정된 크기의 실수 벡터로 인코딩한다.
 - 이 벡터는 tanh를 gating 함수로 가지고 두 개의 층으로된 feed-forward neural network에 feed된다.
-- 행렬곱은 feed-forward network의 output에 적용된다. 이 때 output은 multivariate normal mean $$\mu_{prior}$$을 결정한다. 비슷하게 diagonal covariance matrix $$\sum_{prior}$$에 대해서는 output에 다른 행렬곱이 적용되고 양수를 보장하기 위해 (softplus)[https://sefiks.com/2017/08/11/softplus-as-a-neural-networks-activation-function/] 함수를 거치게 된다.
+- 행렬곱은 feed-forward network의 output에 적용된다. 이 때 output은 multivariate normal mean $$\mu_{prior}$$을 결정한다. 비슷하게 diagonal covariance matrix $$\sum_{prior}$$에 대해서는 output에 다른 행렬곱이 적용되고 양수를 보장하기 위해 [softplus](https://sefiks.com/2017/08/11/softplus-as-a-neural-networks-activation-function/) 함수를 거치게 된다.
 - 모델의 latent variable들은 variational lower-bound를 최대화하는 것을 통해 도출된다. 그리고 이때 각각의 sub-sequence에 대해 독립적인 term으로 인수분해한다.
 
 ![Imgur](https://i.imgur.com/rzhGYts.png)
