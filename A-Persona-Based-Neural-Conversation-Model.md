@@ -42,7 +42,7 @@
 
 - output <img src="https://latex.codecogs.com/gif.latex?Y&space;=&space;\{y_1,&space;y_2,...,&space;y_{nY}\}" title="Y = \{y_1, y_2,..., y_{nY}\}" />
   - softmax로 다음에 나올 token 예측
-    - $f(h_{t-1}, e_{y'})$ - activation function
+    - <img src="https://latex.codecogs.com/gif.latex?f(h_{t-1},&space;e_{y'})" title="f(h_{t-1}, e_{y'})" /> - activation function
     - ![Imgur](https://i.imgur.com/wdniUPu.png)
   - *EOS*가 뽑힐 때까지
 
@@ -57,11 +57,11 @@
   - 각각의 speaker를 벡터로 임베딩
   - 응답 데이터에 기반하여 나이, 주소 등의 특성으로 speaker를 클러스터링
 
-- 각각의 speaker i는 $v_i \in \mathcal{R}^{K\times1} $ 로 나타내어짐
+- 각각의 speaker i는 <img src="https://latex.codecogs.com/gif.latex?v_i&space;\in&space;\mathcal{R}^{K\times1}" title="v_i \in \mathcal{R}^{K\times1}" /> 로 나타내어짐
 
   - ![Imgur](https://i.imgur.com/6CCD6FN.png)
 
-- $v_i$는 speaker i가 포함된 모든 대화에서 공유되며, 역전파를 통해 학습됨
+- <img src="https://latex.codecogs.com/gif.latex?v_i" title="v_i" />는 speaker i가 포함된 모든 대화에서 공유되며, 역전파를 통해 학습됨
 
 - 장점
 
@@ -83,12 +83,11 @@
 
 - j가 말하면 i가 대답
 
-  - $v_i$ - speaker i의 임베딩
+  - <img src="https://latex.codecogs.com/gif.latex?v_i" title="v_i" /> - speaker i의 임베딩
 
-  - $v_j$ - speaker j의 임베딩
+  - <img src="https://latex.codecogs.com/gif.latex?v_j" title="v_j" /> - speaker j의 임베딩
 
-  - $V_{ij}$ - i와 j 사이의 상호작용을 임베딩, $v_i$와 $v_j$의 선형 결합,  $V_{ij} \in \mathcal{R}^{K\times1} $, $W_1, W_2 \in \mathcal{R}^{K\times K} $
-
+  - <img src="https://latex.codecogs.com/gif.latex?V_{ij}" title="V_{ij}" /> - i와 j 사이의 상호작용을 임베딩, <img src="https://latex.codecogs.com/gif.latex?v_i" title="v_i" />와 <img src="https://latex.codecogs.com/gif.latex?v_i" title="v_j" />의 선형 결합,  <img src="https://latex.codecogs.com/gif.latex?V_{ij}&space;\in&space;\mathcal{R}^{K\times1}" title="V_{ij} \in \mathcal{R}^{K\times1}" />, <img src="https://latex.codecogs.com/gif.latex?W_1,&space;W_2&space;\in&space;\mathcal{R}^{K\times&space;K}" title="W_1, W_2 \in \mathcal{R}^{K\times K}" />
     ![Imgur](https://i.imgur.com/DVFkwsh.png)
 
   - ![Imgur](https://i.imgur.com/hcWAuZv.png)
@@ -111,9 +110,9 @@
 
     ![Imgur](https://i.imgur.com/Qc9dzFR.png)
 
-    - $p(R|M, v)$ - 질문 M과 응답자의 id v가 주어졌을 때, 응답 R이 나올 확률
-    - $|R|$ - 응답 R의 길이
-    -  $p(M|R)$ - inverse seq2seq 모델 학습시켜서 얻음
+    - <img src="https://latex.codecogs.com/gif.latex?p(R|M,&space;v)" title="p(R|M, v)" /> - 질문 M과 응답자의 id v가 주어졌을 때, 응답 R이 나올 확률
+    - <img src="https://latex.codecogs.com/gif.latex?|R|" title="|R|" /> - 응답 R의 길이
+    - <img src="https://latex.codecogs.com/gif.latex?p(M|R)" title="p(M|R)" /> - inverse seq2seq 모델 학습시켜서 얻음
 
 # 4. Datasets
 
