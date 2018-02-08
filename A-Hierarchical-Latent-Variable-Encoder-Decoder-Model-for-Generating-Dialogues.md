@@ -83,7 +83,7 @@
 > **token 수준**에서 token들에 대한 conditional distribution  
 - variable z는 sequence에 대한 high-level 정보를 표현해 model이 오랜 시간동안 이전까지의 output을 잘 기억할 수 있도록 해준다.
 - hidden state $$h_m$$은 주로 M번째까지의 token들의 정보를 요약하는데 초점을 맞춘다.
-- 직관적으로 variable z로 randomness를 집어 넣는 것은 문장의 topic이나 sentiment같은 더 높은 수준 판단에 해당한다.
+- 직관적으로 variable z로 randomness를 집어 넣는 것은 문장의 topic이나 sentiment같은 더 높은 수준 판단을 하게 해준다.
 
 
 # 4. Experimental Evaluation
