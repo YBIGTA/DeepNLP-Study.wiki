@@ -34,8 +34,7 @@
 
   ​
 
-- input $X = \{x_1, x_2, ..., x_{nX}\} $
-
+- input <img src="https://latex.codecogs.com/gif.latex?X&space;=&space;\{x_1,&space;x_2,&space;...,&space;x_{nX}\}" title="X = \{x_1, x_2, ..., x_{nX}\}" />
   - input gate $i_t$, forgat gate $f_t$, output gate $o_t$
   - $e_t$  - time step t에서 그 단에에 대한 벡터
   - $h_t$ - $e_t$와 $h_{t-1}$이 LSTM 모델을 거쳐서 나온 time step t의 단어 벡터
