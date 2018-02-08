@@ -47,4 +47,38 @@ Moses가 parallel corpus 외에 monolingual corpus (418M words)도 사용하는 
 
 # Math
 
-(in progress)
+## Translation
+Finding a target sentence y that maximizes the conditional probability of y given a source sentence x
+<img src="https://latex.codecogs.com/gif.latex?argmax&space;_yP(y|x)" title="argmax _yP(y|x)" />
+x : source sentence
+y : target sentence
+
+## Encoder - Decoder
+
+### Encoder
+<img src="https://latex.codecogs.com/gif.latex?h_t&space;=&space;f(x_t,&space;h_{t-1})" title="h_t = f(x_t, h_{t-1})" />
+
+<img src="https://latex.codecogs.com/gif.latex?c&space;=&space;g(\{h_1,&space;h_2,&space;...,&space;h_{T_x}\})" title="c = q(\{h_1, h_2, ..., h_{T_x}\})" />
+
+LSTM as f, q(\{h_1, h_2, ..., h_{T_x}\}) = h_{T_x}
+
+### Decoder
+
+<img src="https://latex.codecogs.com/gif.latex?p(y)&space;=&space;\prod_{t=1}^Tp(y_t|\{y_1,&space;...,&space;y_{t-1}\},&space;c)" title="p(y) = \prod_{t=1}^Tp(y_t|\{y_1, ..., y_{t-1}\}, c)" />
+
+in RNN
+<img src="https://latex.codecogs.com/gif.latex?p(y_t|\{y_1,&space;...,&space;y_{t-1}\},&space;c)&space;=&space;g(y_{t-1},&space;s_t,&space;c)" title="p(y_t|\{y_1, ..., y_{t-1}\}, c) = g(y_{t-1}, s_t, c)" />
+
+
+## Learning to Align and Translate
+
+### Decoder
+<img src="https://latex.codecogs.com/gif.latex?p(y_t|\{y_1,&space;...,&space;y_{t-1}\},&space;c)&space;=&space;g(y_{t-1},&space;s_t,&space;c)" title="p(y_t|\{y_1, ..., y_{t-1}\}, c) = g(y_{t-1}, s_t, c)" />
+
+<img src="https://latex.codecogs.com/gif.latex?s_i&space;=&space;f(s_{i-1},&space;y_{i-1},&space;c_i)" title="s_i = f(s_{i-1}, y_{i-1}, c_i)" />
+
+<img src="https://latex.codecogs.com/gif.latex?c_i&space;=&space;\sum_{j=1}^{T_x}&space;\alpha_{ij}h_j" title="c_i = \sum_{j=1}^{T_x} \alpha_{ij}h_j" />
+
+<img src="https://latex.codecogs.com/gif.latex?\alpha_{ij}&space;=&space;\frac{exp(e_{ij})}{\sum_{k=1}^{T_x}{exp(e_{ik})}}" title="\alpha_{ij} = \frac{exp(e_{ij})}{\sum_{k=1}^{T_x}{exp(e_{ik})}}" />
+
+<img src="https://latex.codecogs.com/png.latex?\bg_black&space;e_{ij}&space;=a(s_{i−1},h_j)" title="e_{ij} =a(s_{i−1},h_j)" />
