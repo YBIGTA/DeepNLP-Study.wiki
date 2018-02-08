@@ -1,4 +1,4 @@
-<script type="text/javascript" src="<http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML>"></script>
+<a href="https://www.codecogs.com/eqnedit.php?latex=a^{[l]}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a^{[l]}" title="a^{[l]}" /></a>
 
 <a>https://arxiv.org/abs/1603.06155</a>
 
