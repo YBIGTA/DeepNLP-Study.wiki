@@ -251,4 +251,7 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
     <td>조현호</td>
     <td>18/01/11</td>
   </tr>
+  <tr>
+    <td colspan="5"></td>
+  </tr>
 </table>
