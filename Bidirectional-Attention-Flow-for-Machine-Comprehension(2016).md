@@ -70,14 +70,31 @@
         - $$\alpha(h, u)$$ = $${{w}^{T}_{S}}[h; u; h \odot u]$$
         - $$\alpha$$ = a trainable scalar function, similarity를 encoding하는 역할
         - $${{w}^{T}_{S}}$$ = trainable weight vector
-
+         
     1. Context2Query Attention
-         - 어떤 qeury word가 context word와 관계가 있는지 signify
+         - 어떤 qeury word가 context word와 가장 관계가 있는지 signify
+         - $${a_{t}}$$ = query word와 t-th context word의 attention weight 
+         - $${a_{t}}$$ = $$softmax({S_{t:}})$$
+         - 단, $$\sum {a_{tj}} = 1$$ for all t
+         - attended query vector $$\widetilde{U_{:t}}$$ = $$\sum {a_{tj}}{U_{:j}}$$
+         - 따라서, $$\widetilde{U}$$는 context 전체의 attended query vector를 담고 있음
 
     2. Query2Context Attention
+         - context word가 어떤 query word와 가장 관련 있는지 signify 
+         - 따라서, query에 대답하는 것에서 중요한 역할
+         - $${b}$$ = $$softmax({max_{col}}(S))$$
+         - attened context vector $$\widetilde{h}$$ = $$\sum {b_{t}}{H_{:t}}$$
+         - $$\widetilde{h}$$ = query를 고려했을 때, context에서 가장 중요한 vector의 가중합
+    - query-aware representation of each context word
+        - $${G_{:t}} = \beta ({H_{:t}}, \widetilde{U_{:t}}, \widetilde{H_{:t}})$$
+        - $${G_{:t}}$$ = t-th context vector 
+        - $$\beta(h,\widetilde{u}, \widetilde{h}) = [h;\widetilde{u};h \odot \widetilde{u};h \odot \widetilde{h}]$$
 
 - Modeling Layer  
     - RNN을 통하여 context scan
+    - 위에서 구한 $$G$$가 input
+    - query와 context word의 interaction을 파악
+    - BLSTM 사용
 
 - Output Layer
     - query에 대한 answer을 ouput
