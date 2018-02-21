@@ -54,21 +54,68 @@
 
 - Attention Flow Layer
     - query와 context vector를 연결시키고, 각 단어마다 문맥 속의 query-aware feature vectors를 만듦
-- Modeling Layer 
+    - 이전과는 다르게, query와 context를 single feature vectors로 요약하는 것에 사용되지 않음
+    - 각 time step의 attention vectors가 subsequent modeling layer로 들어가게 해주도록 함 
+    - 이를 통하여 요약을 통한 정보손실을 방지할 수 있음
+    - query-aware vector representations of the context words $$G$$를 output
+    - bi-direction으로 attention계산 : Context2Query, Query2Context
+    - similarity matrix $${S_{tj}}$$ = $$\alpha({H_{:t}},{U_{:j}})$$ 공유
+        - $${S_{tj}}$$ 는 t-th context word와 j-th query word의 similarity 의미
+        - $$\alpha(h, u)$$ = $${{w}^{T}_{S}}[h; u; h \odot u]$$
+        - $$\alpha$$ = a trainable scalar function, similarity를 encoding하는 역할
+        - $${{w}^{T}_{S}}$$ = trainable weight vector
+
+1. Context2Query Attention
+    - 어떤 qeury word가 context word와 관계가 있는지 signify
+2. Query2Context Attention
+
+- Modeling Layer  
     - RNN을 통하여 context scan
 - Output Layer
     - query에 대한 answer을 ouput
 
+-----
+
 # 4. Related work
+- Machine comprehension
+- Visual question answering
+
+-----
+
 # 5. Question Answering Experiment
 ![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9CH8EC9J/r1.png?pub_secret=511e9eb39c)
+- Dataset : SQuAD
+- Ensemble로 사용한 것이 제일 성능이 좋았다.
+
+## Visualization
 ![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9CMDH6LD/r2.png?pub_secret=a327e1776b)
 ![result3](https://files.slack.com/files-pri/T1J7SCHU7-F9C1NCXT3/r3.png?pub_secret=f63c00f2e4)
+- contextual embedding layer가 단어의 사용을 좀 더 잘 구별했다.
+
+## Discussion
 ![result4](https://files.slack.com/files-pri/T1J7SCHU7-F9CHV2TQA/r4.png?pub_secret=4fac357147)
+- 어떤 Qeury에 어떤 Context vector가 담겼는지를 보여줌
+
+## Error Analysis
+- 50% : imprecise boundaries of the answers
+- 28% : syntactic complication/ambiguitis
+- 14% : paraphrase problems
+- 4% : require external knowledge
+- 2% : need multiple sentences to answer
+- 2% : mistake during tokenization
+
+-----
 
 # 6. Cloze Test Experiment
 ![result5](https://files.slack.com/files-pri/T1J7SCHU7-F9CEY73NX/r5.png?pub_secret=e035b0a44a)
+
+-----
+
 # 7. Conclusion
+- ablation analysis에서 확인했듯이, model의 구성요소가 모두 중요하다. 
+- context summarization 없이 query-aware context representaion을 찾아냈다.
+
+-----
 
 # 8. Reference
 - [https://arxiv.org/abs/1611.01603](https://arxiv.org/abs/1611.01603)
