@@ -18,6 +18,8 @@
         - query의 word들이 각각 context의 word와 연관되어 있는지 찾는 것
         - 따라서, context를 이해하고 answer 가능
 
+-----
+
 # 2. Introduction
 - Attention mechanism은 target의 context paragraph를 잘 이해하게 해준다.
 - Attention mechanism이 과거에 가졌던 특징
@@ -39,6 +41,8 @@
         - attention 학습에 이전 attention layers를 사용하므로 효율적
         - 따라서 그 자원을 query와 context의 attention 학습, 모델이 query-aware context 학습하는 것에 더 집중할 수 있음. 
         - 또한, 이전의 잘못된 attention의 영향을 받지 않게 됨
+
+-----
 
 # 3. Model
 ###6개의 layer로 이루어진 hierarchical multi-stage process
