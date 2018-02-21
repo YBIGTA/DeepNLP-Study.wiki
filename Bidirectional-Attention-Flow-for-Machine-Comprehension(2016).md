@@ -81,7 +81,19 @@
 
 - Output Layer
     - query에 대한 answer을 ouput
+    - 질문에 대한 대답으로 paragraph의 sub-phrase를 찾아야함 
+    - paragraph안에 있는 start, end의 indicies 를 predict 해서 phrase를 찾음
+    - $${p_{1}} = softmax({w^{T}_{{p}_{1}}}[G;{M^{1}}])$$
+    - $${p_{2}} = softmax({w^{T}_{{p}_{2}}}[G;{M^{2}}])$$
+    - $${M^{1}}, {M^{2}}$$는 각각 LSTM의 forward, backward output
 
+- Training
+    - loss : sum of negative pobalites of true start and end indices s by the predicted distributions
+         - $$L(\theta) = -\sum log({P^{1}_{{y}^{1}_{i}}}) + log({P^{2}_{{y}^{2}_{i}}})$$
+         - $$\theta$$ = training weights
+         - $${P_{k}}$$ = k-th value of vector P
+- Test
+    - The answer span $$(k, l)$$ with maximum value of $${P^{1}_{k}}{P^{2}_{l}}$$
 -----
 
 # 4. Related work
