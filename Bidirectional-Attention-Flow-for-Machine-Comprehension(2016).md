@@ -1,8 +1,9 @@
 # 1. Abstract
 - MC(Machine Comprehension) : answering a query about a given context paragraph
-    - 문장의 흐름을 이해하고, 주어진 맥락에서 질문에 대답하는 것
+    - 문장(context)의 흐름을 이해하고, 주어진 문장(context)에서 질문(query)에 대답하는 것
     - query와 context의 복잡한 상호관계를 이해해야함
-    - ex) 현우는 동영이에게 1000원을 줬다. 동영이는 우정이에게 다시 1000원을 줬다. 이때, 동영이가 가진 돈은?
+    - ex) Context : 현우는 동영이에게 1000원을 줬다. 동영이는 우정이에게 다시 1000원을 줬다. 
+    - ex) Query :  동영이가 가진 돈은?
 
 - 최근에 Attention 모델이 MC에 사용되기 시작함
     - 문맥의 작은 부분에 집중 가능하며, 그 정보를 fixed-size vector로 표현
