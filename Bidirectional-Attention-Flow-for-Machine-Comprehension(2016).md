@@ -31,11 +31,11 @@
     - char/word/contextual embedding 사용
 
 - BiDAF의 장점
-1. attention layer가 문맥을 fixed-size vector로 요약하는 것으로 사용되지 않음. 
+    1. attention layer가 문맥을 fixed-size vector로 요약하는 것으로 사용되지 않음. 
     - 과거의 모델은 data iteration으로 학습했지만, BiDAF는 이전 time step의 attention layers를 사용
     - 이전 layer에서 계산된 attended vector를 subsequent model로 flow하게 해줌
     - 이 방법을 통해 요약으로 인한 정보손실이 줄어들게 됨
-2. memory-less attention
+    2. memory-less attention
     - attention 학습에 이전 attention layers를 사용하므로 효율적
     - 따라서 그 자원을 query와 context의 attention 학습, 모델이 query-aware context 학습하는 것에 더 집중할 수 있음. 
     - 또한, 이전의 잘못된 attention의 영향을 받지 않게 됨
