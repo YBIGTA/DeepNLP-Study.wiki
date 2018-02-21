@@ -11,8 +11,12 @@
 - BiDAF : Bi-Directional Attention Flow
     - multi-stage hierarchical process
     - context의 서로 다른 수준의 세분성(granularity)을 represenet
+        - context의 단어마다 가지는 맥락이 다를 것, 이것을 구분
     - context 요약 없이 query-aware context를 represent
-    - query-aware context : 질문과 관련된 context
+    - query-aware context
+        - 질문과 관련된 context
+        - query의 word들이 각각 context의 word와 연관되어 있는지 찾는 것
+        - 따라서, context를 이해하고 answer 가능
 
 # 2. Introduction
 - Attention mechanism은 target의 context paragraph를 잘 이해하게 해준다.
@@ -23,15 +27,16 @@
 
 - BiDAF
     - hierarchical multi-stage architecture
-    - context의 서로 다른 수준의 세분성을 represenet
+    - context의 서로 다른 수준의 세분성을 represent
     - char/word/contextual embedding 사용
 
 - BiDAF의 장점
-1. attention layer가 문맥을 fixed-size vector로 요약하는 것에 사용되지 않음. 
-    - 과거의 모델은 data iteration으로 학습했지만, BiDAF는 이전 time step의 attention layer를 사용
-    - 이전 layer에서 계산된 attended vector를 다음 모델로 flow하게 해줌. 이 방법을 통해 요약으로 인한 정보손실이 줄어들게 됨
+1. attention layer가 문맥을 fixed-size vector로 요약하는 것으로 사용되지 않음. 
+    - 과거의 모델은 data iteration으로 학습했지만, BiDAF는 이전 time step의 attention layers를 사용
+    - 이전 layer에서 계산된 attended vector를 subsequent model로 flow하게 해줌
+    - 이 방법을 통해 요약으로 인한 정보손실이 줄어들게 됨
 2. memory-less attention
-    - attention 학습에 이전 attention layer를 사용하므로 효율적
+    - attention 학습에 이전 attention layers를 사용하므로 효율적
     - 따라서 그 자원을 query와 context의 attention 학습, 모델이 query-aware context 학습하는 것에 더 집중할 수 있음. 
     - 또한, 이전의 잘못된 attention의 영향을 받지 않게 됨
 
@@ -68,10 +73,12 @@
 
 1. Context2Query Attention
     - 어떤 qeury word가 context word와 관계가 있는지 signify
+
 2. Query2Context Attention
 
 - Modeling Layer  
     - RNN을 통하여 context scan
+
 - Output Layer
     - query에 대한 answer을 ouput
 
