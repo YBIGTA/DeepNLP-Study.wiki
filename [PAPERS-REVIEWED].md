@@ -263,6 +263,6 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
     <td>18/02/22</td>
   </tr>
   <tr>
-    <td colspan="5"></td>
+    <td colspan="5">query를 가장 잘 나타낼 수 있는 context 단어를 골라낼 수 있다. 기존의 attention모델과는 다르게 계속 attention을 계산해준다.</td>
   </tr>
 </table>
