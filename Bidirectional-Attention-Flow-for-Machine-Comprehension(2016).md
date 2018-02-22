@@ -1,4 +1,4 @@
-## 1. Abstract
+# 1. Abstract
 - MC(Machine Comprehension) : answering a query about a given context paragraph
     - **문장(context)의 흐름을 이해하고, 주어진 문장(context)에서 질문(query)에 대답하는 것**
     - query와 context의 복잡한 상호관계를 이해해야함
@@ -18,7 +18,7 @@
 
 -----
 
-## 2. Introduction
+# 2. Introduction
 - Attention mechanism은 target의 context paragraph를 잘 이해하게 해준다.
 - Attention mechanism이 과거에 가졌던 특징
     - context를 fixed-size vector로 요약하여 attention weight 계산(문맥정보를 추출)
@@ -30,7 +30,7 @@
     - context를 세분화
     - char/word/contextual embedding 사용
 
-# BiDAF의 장점
+## BiDAF의 장점
 1. **attention layer가 문맥을 fixed-size vector로 요약하는 것으로 사용되지 않음.**
     - 이전 layer에서 계산된 attended vector를 subsequent model로 flow하게 해줌
     - 이 방법을 통해 요약으로 인한 정보손실이 줄어들게 됨
@@ -43,22 +43,22 @@
 
 -----
 
-## 3. Model
+# 3. Model
 ![model](https://files.slack.com/files-pri/T1J7SCHU7-F9DKE1BK9/m1.png?pub_secret=6b08024f7b)
 - 6개의 layer로 이루어진 hierarchical multi-stage process
 
-# 3.1 Character Embedding Layer 
+## 3.1 Character Embedding Layer 
 - charCNN을 이용하여 word를 vector로 만들어줌
 - character에 ID vector를 부여하고 CNN에 넣어서 word를 예측하는 방식으로 학습.
 - CNN output을 pooling으로 차원을 줄여 embedding으로 사용 
 - $$d$$ dimension으로 embedding
 
-# 3.2 Word Embedding Layer 
+## 3.2 Word Embedding Layer 
 - pre-trained word embedding model러 word를 vector로 만들어줌
 - 논문에서는 GloVe 사용
 - $$d$$ dimension으로 embedding
 
-# 3.3 Contextual Embedding Layer 
+## 3.3 Contextual Embedding Layer 
 - char embedding과 word embedding을 concatenate한 후 2 layer highway network를 통과시킴
 - word 주변의 contextual cues(문맥적 단서)를 사용하여 단어의 embedding을 재정의 
 - **BLSTM을 통해 주변 문맥을 파악할 수 있게 함**
@@ -67,7 +67,7 @@
 - $$H$$ = Context의 context matrix, $$U$$ = Query의 context matrix where $$H,U \in {R^{2d \times T}},{R^{2d \times J}}$$
 - matrix에 vector가 행으로 쌓인 것이 아니라 열로 쌓인 것을 주의, **즉 $$m$$번째 열 = $$m$$번째 단어**
 
-# 3.4 Attention Flow Layer
+## 3.4 Attention Flow Layer
 - query와 context vector를 연결시키고, 각 단어마다 문맥 속의 query-aware feature vectors를 만듦
 - **context vector와 query를 interaction시켜, context에서 query에 대한 답이 될 수 있는 특징들을 추출**
 - **즉, Attention Flow Layer는 context와 query의 정보를 서로 연결한다.**
@@ -124,13 +124,13 @@
     - $$G \in {R^{8d \times T}}$$ .
 - $$\beta(h, \widetilde{u}, \widetilde{h})$$ = $$[h;\widetilde{u};h \odot \widetilde{u};h \odot \widetilde{h}]$$
 
-# 3.5 Modeling Layer  
+## 3.5 Modeling Layer  
 - RNN을 통하여 context scan
 - 위에서 구한 $$G$$가 input
 - query와 context word의 interaction을 파악
 - BLSTM 사용
 
-# 3.6 Output Layer
+## 3.6 Output Layer
 - query에 대한 answer을 output
 - 질문에 대한 대답으로 paragraph의 sub-phrase를 찾아야함 
 - paragraph안에 있는 start, end의 indices 를 predict 해서 phrase를 찾음
@@ -138,38 +138,38 @@
 - $${p_{2}}$$ = $$softmax({w_{p_{2}}^{T}}[G;{M^{2}}])$$
 - $${M^{1}}, {M^{2}} \in {R^{2d \times T}}$$는 각각 LSTM의 forward, backward output
 
-# 3.7 Training
+## 3.7 Training
 - loss : sum of negative pobalites of true start and end indices s by the predicted distributions
      - $$L( \theta ) = -\sum log({p_{y_{i}^{1}}^{1}}) + log({p_{y_{i}^{2}}^{2}})$$
      - $$\theta$$ = training weights
      - $${P_{k}}$$ = k-th value of vector P
      
-# 3.8 Test
+## 3.8 Test
 - The answer span $$(k, l)$$ with maximum value of $${P_{k}^{1}}{P_{l}^{2}}$$
 
 -----
 
-## 4. Related work
+# 4. Related work
 - Machine comprehension
 - Visual question answering
 
 -----
 
-## 5. Question Answering Experiment
+# 5. Question Answering Experiment
 ![result1](https://files.slack.com/files-pri/T1J7SCHU7-F9CH8EC9J/r1.png?pub_secret=511e9eb39c)
 - Dataset : SQuAD
 - Ensemble로 사용한 것이 제일 성능이 좋았다.
 
-# 5.1 Visualization
+## 5.1 Visualization
 ![result2](https://files.slack.com/files-pri/T1J7SCHU7-F9CMDH6LD/r2.png?pub_secret=a327e1776b)
 ![result3](https://files.slack.com/files-pri/T1J7SCHU7-F9C1NCXT3/r3.png?pub_secret=f63c00f2e4)
 - contextual embedding layer가 단어의 사용을 좀 더 잘 구별했다.
 
-# 5.2 Discussion
+## 5.2 Discussion
 ![result4](https://files.slack.com/files-pri/T1J7SCHU7-F9CHV2TQA/r4.png?pub_secret=4fac357147)
 - 어떤 Query에 어떤 Context vector가 담겼는지를 보여줌
 
-# 5.3 Error Analysis
+## 5.3 Error Analysis
 - 50% : imprecise boundaries of the answers
 - 28% : syntactic complication/ambiguity
 - 14% : paraphrase problems
@@ -179,18 +179,18 @@
 
 -----
 
-## 6. Cloze Test Experiment
+# 6. Cloze Test Experiment
 ![result5](https://files.slack.com/files-pri/T1J7SCHU7-F9CEY73NX/r5.png?pub_secret=e035b0a44a)
 
 -----
 
-## 7. Conclusion
+# 7. Conclusion
 - ablation analysis에서 확인했듯이, model의 구성요소가 모두 중요하다. 
 - **context summarization 없이 query-aware context representation을 찾아냈다.**
 
 -----
 
-## 8. Reference
+# 8. Reference
 - [https://arxiv.org/abs/1611.01603](https://arxiv.org/abs/1611.01603)
 - [http://dalpo0814.tistory.com/category/Machine%20Learning](http://dalpo0814.tistory.com/category/Machine%20Learning)
 - Ybigta deepNLP-study
