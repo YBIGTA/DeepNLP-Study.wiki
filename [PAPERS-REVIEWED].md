@@ -254,4 +254,15 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
   <tr>
     <td colspan="5"></td>
   </tr>
+
+<tr>
+    <td>Attention[3] Editing Bidirectional Attention Flow for Machine Comprehension(2016)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Bidirectional-Attention-Flow-for-Machine-Comprehension(2016)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1611.01603">paper</a></td>
+    <td>김현우</td>
+    <td>18/02/22</td>
+  </tr>
+  <tr>
+    <td colspan="5">hi</td>
+  </tr>
 </table>
