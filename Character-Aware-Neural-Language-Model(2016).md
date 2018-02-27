@@ -12,7 +12,7 @@
 - 하지만, word embedding으로는 subword information를 파악할 수 없음
     - infrequent word에 대해서 perplexity가 높아지게 됨(성능이 좋지 않음)
     - 이러한 점은 형태소가 많은 언어에서 문제가 됨
-- 이 논문에서는 charCNN을 통해 subword information를 잘 학습할 수 있도록하는 것이 목적
+- **이 논문에서는 charCNN을 통해 subword information를 잘 학습할 수 있도록하는 것이 목적**
     - 전처리 작업에서 morphological-tagging 작업이 필요하지 않음
 
 - **결론적으로, 형태소가 많은 언어에서 이 모델이 더 적은 parameter로도 다른 LSTM 기반 모델보다 성능이 좋았다.**
@@ -100,8 +100,7 @@
 
 ## 6.2 Learned Character N-gram Representation
 ![result4](https://files.slack.com/files-pri/T1J7SCHU7-F8Y2B0VCL/result4.png?pub_secret=f5d4c3139f)
-- 기존의 n-gram based model의 경우 형태소가 잘못 tagging되는 경우가 많았음
-- charCNN을 사용한 경우 prefix, suffix, hypenated를 각각 구별
+- charCNN을 사용한 경우 각 단어의 n-gram에서 prefix, suffix, hypenated를 각각 구별
     - prefix = 접두사, suffix = 접미사, hyphenated = 하이픈으로 연결된 단어
 
 ## 6.3 Highway Layer
@@ -121,10 +120,17 @@
 -----
 
 # 7. Related Work
+- NLM
+- FNLM
+- char NLM
+- DCNN
+- CRF
+- BDLSTM
 
 -----
 
 # 8. Conclusion
+단어의 subword information을 파악하는 것이 중요하다.
 
 -----
 
