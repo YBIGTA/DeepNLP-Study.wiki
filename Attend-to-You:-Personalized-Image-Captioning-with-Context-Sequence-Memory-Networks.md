@@ -9,6 +9,9 @@
 
 # 4. The Context Sequence Memory Network
 ![Imgur](https://i.imgur.com/NdPFKhP.png)
+- (a): image description과 유저의 이전 게시글을 통해 context memory를 설정한다.
+- (b): memory state를 기반은 매 time step t마다 단어를 예측한다.
+- (c): 새로운 아웃풋 단어가 만들어 진다면 word output을 업데이트한다.
 - 인풋은 특정 유저의 query image $$I_q$$이고 아웃풋은 문장이다. $${y_t}=y_1,...,y_T$$
 - 즉, $${y_t}$$는 해쉬 태그와 게시글에 대응한다.
 - 선택적인 인풋은 메모리에 더해지는 해당 유저의 활성 단어들과 같은 context 정보이다.
@@ -41,4 +44,67 @@ $$m_^{a/c}_{im,j}=ReLU(W^{a/c}_{im}I^{r5c/p5}_j+b^{a/c}_{im})$$
 $$u^a_j=W^a_e u_j, u^c_j = W^c_e;y_j; j \in 1,...,D$$
 $$m_^{a/c}_{us,j}=ReLU(W_h[u^{a/c}_j]+b_h)$$
 
-- 
+- $$u_j$$는 j번째 활성 단어에 대한 one-hot vector이다.
+- input과 output memory에 같은 $$W_h$$를 사용했지만, 별 개의 단어 임베딩 매트릭스를 사용했다.
+
+**Word Output Memory**
+- word output memory에 이전에 만들어진 일련의 단어들 $$y_1,...,y_{t-1}$$을 삽입했다. 다음과 같이 표현된다.
+
+$$o^a_j=W^a_e y_j, o^c_j = W^c_e;y_j; j \in 1,...,t-1$$
+$$m_^{a/c}_{ot,j}=ReLU(W_h[o^{a/c}_j]+b_h)$$
+
+- $$y_j$$는 j번째 이전 단어에 대한 one-hot vector이다.
+- 같은 word embeddings $$W^{a/c}_e$$를 사용했고 파라미터 $$W_h,b_h$$는 user context memory와 같다.
+- 새로운 단어가 만들어질 때마다 모든 iteration에 대해 $$m^{a/c}_{ot,j}$$를 업데이트 했다.
+
+- 최종적으로 인풋과 memory representation을 concatenate했다.
+
+$$M^{a/c}_t = [m^{a/c}_{im,1} \bigplus \cdots \bigplus m^{a/c}_{im,49} \bigplus m^{a/c}_{us,1} \bigplus \cdots \bigplus m^{a/c}_{us,D} \bigplus m^{a/c}_{ot,1} \bigplus \cdots \bigplus m^{a/c}_{ot,t-1}$$
+
+- m은 메모리의 사이즈를 나타내고 세 개의 메모리 타입의 크기의 합이다.
+
+## 4.2. State-Based Sequence Generation
+- RNN이 sequence 생성에 많이 쓰이지만 우리는 쓰지 않았다. 대신 순차적으로 memory에 이전까지 만들어진 모든 단어를 저장한다.
+- 각각의 아웃풋 단어를 예측하는 건 모든 이전 단어들, 이미지 구역, user context의 조합에 선별적으로 attention을 줌으로써 이루어진다.
+- memory state를 기반으로 time step t에서 단어 $$y_t$$에 대한 예측이 어떻게 이루어지는지 살펴보자.
+- $$y_{t-1}$$을 이전 단어에 대한 one hot vector라고 해보자.
+- time t일 때, memory network에 다음과 같은 input vector $$q_t$$를 만들어 낸다.
+
+$$q_t = ReLU(W_qx_t+b_q)$$, where $$x_t = W^b_ey_{t-1}$$
+
+- 다음으로 $$q_t$$는 context memory의 attention model에 feed된다.
+
+$$p_t = sotfmax(M^a_tq_t), M_{Ot}(*,i)=p_t \circ M^c_t(*,i)$$
+
+- 행렬곱은 한 뒤 softmax를 취해서 input vector $$q_t$$가 각각의 memory $$M^a_t$$와 잘 맞는지 확인했다.
+- $$p_t$$는 현재 time step에서 input memory의 어떤 부분이 input $$q_t$$에 중요한지 나타낸단.
+- output memory representation $$M^c_t$$의 각각의 컬럼을 $$p_t$$와 element-wise 곱을 통해 rescale했다.
+- 결과적으로, attention이 적용된 output memory representation $$M_{O_t}$$를 얻어낼 수 있었다.
+- $$M_{O_t}$$는 세 가지 memory type들로 분해될 수 있다. [m^{o}_{im,1:49} \bigplus m^{a/c}_{us,1:D} \bigplus m^{a/c}_{ot,1:t-1}]
+
+**Memory CNNs**
+- 그 다음으로 $$M_{O_t}$$에 CNN을 적용했다. 확실히 CNN을 사용하면 captioning 성능을 확연히 올렸었다.
+- depth가 300인 세 개의 filter를 정의했다. window sizes h는 [3,4,5]를 이용했다.
+- 각각의 memory 타입에 별개로 하나의 convolutional layer와 max-pooling layer를 사용했다.
+
+$$c^h_{im, t}=maxpool(ReLU(w^h_{im}*m^o_{im,1:49}+b^h_{im}))$$
+
+- *는 convolutional operation을 나타낸다.
+- 최종적으로 $$c^h_{im, t}$$을 h= 3~5까지 concatenate해서 $$c_{im, t}$$를 얻는다.
+- 다른 memory type에도 이와 같은 연산을 적용해 $$c_t = [c_{im,t} \bigplus c_{us,t} \bigplus c_{ot,t}]$$
+
+- 다음으로 output 단어 확률 $$s_t$$를 계산한다.
+
+$$h_t=ReLU(W_o c_t+b_o), s_t = softmax(W_f h_t)$$
+
+- 마지막으로 가장 높은 확률을 가지는 $$y_t$$를 $$argmax_{s \in \mathcal{V}}(s_t)$$
+- 만약 output word $$y_t$$가 EOS 토큰이 아니라면 $$y_t$$를 word output memory에 feed하고 time step t+1의 input으로 feed한다.
+- 요약하자면 논문에서 사용한 inference는 모델이 각각의 time step에서 최적의 단어를 순차적으로 찾는 과정을 통해 최적의 sequence를
+ 만들어내기 때문에 **greedy**하다. 
+
+# Result
+**post generation**
+![Imgur](https://i.imgur.com/B3wEIkU.png)
+
+**hashtag prediction**
+![Imgur](https://i.imgur.com/Xe9EzI7.png)
