@@ -27,7 +27,7 @@ the nearest neighbor of q in M 은 K의 각 row의 key vector 와 q를 dot produ
 
 ### Memory Loss
 
-
+![](https://bloglunit.files.wordpress.com/2017/03/e18489e185b3e1848fe185b3e18485e185b5e186abe18489e185a3e186ba-2017-03-27-e1848be185a9e18492e185ae-8-57-38.png?w=1024&h=403)
 ![그림 1](https://imgur.com/a/3yDtp)
 
 loss term 에서 각 항은 positive key와 negative key 각각과 query 사이의 코사인 유사도입니다. loss를 줄이면서 positive key 와의 유사도는 키우고 negative key와의 유사도는 줄이는 방향으로 학습하게 됩니다.
