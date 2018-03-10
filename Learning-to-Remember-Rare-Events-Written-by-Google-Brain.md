@@ -28,7 +28,6 @@ the nearest neighbor of q in M 은 K의 각 row의 key vector 와 q를 dot produ
 ### Memory Loss
 
 ![](https://bloglunit.files.wordpress.com/2017/03/e18489e185b3e1848fe185b3e18485e185b5e186abe18489e185a3e186ba-2017-03-27-e1848be185a9e18492e185ae-8-57-38.png?w=1024&h=403)
-![그림 1](https://imgur.com/a/3yDtp)
 
 loss term 에서 각 항은 positive key와 negative key 각각과 query 사이의 코사인 유사도입니다. loss를 줄이면서 positive key 와의 유사도는 키우고 negative key와의 유사도는 줄이는 방향으로 학습하게 됩니다.
 그리고 margin alpha값을 통해서 (alpha = 0.1 in all experiments) 충분히 그 거리가 멀면 loss를 전달하지 않도록 합니다. (다음의 논문을 참고한 방식입니다. the one in Schroff et al. (2015) and similar to many other distance metric learning works (Weinberger & Saul, 2009; Weston et al., 2011))
@@ -39,7 +38,7 @@ loss term 에서 각 항은 positive key와 negative key 각각과 query 사이�
 n1 = NN(q,M) 이라고 했을 떄
 1. V[n1] = v 이면, 즉 query의 라벨과 같다면 K[n1] 은 다음과 같이 업데이트합니다.
 
-그림2
+![Imgur](https://i.imgur.com/oQRxTXd.png)
 
 그리고 age A[n1] <- 0 으로 reset해줍니다.
 
