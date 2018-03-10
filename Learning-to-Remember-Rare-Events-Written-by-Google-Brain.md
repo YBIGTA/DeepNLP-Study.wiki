@@ -10,17 +10,19 @@
 그래서 이 논문에서는 다양한 NN에서 one shot learning (적은 데이터를 가지고 잘 예측하는 것)을 가능하게 하는 a life-long memory module을 제안했습니다. 이 모듈은 **key-value parir** 를 사용합니다. key는 NN에서 우리가 선택한 layer의 activation Vector이고, value는 그 label 입니다.
 
 ## Memory module
-M = (Key, Value, Age)
-K : memory-size x key-size
-V : memory-size
-A : memory-size
+* M = (Key, Value, Age)
+* K : memory-size x key-size
+* V : memory-size
+* A : memory-size
 
 memory module은 matrix K 와 vector V, A 로 이루어진 dictionary 형태의 모듈입니다. memory query는 key-size 크기의 벡터이고 normalize되어 있습니다. (||q|| = 1)
 
-NN(q,M) = argmax(i)(dot(q,K[i]))
+* NN(q,M) = argmax(i)(dot(q,K[i]))
+
 the nearest neighbor of q in M 은 K의 각 row의 key vector 와 q를 dot product했을 때 가장 큰 값입니다. key들은 다 normalize되어 있기 때문에 cosine similarity를 구한거라고 보면 됩니다. 그리고 **k nearest neighbors** 는 NNk(q,M) 라고 정의합니다. 이 논문에서는 실험에서 k = 256 로 정의했습니다.
 
-(n1, n2, ..., nk) = NNk(q,M)
+* (n1, n2, ..., nk) = NNk(q,M)
+
 메모리 모듈에서 k nearest neighbor를 코사인 유사도의 내림차순으로 정렬합니다. 그리고 가장 가까운 neighbor의 value를 V[n1] 이라고 정의합니다. 추가적으로 코사인 유사도 di = dot(q,K[ni]) 로 정의하고 t 를 softmax temperature의 inverse라고 했을 떄 (이 실험에서는 t = 40) softmax(dot(d1,t), dot(d2,t),.....dot(dk,t)) 가 있다고 해봅시다. 우리가 모델에서 memory output을 dense vector로 embedding 시키고 싶을 때는 이 softmax값과 output을 곱해서 메모리에 대한 confidence 수준의 신호를 제공합니다.
 
 ### Memory Loss
