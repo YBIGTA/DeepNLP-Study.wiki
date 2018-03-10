@@ -84,9 +84,9 @@ One shot learning을 실험하기 매우 어렵긴 함
 adam optimizer를 사용하였으며 k = 256, alpha = 0.1으로 유지했습니다.
 
 Omniglot : 50 different alphabets , 1623 hand-written characters
-기존의 실험과 맞추기 위해서 데이터 augmentation하고 실행했는데 결과는 다음과 같고, 우리는 batch normailzation 없이 더 간단한 모델로 돌렸는데도~ 비슷하게 나오더라~ 역시 SOTA
+기존의 실험과 맞추기 위해서 데이터 augmentation하고 실행했는데 결과는 다음과 같고, 우리는 batch normailzation 없이 더 간단한 모델로 돌렸는데도~  잘 나오더라~ 역시 SOTA
 
-![](https://ai2-s2-public.s3.amazonaws.com/figures/2017-08-08/6a0d253053ce8646e49904efe0e062bcc30d8257/7-Table1-1.png)
+![Imgur](https://i.imgur.com/9wmmETE.png)
 
 
 Synthetic task
