@@ -72,6 +72,8 @@ Seq2seq with Memory
 
 ![](https://ai2-s2-public.s3.amazonaws.com/figures/2017-08-08/6a0d253053ce8646e49904efe0e062bcc30d8257/4-Figure2-1.png)
 
+![Imgur](https://i.imgur.com/vcc1JjT.png)
+
 구글의 Neural Machine Translation model은 encoder RNN 을 통해서 source language의 문장들의 representation을 만들고, decoder RNN을 통해서 target language sentence를 출력합니다. 여기서 우리는 encoder RNN은 고치지 않고 decoder RNN에서 메모리 모듈을 사용했습니다.
 decoding 단계에서 attention 에서 나온 벡터를 query로 두었습니다. attention vector는 GNMT 모델에서는 모든 LSTM layer에서 사용되는데 final softmax layer 와 memory output을 Linear layer를 통해 결합했습니다.
 
