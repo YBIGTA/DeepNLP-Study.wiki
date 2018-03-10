@@ -45,7 +45,7 @@ n1 = NN(q,M) 이라고 했을 떄
 2. V[n1] != v 이면, 즉 query 라벨과 다르다면 어떻게 할까요?
 이 때 age를 사용하는데 age가 제일 큰 값들 중 랜덤하게 선택을 하고, (LRU 방식) 그 item에 값을 write합니다. 식으로는 다음과 같이 표현합니다.
 
-그림 3
+![Imgur](https://i.imgur.com/5ECSEsn.png)
 
 위와 같이 업데이트가 끝난 후에 모든 업데이트 되지 않은 index의 age를 1씩 증가시킵니다.
 
@@ -70,6 +70,8 @@ image classification 에서 memory module의 query로 CNN의 마지막 layer의 
 
 Seq2seq with Memory
 
+![](https://ai2-s2-public.s3.amazonaws.com/figures/2017-08-08/6a0d253053ce8646e49904efe0e062bcc30d8257/4-Figure2-1.png)
+
 구글의 Neural Machine Translation model은 encoder RNN 을 통해서 source language의 문장들의 representation을 만들고, decoder RNN을 통해서 target language sentence를 출력합니다. 여기서 우리는 encoder RNN은 고치지 않고 decoder RNN에서 메모리 모듈을 사용했습니다.
 decoding 단계에서 attention 에서 나온 벡터를 query로 두었습니다. attention vector는 GNMT 모델에서는 모든 LSTM layer에서 사용되는데 final softmax layer 와 memory output을 Linear layer를 통해 결합했습니다.
 
@@ -82,6 +84,7 @@ adam optimizer를 사용하였으며 k = 256, alpha = 0.1으로 유지했습니�
 Omniglot : 50 different alphabets , 1623 hand-written characters
 기존의 실험과 맞추기 위해서 데이터 augmentation하고 실행했는데 결과는 다음과 같고, 우리는 batch normailzation 없이 더 간단한 모델로 돌렸는데도~ 비슷하게 나오더라~ 역시 SOTA
 
-그림4
+![](https://ai2-s2-public.s3.amazonaws.com/figures/2017-08-08/6a0d253053ce8646e49904efe0e062bcc30d8257/7-Table1-1.png)
+
 
 Synthetic task
