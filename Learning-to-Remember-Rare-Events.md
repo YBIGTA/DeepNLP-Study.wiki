@@ -1,4 +1,4 @@
-# Learning to Remember Rare Events Written by Google Brain
+# Learning to Remember Rare Events 
 
 ## Abstract
 
