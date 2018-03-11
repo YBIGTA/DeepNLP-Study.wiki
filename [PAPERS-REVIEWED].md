@@ -275,8 +275,7 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
   <tr>
     <td colspan="5">query를 가장 잘 나타낼 수 있는 context 단어를 골라낼 수 있다. 기존의 attention모델과는 다르게 계속 attention을 계산해준다.</td>
   </tr>
-
-<tr>
+  <tr>
     <td>Attend to You: Personalized Image Captioning with Context Sequence Memory Networks(2017)</td>
     <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Attend-to-You:-Personalized-Image-Captioning-with-Context-Sequence-Memory-Networks">review</a></td>
     <td><a href="https://arxiv.org/abs/1704.06485">paper</a></td>
@@ -285,5 +284,15 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
   </tr>
   <tr>
     <td colspan="5">다양한 타입의 context 정보에 대한 저장소로 memory를 이용, 이전에 생성된 단어들을 memory에 추가, CNN을 이용해는 memory 정보를 추출하는 과정을 통해 개인화된 captioning을 할 수 있었다.</td>
+  </tr>
+  <tr>
+    <td>MILABOT : A Deep Reinforcement Learning Chatbot(2017)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/MILABOT-:-A-Deep-Reinforcement-Learning-Chatbot">review</a></td>
+    <td><a href="https://arxiv.org/abs/1709.02349">paper</a></td>
+    <td>조용래</td>
+    <td>18/03/11</td>
+  </tr>
+  <tr>
+    <td colspan="5">2017 Amazon Alexa Prize competition에 참가한 팀. 22개의 response model로 응답을 만든 뒤, response selection policy로 가장 적절한 응답을 선택했다. 응답 선택 모델은 AMT에서 수집한 데이터로 학습한 MLP, REINFORCE을 변형한 Off-policy REINFORCE, Abstract Discourse MDP를 이용한 Q-learning 등을 실험했다.</td>
   </tr>
 </table>
