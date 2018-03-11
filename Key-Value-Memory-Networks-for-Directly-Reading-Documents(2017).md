@@ -37,7 +37,7 @@
 - key-value의 형태에 KB나 document의 memory를 저장
     - (k1, v1) , ... , (km,vm)
 - key는 question의 특성을 잘 반영할 수 있어야함
-- value는 answer를 오바르게 표현 할 수 있어야함
+- value는 answer를 올바르게 표현 할 수 있어야함
 
 # 4.1 Model Description
 - end-to-end 모델
