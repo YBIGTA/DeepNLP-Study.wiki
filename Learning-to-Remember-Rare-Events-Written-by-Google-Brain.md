@@ -23,7 +23,7 @@ the nearest neighbor of q in M 은 K의 각 row의 key vector 와 q를 dot produ
 
 * (n1, n2, ..., nk) = NNk(q,M)
 
-메모리 모듈에서 k nearest neighbor를 코사인 유사도의 내림차순으로 정렬합니다. 그리고 가장 가까운 neighbor의 value를 V[n1] 이라고 정의합니다. 추가적으로 코사인 유사도 di = dot(q,K[ni]) 로 정의하고 t 를 softmax temperature의 inverse라고 했을 떄 (이 실험에서는 t = 40) softmax(dot(d1,t), dot(d2,t),.....dot(dk,t)) 가 있다고 해봅시다. 우리가 모델에서 memory output을 dense vector로 embedding 시키고 싶을 때는 이 softmax값과 output을 곱해서 메모리 confidence 에 대한 신호를 제공합니다.
+메모리 모듈에서 k nearest neighbor를 코사인 유사도의 내림차순으로 정렬합니다. 그리고 가장 가까운 neighbor의 value를 V[n1] 이라고 정의합니다. 추가적으로 코사인 유사도 di = dot(q,K[ni]) 로 정의하고 t 를 softmax temperature의 inverse라고 했을 떄 (이 실험에서는 t = 40) softmax(dot(d1,t), dot(d2,t),.....dot(dk,t)) 가 있다고 해봅시다. 이 softmax값과 임베딩된 output을 곱해서 메모리 confidence 에 대한 단일 신호를 제공합니다.
 
 ### Memory Loss
 
