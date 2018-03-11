@@ -143,6 +143,16 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
     <td colspan="5">Character-Word를 둘다 사용하는 LSTM으로써 word based의 문제를 해결하고, 파라미터 수를 줄였다. Character 단위의 정보는 단어의 비슷함을 알려주기도 하고 unknown word나 infrequent word 대해서도 적용할 수 있어 모델의 성능을 높여준다.</td>
   </tr>
   <tr>
+    <td>Training RNNs as fast as CNN</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/TRAINING-RNNs-AS-FAST-AS-CNN">review</a></td>
+    <td><a href="https://arxiv.org/pdf/1709.02755.pdf">paper</a></td>
+    <td>김지중</td>
+    <td>18/01/25</td>
+  </tr>
+  <tr>
+    <td colspan="5">SRU: recurrence에 대한 sequential dependency를 줄여 보다 빠른 속도의 RNN계열 모델을 제시한다.</td>
+  </tr>
+  <tr>
     <td>ByteNet : Neural Machine Translation in Linear Time (2016)</td>
     <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/ByteNet-:-Neural-Machine-Translation-in-Linear-Time">review</a></td>
     <td><a href="https://arxiv.org/abs/1610.10099">paper</a></td>
