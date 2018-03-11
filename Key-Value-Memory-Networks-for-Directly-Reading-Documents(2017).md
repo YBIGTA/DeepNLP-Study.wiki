@@ -43,6 +43,7 @@
 - end-to-end 모델
 
 1. Key Hashing
+- ![m](https://files.slack.com/files-pri/T1J7SCHU7-F9NVDPWVD/index.png?pub_secret=e0f4eae8cc)
 - inverted index방식 사용
 - knowledge source로 부터 question의 각 단어와 어울리는 N개의 key-value pair를 찾는 과정
 
@@ -105,3 +106,4 @@
 
 # 8. Reference
 - https://arxiv.org/pdf/1606.03126.pdf
+- https://blog.lael.be/post/3056
