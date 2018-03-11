@@ -24,6 +24,7 @@
     - 모델에 먼저 key-value structured memory를 저장함
     - raw data를 embedding하여 key와 value로 나타내지는 형태로 저장됨
     - 알맞은 key를 학습하는 모델
+    - 관련있는 메모리를 뽑고, 거기서 중요한 것을 뽑는 구조
 
 
 -----
