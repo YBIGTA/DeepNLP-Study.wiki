@@ -34,7 +34,7 @@
     <td>18/01/11</td>
   </tr>
   <tr>
-    <td colspan="5">Three</td>
+    <td colspan="5">ILSVRC 2015에서 우승한 모델인 ResNet과 관련된 논문입니다. Identity mapping을 통한 Residual한 학습 방식을 제안한다.</td>
   </tr>
   <tr>
     <td>Residual Networks Behave like ensembles of Relatively Shallow Networks (2016)</td>
