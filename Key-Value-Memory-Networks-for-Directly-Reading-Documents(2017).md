@@ -43,6 +43,7 @@
 - end-to-end 모델
 
 1. Key Hashing
+- inverted index방식 사용
 - knowledge source로 부터 question의 각 단어와 어울리는 N개의 key-value pair를 찾는 과정
 
 2. Key Addressing
