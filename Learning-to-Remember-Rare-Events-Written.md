@@ -59,6 +59,8 @@ K.T : key-size * memory-size (X.T 는 X의 transpose matrix 임)
 
 Q * K.T 에서 top-k를 linear하게 뽑습니다.
 
+LSH 해쉬를 통해서 유사한 벡터를 뽑기도 합니다.
+
 
 ## 2.1 Using the Memory module
 
