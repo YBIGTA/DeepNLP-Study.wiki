@@ -68,6 +68,8 @@ https://www.youtube.com/watch?v=aUwJKCMdqmo
 
 ![reponses](https://files.slack.com/files-pri/T25783BPY-F9MTBHZPW/screenshot_2018-03-11_11.24.38.png?pub_secret=2402efe58e)
 
+![statistics](https://files.slack.com/files-pri/T25783BPY-F9N2N6GBF/screenshot_2018-03-11_14.15.11.png?pub_secret=294c637a16)
+
 # Model Selection Policy
 
 ## Action-value Parametrization
@@ -128,3 +130,27 @@ first initialize the model with the parameters of the Supervised AMT scoring mod
 ![off-policy](https://files.slack.com/files-pri/T25783BPY-F9N2CFQP7/screenshot_2018-03-11_12.29.40.png?pub_secret=94953cbced)
 
 ![off](https://files.slack.com/files-pri/T25783BPY-F9N2CG10D/screenshot_2018-03-11_12.29.50.png?pub_secret=d08bb7b500)
+
+## Abstract Discourse Markov Decision Process
+![mdp](https://files.slack.com/files-pri/T25783BPY-F9P0K5G4X/screenshot_2018-03-11_14.08.03.png?pub_secret=3f38ce6068)
+
+![r](https://files.slack.com/files-pri/T25783BPY-F9MULFTA6/screenshot_2018-03-11_14.50.44.png?pub_secret=b6aa6c4006)
+![z](https://files.slack.com/files-pri/T25783BPY-F9P0NUF0F/screenshot_2018-03-11_14.50.54.png?pub_secret=467edadd8c)
+![y](https://files.slack.com/files-pri/T25783BPY-F9MCAGD1P/screenshot_2018-03-11_14.50.48.png?pub_secret=4cf7f0ddd1)
+
+- Z = ZDialogue act × ZUser sentiment × ZGeneric user utterance
+- Dialogue act : {Accept, Reject, Request, Politics, Generic Question, Personal Question, Statement, Greeting, Goodbye,Other}.
+
+- The transition distribution is parametrized by three independent two-layer MLP models, which take as input the same features as the scoring function
+
+- has the potential to learn to take into account future states of the dialogue when selecting its action. This is in contrast to policies learned using supervised learning, which do not consider future dialogue states.
+
+# Preliminary Evaluation
+
+## AMT Evaluation
+
+![amt](https://files.slack.com/files-pri/T25783BPY-F9N2RV161/screenshot_2018-03-11_14.57.06.png?pub_secret=8c43e9deb1)
+
+![policy](https://files.slack.com/files-pri/T25783BPY-F9N2RV161/screenshot_2018-03-11_14.57.06.png?pub_secret=8c43e9deb1)
+
+![contingency](https://files.slack.com/files-pri/T25783BPY-F9P0QD2A3/screenshot_2018-03-11_15.07.31.png?pub_secret=2cb677ebc2)
