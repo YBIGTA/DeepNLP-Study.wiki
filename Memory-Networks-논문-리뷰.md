@@ -1,5 +1,7 @@
 ## Memory Networks 논문 리뷰
 
+수식 : https://godongyoung.github.io/2018/03/11/Memory-Networks-paper-review.html
+
 [TOC]
 
 논문 : https://arxiv.org/abs/1410.3916  (2014)
