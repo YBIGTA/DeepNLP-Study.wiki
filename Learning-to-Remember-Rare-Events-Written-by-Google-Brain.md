@@ -89,4 +89,21 @@ Omniglot : 50 different alphabets , 1623 hand-written characters
 ![Imgur](https://i.imgur.com/9wmmETE.png)
 
 
-Synthetic task
+
+Translation : GNMT 모델로 english to German translation task 수행함
+
+qualitative 평가 : 우리의 메모리 augmented model은 Dostoevsky와 같이 잘 나오지 않는 단어들도 일반 모델에 비해서 잘 맞췄다.
+
+
+![Imgur](https://i.imgur.com/iHItpeI.png)
+
+quantitative 평가 ㅣ WMT test set을 사용했으며 test set을 두개로 나눴는데 even line set as a context set and the odd line as the one shot evaluation sentence
+모델의
+
+
+While showing the context set to the model, no additional training
+occurs, only memory updates are allowed. So the weights of the model do not change, but the
+memory does.
+
+
+BLEU score 여러사람이 똑같은 문장을 번역한 후에 기게번역을 한 문장을 unigram, bigram, trigrea으로 묶어 동일한 문장이 얼마나 나타났는지 평가 하는 방식.. 자세한 내용은 모름..
