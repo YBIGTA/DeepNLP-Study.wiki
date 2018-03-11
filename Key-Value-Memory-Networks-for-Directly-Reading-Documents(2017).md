@@ -97,7 +97,7 @@
 -----
 
 # 6. Experiments
-![m](https://slack-files.com/T1J7SCHU7-F9M8MM20Y-d5237c1dcf)
+![m](https://files.slack.com/files-pri/T1J7SCHU7-F9M8MM20Y/result.png?pub_secret=d5237c1dcf)
 
 # 7. Conclusion
 그냥 막 memory를 구성한다고 좋은 것이 아니라 '잘' 구성해야한다.
