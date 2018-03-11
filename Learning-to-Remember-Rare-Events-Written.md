@@ -59,7 +59,7 @@ K.T : key-size * memory-size (X.T 는 X의 transpose matrix 임)
 
 Q * K.T 에서 top-k를 linear하게 뽑습니다.
 
-LSH 해쉬를 통해서 유사한 벡터를 뽑기도 합니다.
+LSH 해쉬를 통해서 유사한 벡터를 뽑기도 합니다. h1, ... hl까지 random normalized hash vectors 를 뽑은 후에 dot(q,hi) > 0 이면 bi = 1이라고 합니다. 이걸 통해서 b1, ... bl 연속 bit를 만들어내고 만약 유사하다면 이 비트가 동일할 확률도 높아지니까 이 방식을 통해서 유사한 query를 구하는 방식도 있습니다.
 
 
 ## 2.1 Using the Memory module
