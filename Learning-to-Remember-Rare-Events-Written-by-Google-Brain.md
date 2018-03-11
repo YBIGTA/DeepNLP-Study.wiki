@@ -97,13 +97,5 @@ qualitative 평가 : 우리의 메모리 augmented model은 Dostoevsky와 같이
 
 ![Imgur](https://i.imgur.com/iHItpeI.png)
 
-quantitative 평가 ㅣ WMT test set을 사용했으며 test set을 두개로 나눴는데 even line set as a context set and the odd line as the one shot evaluation sentence
-모델의
+quantitative 평가 : WMT test set을 사용했으며 test set을 두개로 나눴는데 even line set as a context set and the odd line as the one shot evaluation sentence 로 사용하였다. 메모리의 효과를 검증하기 위해서 모델을 training 시킨 후 even text context로 memory module만 업데이트 시킨 모델로 성능을 겸정하고자 했으며 기본 모듈에 비해 좋은 성능을 보였다.
 
-
-While showing the context set to the model, no additional training
-occurs, only memory updates are allowed. So the weights of the model do not change, but the
-memory does.
-
-
-BLEU score 여러사람이 똑같은 문장을 번역한 후에 기게번역을 한 문장을 unigram, bigram, trigrea으로 묶어 동일한 문장이 얼마나 나타났는지 평가 하는 방식.. 자세한 내용은 모름..
