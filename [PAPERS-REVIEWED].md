@@ -307,8 +307,17 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
     <td colspan="5">memory network에서 memory부분을 key-value pair로 설정하여 question이 주어졌을 때, 관련이 있는 memory만
  불러온 후 이것을 가중합계하는 방식이다. 기존 memory network는 모든 메모리를 사용하는 반면에, 이 네트워크는 관련있는 메모리만 사용한다.</td>
   </tr>
-
-
+  <tr>
+    <td>Learning End-to-End Goal-Oriented Dialog</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Learning-End-To-End-Goal-Oriented-Dialog
+">review</a></td>
+    <td><a href="https://arxiv.org/pdf/1605.07683.pdf">paper</a></td>
+    <td>박성남</td>
+    <td>18/03/11</td>
+  </tr>
+  <tr>
+    <td colspan="5">목표가 뚜렷한 분야에서의 end-to-end dialog 모델을 평가하기 위한 실험 환경을 제시한다. 기존의 다른 모델들과 비교할 수 있는 baseline과 open dataset을 통해 새로운 모델에 대한 성능을 객관적으로 평가할 수 있다.</td>
+  </tr>
 
 
 </table>
