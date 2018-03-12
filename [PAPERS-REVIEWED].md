@@ -295,4 +295,20 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
   <tr>
     <td colspan="5">2017 Amazon Alexa Prize competition에 참가한 팀. 22개의 response model로 응답을 만든 뒤, response selection policy로 가장 적절한 응답을 선택했다. 응답 선택 모델은 AMT에서 수집한 데이터로 학습한 MLP, REINFORCE을 변형한 Off-policy REINFORCE, Abstract Discourse MDP를 이용한 Q-learning 등을 실험했다.</td>
   </tr>
+
+  <tr>
+    <td>Key-Value-Memory-Networks-for-Directly-Reading-Documents(2017)</td>
+    <td><a href="https://github.com/YBIGTA/DeepNLP-Study/wiki/Key-Value-Memory-Networks-for-Directly-Reading-Documents(2017)">review</a></td>
+    <td><a href="https://arxiv.org/abs/1606.03126">paper</a></td>
+    <td>김현우</td>
+    <td>18/03/11</td>
+  </tr>
+  <tr>
+    <td colspan="5">memory network에서 memory부분을 key-value pair로 설정하여 question이 주어졌을 때, 관련이 있는 memory만
+ 불러온 후 이것을 가중합계하는 방식이다. 기존 memory network는 모든 메모리를 사용하는 반면에, 이 네트워크는 관련있는 메모리만 사용한다.</td>
+  </tr>
+
+
+
+
 </table>
