@@ -262,7 +262,7 @@ resNet을 적용하면 29개의 layer를 쌓을 수 있었으며, 이 성능은 
     <td>18/01/11</td>
   </tr>
   <tr>
-    <td colspan="5"></td>
+    <td colspan="5">Neural Machine Translation에서 attention이 얼마나 효율적으로 적용될 수 있는지를 연구했던 논문이다. 본격적으로 attention이 활용되기 전에 발표된 눈문이라 그 의미가 더 크며, global attention과 local attention의 차이와 효과에 대해서 연구했다.</td>
   </tr>
 
 <tr>
