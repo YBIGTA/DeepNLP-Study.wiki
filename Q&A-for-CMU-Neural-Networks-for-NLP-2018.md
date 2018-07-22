@@ -1,4 +1,4 @@
-# A Simple (?) Exercise: Predicting the Next Word in a Sentence
+## A Simple (?) Exercise: Predicting the Next Word in a Sentence
 
 # Section 1: Models of Words
 
