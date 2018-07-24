@@ -1,9 +1,4 @@
-## A Simple (?) Exercise: Predicting the Next Word in a Sentence
-
-# Section 1: Models of Words
-
-## Distributional Semantics and Word Vectors
-* Q. skip-gram 공식의 PMI가 무엇일까?
+## Lecture 1: A Simple (?) Exercise: Predicting the Next Word in a Sentence
 
 ### Q. What is perplexity?
 
@@ -28,3 +23,24 @@ $$
 * perplexity가 낮다 == 모델의 성능이 좋다?
     
     이는 probability distribution의 PPL을 볼 것이냐와 probability model의 PPL을 볼 것이냐에 따라 조금 달라집니다. 해당 task 자체의 난이도를 평가하기 위해서 probability distribution의 PPL을 보게 되는데, 예를 들면 "다음 주사위의 숫자를 맞추기" vs "다음 동전의 면을 맞추기" 라고 두 개의 task를 비교할 때, 전자는 PPL이 최대 6이고, 후자는 PPL이 최대 2이므로 후자가 더 쉬운 task입니다. 다른 관점에서, 같은 task 내에 여러 probability model들이 있을 때, A라는 모델이 B라는 모델보다 PPL이 더 낮다면, A라는 모델이 B라는 모델보다는 성능이 좋다고 할 수 있죠.
+
+# [Section 1] Models of Words
+
+## Lecture 2: Distributional Semantics and Word Vectors
+
+### Q. What is PMI?
+
+Pointwise Mutual Information : 두 단어 사이의 관계 정도를 재는 척도.
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;PMI(x,&space;y)&space;=&space;log{\frac{p(X=x,&space;Y=y)}{p(X=x)p(Y=y)}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;PMI(x,&space;y)&space;=&space;log{\frac{p(X=x,&space;Y=y)}{p(X=x)p(Y=y)}}" title="PMI(x, y) = log{\frac{p(X=x, Y=y)}{p(X=x)p(Y=y)}}" /></a>
+
+두 단어가 독립적이라면 결합확률은 개별확률의 곱과 같아지기 때문에 PMI(x, y) = 1이 된다. 반대로 두 단어가 함께 출현하는 빈도가 잦다면 PMI는 1보다 커진다. 예컨대, ("ice", "cream"), ("New, York") 같은 단어쌍들은 PMI가 높다.
+
+PMI는 Information theory의 Mutual information에서 온 개념. Mutual Information이 모든 가능한 경우의 평균을 말한다면 Pointwise Mutual Information은 하나의 경우만을 말함.
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;I(X;Y)&space;=&space;\sum_{X,Y}p(X=x,&space;Y=y)&space;log{\frac{p(X=x,&space;Y=y)}{P(X=x)P(Y=y)}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;I(X;Y)&space;=&space;\sum_{X,Y}p(X=x,&space;Y=y)&space;log{\frac{p(X=x,&space;Y=y)}{P(X=x)P(Y=y)}}" title="I(X;Y) = \sum_{X,Y}p(X=x, Y=y) log{\frac{p(X=x, Y=y)}{P(X=x)P(Y=y)}}" /></a>
+
+참고 자료 : [PMI.pdf](https://github.com/YBIGTA/DeepNLP-Study/files/2221815/PMI.pdf)
+
+
+### Q. How is PMI related to Word2Vec?
