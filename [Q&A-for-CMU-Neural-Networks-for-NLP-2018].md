@@ -7,17 +7,16 @@ Perplexity(이하 PPL)는 어떤 시점에서 정답을 선택하기 위해 선�
 우리가 해결해야 할 문제가 문장을 읽고 다음에 나올 단어를 예측하는 문제이고, 우리가 가진 단어의 갯수가 20,000개라고 가정해 봅시다. 만약 모든 단어의 출현 확률이 같다면(그럴리는 없겠지만) 다음 단어의 선택 가능의 수는 모두 동일하므로 20,000개를 후보로 둬야 정답이 나오게 됩니다. 이 때의 PPL은 20,000이 되는 것이죠. 다만 우리가 좀더 나은 Language model을 만들어서 다음에 선택할 수 있는 단어의 갯수가 평균적으로 30개정도 나왔을 때 정답을 찾을 수 있다면, PPL은 30이 되고, 더 나은 모델이라고 평가할 수 있죠. 
 
 수식으로 생각하면 더 쉬워집니다. PPL은 다음과 같은 식인데요,
-$$
-PPL = 2^{H(p)} = 2^{-\sum_{x}p(x)\log_2p(x)}
-$$
-여기서 $x$는 선택가능한 하나의 경우의 수이고, $p(x)$는 해당 probability model이 예측하는 $x$의 확률입니다. 모든 $p(x)$가 단순 random picking인 $1/x$이라면 $PPL$은 $x$가 되지만, 완벽한 모델이 만들어져서 $p(x)$가 1개 빼고 다 0이 된다면 1이 됩니다.
+
+<img src="https://latex.codecogs.com/gif.latex?\inline&space;PPL&space;=&space;2^{H(p)}&space;=&space;2^{-\sum_{x}p(x)\log_2p(x)}" title="PPL = 2^{H(p)} = 2^{-\sum_{x}p(x)\log_2p(x)}" />
+
+여기서 <a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;x" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;x" title="x" /></a> 는 선택가능한 하나의 경우의 수이고, <img src="https://latex.codecogs.com/gif.latex?\inline&space;p(x)" title="p(x)" />는 해당 probability model이 예측하는 <img src="https://latex.codecogs.com/gif.latex?\inline&space;x" title="x" />의 확률입니다. 모든 <img src="https://latex.codecogs.com/gif.latex?\inline&space;p(x)" title="p(x)" />가 단순 random picking인 <img src="https://latex.codecogs.com/gif.latex?\inline&space;1/x" title="1/x" />이라면 PPL은 <img src="https://latex.codecogs.com/gif.latex?\inline&space;x" title="x" />가 되지만, 완벽한 모델이 만들어져서 <img src="https://latex.codecogs.com/gif.latex?\inline&space;p(x)" title="p(x)" />가 1개 빼고 다 0이 된다면 1이 됩니다.
 
 * perplexity vs cross-entropy?
 
     간단합니다. 위의 식에서 $H(p)$가 곧 cross-entropy 값입니다. 즉 다음과 같습니다.
-$$
-PPL = 2^{-cross entropy}
-$$
+
+    <img src="https://latex.codecogs.com/gif.latex?\inline&space;PPL&space;=&space;2^{-cross&space;entropy}" title="PPL = 2^{-cross entropy}" />
 
 
 * perplexity가 낮다 == 모델의 성능이 좋다?
