@@ -34,7 +34,7 @@ Pointwise Mutual Information : 두 단어 사이의 관계 정도를 재는 척�
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;PMI(x,&space;y)&space;=&space;log{\frac{p(X=x,&space;Y=y)}{p(X=x)p(Y=y)}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;PMI(x,&space;y)&space;=&space;log{\frac{p(X=x,&space;Y=y)}{p(X=x)p(Y=y)}}" title="PMI(x, y) = log{\frac{p(X=x, Y=y)}{p(X=x)p(Y=y)}}" /></a>
 
-두 단어가 독립적이라면 결합확률은 개별확률의 곱과 같아지기 때문에 PMI(x, y) = 1이 된다. 반대로 두 단어가 함께 출현하는 빈도가 잦다면 PMI는 1보다 커진다. 예컨대, ("ice", "cream"), ("New, York") 같은 단어쌍들은 PMI가 높다.
+두 단어가 독립적이라면 결합확률은 개별확률의 곱과 같아지기 때문에 PMI(x, y) = 0이 된다. 반대로 두 단어가 함께 출현하는 빈도가 잦다면 PMI는 1보다 커진다. 예컨대, ("ice", "cream"), ("New, York") 같은 단어쌍들은 PMI가 높다.
 
 PMI는 Information theory의 Mutual information에서 온 개념. Mutual Information이 모든 가능한 경우의 평균을 말한다면 Pointwise Mutual Information은 하나의 경우만을 말함.
 
