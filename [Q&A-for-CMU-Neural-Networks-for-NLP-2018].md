@@ -29,17 +29,19 @@ Perplexity(이하 PPL)는 어떤 시점에서 정답을 선택하기 위해 선�
 
 ### Q. What is PMI?
 
-Pointwise Mutual Information : 두 단어 사이의 관계 정도를 재는 척도.
+Pointwise Mutual Information(PMI)는 두 단어 사이의 관계 정도를 재는 척도입니다.
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;PMI(x,&space;y)&space;=&space;log{\frac{p(X=x,&space;Y=y)}{p(X=x)p(Y=y)}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;PMI(x,&space;y)&space;=&space;log{\frac{p(X=x,&space;Y=y)}{p(X=x)p(Y=y)}}" title="PMI(x, y) = log{\frac{p(X=x, Y=y)}{p(X=x)p(Y=y)}}" /></a>
 
-두 단어가 독립적이라면 결합확률은 개별확률의 곱과 같아지기 때문에 PMI(x, y) = 0이 된다. 반대로 두 단어가 함께 출현하는 빈도가 잦다면 PMI는 1보다 커진다. 예컨대, ("ice", "cream"), ("New, York") 같은 단어쌍들은 PMI가 높다.
+두 단어가 독립적이라면 결합확률은 개별확률의 곱과 같아지기 때문에 PMI(x, y) = 0이 됩니다. 반대로 두 단어가 함께 출현하는 빈도가 잦다면 PMI는 1보다 커집니다. 예컨대, ("ice", "cream"), ("New, York") 같은 단어쌍들은 PMI가 높죠.
 
-PMI는 Information theory의 Mutual information에서 온 개념. Mutual Information이 모든 가능한 경우의 평균을 말한다면 Pointwise Mutual Information은 하나의 경우만을 말함.
+PMI는 Information theory의 Mutual information에서 온 개념인데요. Mutual Information이 모든 가능한 경우의 평균을 말한다면 Pointwise Mutual Information은 하나의 경우만을 말합니다.
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;I(X;Y)&space;=&space;\sum_{X,Y}p(X=x,&space;Y=y)&space;log{\frac{p(X=x,&space;Y=y)}{P(X=x)P(Y=y)}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;I(X;Y)&space;=&space;\sum_{X,Y}p(X=x,&space;Y=y)&space;log{\frac{p(X=x,&space;Y=y)}{P(X=x)P(Y=y)}}" title="I(X;Y) = \sum_{X,Y}p(X=x, Y=y) log{\frac{p(X=x, Y=y)}{P(X=x)P(Y=y)}}" /></a>
 
-참고 자료 : [PMI.pdf](https://github.com/YBIGTA/DeepNLP-Study/files/2221815/PMI.pdf)
+더 알아보고 싶으시다면 다음 자료를 참고해주세요.
+
+[PMI.pdf](https://github.com/YBIGTA/DeepNLP-Study/files/2221815/PMI.pdf)
 
 
 ### Q. How is PMI related to Word2Vec?
