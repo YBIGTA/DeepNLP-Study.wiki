@@ -45,3 +45,7 @@ PMI는 Information theory의 Mutual information에서 온 개념인데요. Mutua
 
 
 ### Q. How is PMI related to Word2Vec?
+
+## Lecture 3: Convolutional Neural Nets for Text
+### Q. How can wide convolution be used?
+### Q. What is dynamic pooling?
