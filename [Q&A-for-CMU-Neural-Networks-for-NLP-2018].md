@@ -48,4 +48,7 @@ PMI는 Information theory의 Mutual information에서 온 개념인데요. Mutua
 
 ## Lecture 3: Convolutional Neural Nets for Text
 ### Q. How can wide convolution be used?
+![convolution](http://www.wildml.com/wp-content/uploads/2015/11/Screen-Shot-2015-11-05-at-9.47.41-AM.png)
+wide convolution이란 input size에 비하여 큰 사이즈의 filter를 쓰고 싶을 때, 앞뒤로 padding을 함으로써 원래의 input size보다 더 큰 size의 output을 만드는 것입니다. 위의 그림은 1d narrow convolution과 wide convolution의 예시를 보여줍니다. 이 때 output size를 구하는 공식은 ![](http://s0.wp.com/latex.php?zoom=1.5&latex=n_%7Bout%7D%3D%28n_%7Bin%7D+%2B+2%2An_%7Bpadding%7D+-+n_%7Bfilter%7D%29+%2B+1+&bg=ffffff&fg=000&s=0)
+
 ### Q. What is dynamic pooling?
