@@ -58,3 +58,49 @@ k-max pooling은 주어진 k 값에 대해 sequence P에서 상위 k개의 값�
 dynamic k-max pooling은 중간 단계의 convolution layers에서 k 값이 고정되어있지 않고, 현재 layer의 depth와 문장의 길이에 따라 dynamic하게 결정되는 방식을 말합니다. 대표적으로 Kalchbrenner at el의 A Convolutional Neural Network for Modelling Sentences에서 dynamic k-max pooling을 사용하였는데 pooling parameter k를 다음과 같은 식으로 결정하였습니다.
 ![Imgur](https://i.imgur.com/J9FcDvs.png)    
 l은 현재 convolution layer의 depth, L은 network 안의 전체 convolution layer의 개수, k_top은 가장 상위 convolution layer의 k 값으로 고정되어 있습니다. 
+
+## Lecture 7. Using/Evaluating Sentence Representations
+
+### Q. Evaluation Metrics in Retrieval System
+#### Precision, Recall
+- Precision
+    - (검색 시스템) 검색된 문서 중 relevant한 문서의 비율
+    - 즉, Model이 1이라고 분류한 것들 중 실제 1의 비율
+    - $Precision = \frac{TP}{TP + FP}$
+    
+- Recall
+    - (검색 시스템) Relevant한 문서 중 검색된 비율
+    - 실제 1인 것들 중 Model이 1이라고 분류한 비율
+    - $Recall = \frac{TP}{TP + FN}$
+
+- Precision vs Recall
+    - 둘다 단점이 있다. 모두가 1이라고 분류하면 Recall이 1이 되고, 모두가 0이라고 분류하면 Precision이 1이 된다. 따라서 이를 둘다 고려하거나(f1 score, AUROC), 상황을 가정하고 하나만 고려하는 경우 (Precision at k, MAP), 실제 1이 얼마나 뒤에 rank되는 지를 고려하는 경우(nDCG)이 있다.
+
+
+#### Precision at k
+- 보통 검색 시스템이 모델이 가장 relevant하다고 판단한 k개의 결과만 보여준다는 측면에서 자주 사용되는 방식이다.
+- P@k 는 모델이 가장 relevant하다고 판단한 k개 중 실제 relevant한 비율이다.
+- 단점 1 : 그 k개 안에서 실제 1이 얼마나 상위에 rank되는 지는 고려하지 못한다
+- 단점 2 : k개 안에서 실제 1의 갯수가 적을 수록 아무리 좋은 모델이라도 점수가 낮아지는 경향이 있다.
+
+#### Mean Average Precision
+주어진 Test Query들이 있을 때, 각각의 Query에 대해 Average Precision을 예측한 뒤 이를 평균낸 값이다.
+- Precision-Recall Curve
+    - Average precision을 알려면 일단 precision-recall curve에 대해 이해해야 하는데, 모델의 성능이나 positive의 비율에 따라 precision과 recall은 다음과 같은 분포를 이루게 된다. 이 때 각각의 precision과 recall이 결정되는 기준은 classification threshold이고, 같은 모델에 대해서도 query가 어떤게 들어오느냐에 따라 그래프가 달라진다.
+    
+<img src="https://i.imgur.com/94AKzLy.png" alt="drawing" width="300px"/> <img src="https://i.imgur.com/tln7QgU.png" alt="drawing" width="300px"/>
+
+    - 왼쪽 그림은 모델의 성능이 좋거나, positive의 갯수가 많은 것이다. 어떻게 되었든 오른쪽보다는 좋다고 볼 수 있는데, 같은 모델이어도 classification threshold에 따라 그 값이 달라지기 때문에 전체적인 모델의 성능을 평가하기 위해 Mean Precision을 계산한다. 그렇게 되면 왼쪽 그림은 0.88이 되고, 오른쪽 그림은 0.43이 된다.
+    - 위의 그림은 하나의 모델이 하나의 query에 대해 예측한 것을 가지고 판단한 것이다. 다양한 Test query에 대해 평가하기 위해 Q개의 query가 있다면 그들의 AP를 평균낸 것이 MAP이다.
+$$
+MAP = \frac{\sum_{q=1}^{Q}Ave P(q)}{Q}
+$$
+
+#### normalized Discounted Cumulated Gain
+- 단순 classification 모델도 probability에 따라 ranking을 매길 수 있다. Retrieval System에서는 이 ranking이 매우 중요한데, 결국 하위로 rank한 것 중에 1이 얼마나 아래 있는지와 상위로 rank한 것 중이 1이 얼마나 위에 있는지도 평가 기준에 넣기 위해서이다.
+- 하나의 position $p$에 대한 DCG는 다음과 같이 계산한다.
+$$
+DCG_{p} = rel_1 + \sum_{i=2}^{p} \frac{rel_i}{log_2i}
+$$
+- 여기서 $rel_i$는 i번째 rank된 query가 positive인지의 여부이고(때에 따라서 scale 변경 가능) 수식을 보면 후순위에 1이 있을 수록 discounted된다. 특히 여기에 $log$를 쓴 이유는, 1위와 2위는 큰 차이지만, 999위와 1000위는 별로 차이가 없기 때문이다. 
+- 그런데 이러면, 각각의 query에 대해 positive의 갯수가 달라질 수 있으므로 정확하지 않아서, 해당 모델과 해당 쿼리에 대한 $DCG$를 해당 쿼리가 가질 수 있는 최고의 $DCG$ (이상적인 score)로 나눈 값이 바로 $_{n}DCG$이다.
