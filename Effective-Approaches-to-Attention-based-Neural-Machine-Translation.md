@@ -1,6 +1,6 @@
 제 개인 블로그에 가시면 수식과 그림이 정상적으로 포함된 깔끔한 버젼을 보실 수 있습니다.
 
-<a href="https://elapser.github.io/2018/02/08/NLP-review.html" strong>혀노의 기술 블로그</a>
+<a href="https://elapser.github.io/nlp/2018/02/09/NLP-review.html" strong>혀노의 기술 블로그</a>
 
 # 0. Abstract
 
