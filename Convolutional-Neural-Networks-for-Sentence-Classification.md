@@ -11,7 +11,7 @@
 
 # 2. Model
 
-<img src="/img/post7/1.png" align="center" style="width: 100%"/>
+<img src="https://imgur.com/6VTQ46q" align="center" style="width: 100%"/>
 
 - n개의 단어를 가진 문장이 있으며, 이를 구성하는 단어 각각은 k차원 vector로 표현된다.
     - k차원 vector는 word2vec으로 표현된 단어의 vector이다.
@@ -48,7 +48,7 @@
 
 대부분 해당 논문이 성능이 좋다는 내용이므로, 포인트만 적었습니다.
 
-<img src="/img/post7/2.png" align="center" style="width: 50%"/>
+<img src="https://imgur.com/EK5Kp96" align="center" style="width: 50%"/>
 
 ### 3.2 Pre-trained Word Vector
 - 이미 공개된 word2vec을 활용했다.
@@ -70,7 +70,7 @@
 
 # 4. Results and Discussion
 
-<img src="/img/post7/3.png" align="center" style="width: 70%"/>
+<img src="https://imgur.com/8k68kPO" align="center" style="width: 70%"/>
 
 - random initialize model은 성능이 좋지 않았다.
 - 기본 static model도 성능이 꽤나 좋아서, word2vec이 단어의 semantic한 특성을 잘 담고 있다고 생각된다.
@@ -82,7 +82,7 @@
 
 ### 4.2 Static vs. Non-static Representations
 
-<img src="/img/post7/4.png" align="center" style="width: 70%"/>
+<img src="https://imgur.com/U9tGb7w" align="center" style="width: 70%"/>
 
 - non-static을 쓰는 것이 주어진 task에 좀더 적절하게 word vector를 바꿔주었다.
 - word2vec 모델 자체가 문맥적인 것을 학습하기 때문에 의미가 반대여도 가까운 공간에 존재할 수 있다.
